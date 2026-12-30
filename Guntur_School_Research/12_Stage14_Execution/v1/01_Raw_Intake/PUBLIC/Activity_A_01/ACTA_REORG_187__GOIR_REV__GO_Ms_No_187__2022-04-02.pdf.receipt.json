@@ -1,0 +1,17 @@
+{
+  "target_id": "INC02-REORG-187-GO",
+  "source_portal": "https://goir.ap.gov.in/",
+  "source_url": "https://goir.ap.gov.in/dgo.ashx?gid=517159&fileType=E",
+  "go_seq_id": "517159",
+  "http_status": 200,
+  "content_type": "Application/pdf",
+  "content_disposition": "attachment; filename=2022REV_MS187.pdf",
+  "expected_bytes": 1445201,
+  "acquired_bytes": 1445201,
+  "sha256": "5c40ebfa88f0e8eec42df27fa7c8d296872440d59c713b118abb21065c8ad77b",
+  "pdf_signature": true,
+  "page_count": 3,
+  "extracted_text_chars": 0,
+  "retrieval_timestamp_utc": "2026-12-11T17:24:07.211933+00:00",
+  "first_page_excerpt": " "
+}

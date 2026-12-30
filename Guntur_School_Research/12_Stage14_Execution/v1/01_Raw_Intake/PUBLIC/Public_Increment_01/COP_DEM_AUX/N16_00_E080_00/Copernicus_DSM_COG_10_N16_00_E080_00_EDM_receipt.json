@@ -1,0 +1,19 @@
+{
+  "acq_id": "INC01-DEM-08",
+  "increment_id": "INC01_PUBLIC",
+  "domain": "TERRAIN_AUX",
+  "custodian_agency": "ESA / Copernicus / Sinergise AWS Open Data Registry",
+  "access_mechanism": "PUBLIC_OFFICIAL_PORTAL",
+  "official_permission_ref": "PUBLIC_OFFICIAL_URL: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N16_00_E080_00_DEM/AUXFILES/Copernicus_DSM_COG_10_N16_00_E080_00_EDM.tif",
+  "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N16_00_E080_00_DEM/AUXFILES/Copernicus_DSM_COG_10_N16_00_E080_00_EDM.tif",
+  "http_status": 200,
+  "content_type": "image/tiff",
+  "retrieval_timestamp_utc": "2026-12-11T15:17:51.750626+00:00",
+  "source_reference_date": "2024_1 (COG_10)",
+  "source_version": "COP-DEM_GLO-30-DGED/COG_10",
+  "file_name": "Copernicus_DSM_COG_10_N16_00_E080_00_EDM.tif",
+  "relative_path_under_stage14": "01_Raw_Intake/PUBLIC/Public_Increment_01/COP_DEM_AUX/N16_00_E080_00/Copernicus_DSM_COG_10_N16_00_E080_00_EDM.tif",
+  "size_bytes": 339796,
+  "sha256": "6a6ad93c6d071a597919df9004211fb4a09454f5fca99812625e793d594744ce",
+  "authorization_id": "AUTH-S14-P1"
+}

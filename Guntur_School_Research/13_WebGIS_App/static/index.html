@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guntur District School-Need & Spatial Screening Web GIS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230284c7'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-size='10' fill='white' font-family='sans-serif'%3EG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Optional CDN libraries with automatic zero-dependency HTML5 Canvas fallback in fallback_charts_map.js -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin=""></script>
+  <script src="fallback_charts_map.js"></script>
+</head>
+<body>
+  <header class="gov-ribbon">
+    <span id="gov-banner-text">LOADING AUTHORIZATION STATUS...</span>
+    <span class="gov-pill" id="gov-auth-pill">AUTH-S14-UI-DEV-01</span>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Guntur School Screening GIS</h1>
+        <p>Stages 1–14 Read-Only Analytics (EPSG:32644 / 4326)</p>
+      </div>
+      <div class="filter-box">
+        <label for="unit-filter">Analysis Unit Filter (17 Units)</label>
+        <select id="unit-filter"><option value="ALL">All 17 Units (District View)</option></select>
+        <label for="mandal-filter">Mandal Filter (18 Mandals)</label>
+        <select id="mandal-filter"><option value="ALL">All 18 Mandals</option></select>
+        <label for="search-input">Search Mandal / Source / Rule</label>
+        <input id="search-input" type="text" placeholder="Type keyword..." />
+      </div>
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-btn active" data-view="overview">1. Project Overview</button>
+        <button class="nav-btn" data-view="map">2. Interactive GIS Map</button>
+        <button class="nav-btn" data-view="school-need">3. School-Need Dashboard</button>
+        <button class="nav-btn" data-view="pop-acc">4. Population &amp; Accessibility</button>
+        <button class="nav-btn" data-view="land-env">5. Land &amp; Environment</button>
+        <button class="nav-btn" data-view="screening">6. Screening Results</button>
+        <button class="nav-btn" data-view="methodology">7. Methodology &amp; Validation</button>
+        <button class="nav-btn" data-view="provenance">8. Data Provenance</button>
+        <button class="nav-btn" data-view="exports">9. Export Centre</button>
+        <button class="nav-btn" data-view="governance">10. Limitations &amp; Governance</button>
+        <button class="nav-btn" data-view="parcel">11. Parcel Readiness &amp; Intake</button>
+      </nav>
+    </aside>
+
+    <main class="main-area" id="main-area">
+      <div class="card">Loading validated Stage 13 &amp; Stage 14 screening datasets...</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

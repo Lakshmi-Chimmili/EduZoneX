@@ -1,0 +1,231 @@
+{
+  "acquisition": {
+    "id": "D_apsac_hydro_tanks_nodata_bbox",
+    "category": "D. Environmental Constraints",
+    "org": "APSAC",
+    "service_url": "https://apsac.ap.gov.in/gisserver/rest/services/HYDROLOGY/hydrology_final_ap/MapServer/15",
+    "layer_name": "Tanks_with_out_data",
+    "where": "1=1",
+    "use_bbox": true,
+    "out_sr": "4326",
+    "id_count_reported": 1328,
+    "features_downloaded": 1328,
+    "filename": "D_apsac_hydro_tanks_nodata_bbox.esrijson",
+    "size_bytes": 1821683,
+    "sha256": "3fb1de9260c849dd2489620400155543831850bbae2a708f97a985a0603b82ab",
+    "download_utc": "2026-12-10T05:23:36.232393+00:00",
+    "elapsed_s": 3.84,
+    "status": "OK"
+  },
+  "layer_metadata": {
+    "currentVersion": 10.61,
+    "cimVersion": "2.2.0",
+    "id": 15,
+    "name": "Tanks_with_out_data",
+    "type": "Feature Layer",
+    "description": "Tanks",
+    "geometryType": "esriGeometryPolygon",
+    "sourceSpatialReference": {
+      "wkt": "PROJCS[\"Lambert Conformal Conic\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"False_Easting\",1000000.0],PARAMETER[\"False_Northing\",1000000.0],PARAMETER[\"Central_Meridian\",80.875],PARAMETER[\"Standard_Parallel_1\",13.75],PARAMETER[\"Standard_Parallel_2\",18.75],PARAMETER[\"Latitude_Of_Origin\",16.25543298],UNIT[\"Meter\",1.0]]",
+      "xyTolerance": 0.001,
+      "zTolerance": 0.001,
+      "mTolerance": 0.001,
+      "falseX": -36158400,
+      "falseY": -25375800,
+      "xyUnits": 10000,
+      "falseZ": 0,
+      "zUnits": 1,
+      "falseM": 0,
+      "mUnits": 1
+    },
+    "copyrightText": "",
+    "parentLayer": {
+      "id": 13,
+      "name": "Tanks"
+    },
+    "subLayers": [],
+    "minScale": 0,
+    "maxScale": 0,
+    "drawingInfo": {
+      "renderer": {
+        "type": "simple",
+        "symbol": {
+          "type": "esriSFS",
+          "style": "esriSFSSolid",
+          "color": [
+            0,
+            197,
+            255,
+            255
+          ],
+          "outline": {
+            "type": "esriSLS",
+            "style": "esriSLSSolid",
+            "color": [
+              0,
+              197,
+              255,
+              0
+            ],
+            "width": 1
+          }
+        }
+      },
+      "transparency": 0,
+      "labelingInfo": null
+    },
+    "defaultVisibility": true,
+    "extent": {
+      "xmin": 8536939.955350509,
+      "ymin": 1415068.6124947798,
+      "xmax": 9434143.714406347,
+      "ymax": 2178106.810850565,
+      "spatialReference": {
+        "wkid": 102100,
+        "latestWkid": 3857,
+        "xyTolerance": 0.001,
+        "zTolerance": 0.001,
+        "mTolerance": 0.001,
+        "falseX": -20037700,
+        "falseY": -30241100,
+        "xyUnits": 148923141.92838538,
+        "falseZ": -100000,
+        "zUnits": 10000,
+        "falseM": -100000,
+        "mUnits": 10000
+      }
+    },
+    "hasAttachments": false,
+    "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+    "displayField": "tank_name",
+    "typeIdField": null,
+    "subtypeFieldName": null,
+    "subtypeField": null,
+    "defaultSubtypeCode": null,
+    "fields": [
+      {
+        "name": "objectid",
+        "type": "esriFieldTypeOID",
+        "alias": "objectid",
+        "domain": null
+      },
+      {
+        "name": "tank_name",
+        "type": "esriFieldTypeString",
+        "alias": "Tank_Name",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "village",
+        "type": "esriFieldTypeString",
+        "alias": "Village",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "mandal",
+        "type": "esriFieldTypeString",
+        "alias": "Mandal",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "district",
+        "type": "esriFieldTypeString",
+        "alias": "District",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "latitude",
+        "type": "esriFieldTypeString",
+        "alias": "Latitude",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "longitude",
+        "type": "esriFieldTypeString",
+        "alias": "Longitude",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "shape",
+        "type": "esriFieldTypeGeometry",
+        "alias": "shape",
+        "domain": null
+      },
+      {
+        "name": "st_area(shape)",
+        "type": "esriFieldTypeDouble",
+        "alias": "st_area(shape)",
+        "domain": null
+      },
+      {
+        "name": "st_length(shape)",
+        "type": "esriFieldTypeDouble",
+        "alias": "st_length(shape)",
+        "domain": null
+      }
+    ],
+    "geometryField": {
+      "name": "shape",
+      "type": "esriFieldTypeGeometry",
+      "alias": "shape"
+    },
+    "indexes": [
+      {
+        "name": "r41_sde_rowid_uk",
+        "fields": "objectid",
+        "isAscending": true,
+        "isUnique": true,
+        "description": ""
+      },
+      {
+        "name": "a31_ix1",
+        "fields": "shape",
+        "isAscending": true,
+        "isUnique": true,
+        "description": ""
+      }
+    ],
+    "subtypes": [],
+    "relationships": [],
+    "canModifyLayer": true,
+    "canScaleSymbols": false,
+    "hasLabels": false,
+    "capabilities": "Map,Query,Data",
+    "maxRecordCount": 2000,
+    "supportsStatistics": true,
+    "supportsAdvancedQueries": true,
+    "supportedQueryFormats": "JSON, AMF, geoJSON",
+    "isDataVersioned": false,
+    "ownershipBasedAccessControlForFeatures": {
+      "allowOthersToQuery": true
+    },
+    "useStandardizedQueries": true,
+    "advancedQueryCapabilities": {
+      "useStandardizedQueries": true,
+      "supportsStatistics": true,
+      "supportsHavingClause": true,
+      "supportsOrderBy": true,
+      "supportsDistinct": true,
+      "supportsCountDistinct": true,
+      "supportsPagination": true,
+      "supportsTrueCurve": true,
+      "supportsReturningQueryExtent": true,
+      "supportsQueryWithDistance": true,
+      "supportsSqlExpression": true
+    },
+    "supportsDatumTransformation": true,
+    "hasMetadata": true,
+    "isDataArchived": false,
+    "archivingInfo": {
+      "supportsQueryWithHistoricMoment": false,
+      "startArchivingMoment": -1
+    },
+    "supportsCoordinatesQuantization": true
+  }
+}

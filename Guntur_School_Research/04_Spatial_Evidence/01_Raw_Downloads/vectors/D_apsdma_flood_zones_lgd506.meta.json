@@ -1,0 +1,463 @@
+{
+  "acquisition": {
+    "id": "D_apsdma_flood_zones_lgd506",
+    "category": "D. Environmental Constraints",
+    "org": "APSDMA",
+    "service_url": "https://apsdmagis.ap.gov.in/gisserver/rest/services/Hosted/NP_Hazard/FeatureServer/12",
+    "layer_name": "flood_zones",
+    "where": "district_lgd=506",
+    "use_bbox": false,
+    "out_sr": "4326",
+    "id_count_reported": 7,
+    "features_downloaded": 7,
+    "filename": "D_apsdma_flood_zones_lgd506.esrijson",
+    "size_bytes": 138422,
+    "sha256": "eb99534c251c9e039e9bdbb772de46086b1b343aef85c1fb1aa06516355d66c9",
+    "download_utc": "2026-12-10T05:23:37.529395+00:00",
+    "elapsed_s": 0.42,
+    "status": "OK"
+  },
+  "layer_metadata": {
+    "isCoGoEnabled": false,
+    "extent": {
+      "ymin": 1525175.9168954939,
+      "xmin": 8821462.316392753,
+      "ymax": 2157128.9182255715,
+      "xmax": 9371927.825041726,
+      "spatialReference": {
+        "falseM": -100000,
+        "xyTolerance": 0.001,
+        "mUnits": 10000,
+        "zUnits": 10000,
+        "latestWkid": 3857,
+        "zTolerance": 0.001,
+        "wkid": 102100,
+        "xyUnits": 148923141.92838538,
+        "mTolerance": 0.001,
+        "falseX": -20037700,
+        "falseY": -30241100,
+        "falseZ": -100000
+      }
+    },
+    "isDataBranchVersioned": false,
+    "supportsApplyEditsWithGlobalIds": false,
+    "maxRecordCount": 5000,
+    "infoInEstimates": [
+      "extent",
+      "count"
+    ],
+    "datesInUnknownTimezone": false,
+    "type": "Feature Layer",
+    "onlyAllowTrueCurveUpdatesByTrueCurveClients": true,
+    "supportsAttachmentsByUploadId": true,
+    "relationships": [],
+    "supportsAttachmentsResizing": true,
+    "cimVersion": "2.9.0",
+    "isDataArchived": false,
+    "id": 12,
+    "supportsStatistics": true,
+    "supportedExportFormats": "sqlite,filegdb",
+    "standardMaxRecordCount": 2000,
+    "isDataVersioned": false,
+    "templates": [
+      {
+        "name": "flood_zones",
+        "description": "",
+        "drawingTool": "esriFeatureEditToolPolygon",
+        "prototype": {
+          "attributes": {
+            "dmcode": null,
+            "heatwave": null,
+            "mandal_nam_legacy": null,
+            "created_at": null,
+            "earth_quak": null,
+            "flood": null,
+            "district_name": null,
+            "cyclone_wi": null,
+            "total": null,
+            "storm_sur": null,
+            "drought": null,
+            "dname": null,
+            "district_lgd": null,
+            "source_table": null,
+            "district_28_legacy": null,
+            "objectid": null,
+            "district_code_28_legacy": null
+          }
+        }
+      }
+    ],
+    "hasGeometryProperties": true,
+    "supportsAdvancedQueries": true,
+    "parentLayer": null,
+    "currentVersion": 10.91,
+    "canScaleSymbols": false,
+    "hasZ": false,
+    "advancedEditingCapabilities": {
+      "supportsAsyncApplyEdits": false,
+      "supportedSqlFormatsInCalculate": [
+        "standard"
+      ]
+    },
+    "objectIdField": "objectid_1",
+    "supportsQuantizationEditMode": true,
+    "name": "flood_zones",
+    "allowTrueCurvesUpdates": false,
+    "displayField": "dname",
+    "supportsCalculate": true,
+    "fields": [
+      {
+        "nullable": false,
+        "defaultValue": null,
+        "editable": false,
+        "length": 4,
+        "type": "esriFieldTypeOID",
+        "modelName": "objectid_1",
+        "domain": null,
+        "name": "objectid_1",
+        "alias": "OBJECTID_1"
+      },
+      {
+        "modelName": "objectid",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "objectid",
+        "alias": "objectid",
+        "type": "esriFieldTypeInteger"
+      },
+      {
+        "modelName": "dmcode",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "dmcode",
+        "length": 2147483647,
+        "alias": "dmcode",
+        "type": "esriFieldTypeString"
+      },
+      {
+        "modelName": "dname",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "dname",
+        "length": 2147483647,
+        "alias": "dname",
+        "type": "esriFieldTypeString"
+      },
+      {
+        "modelName": "mandal_nam_legacy",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "mandal_nam_legacy",
+        "length": 2147483647,
+        "alias": "mandal_nam_legacy",
+        "type": "esriFieldTypeString"
+      },
+      {
+        "modelName": "heatwave",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "heatwave",
+        "alias": "heatwave",
+        "type": "esriFieldTypeDouble"
+      },
+      {
+        "modelName": "storm_sur",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "storm_sur",
+        "alias": "storm_sur",
+        "type": "esriFieldTypeDouble"
+      },
+      {
+        "modelName": "cyclone_wi",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "cyclone_wi",
+        "alias": "cyclone_wi",
+        "type": "esriFieldTypeDouble"
+      },
+      {
+        "modelName": "flood",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "flood",
+        "alias": "flood",
+        "type": "esriFieldTypeDouble"
+      },
+      {
+        "modelName": "earth_quak",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "earth_quak",
+        "alias": "earth_quak",
+        "type": "esriFieldTypeDouble"
+      },
+      {
+        "modelName": "drought",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "drought",
+        "alias": "drought",
+        "type": "esriFieldTypeDouble"
+      },
+      {
+        "modelName": "total",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "total",
+        "alias": "total",
+        "type": "esriFieldTypeDouble"
+      },
+      {
+        "modelName": "source_table",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "source_table",
+        "length": 2147483647,
+        "alias": "source_table",
+        "type": "esriFieldTypeString"
+      },
+      {
+        "modelName": "created_at",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "created_at",
+        "length": 29,
+        "alias": "created_at",
+        "type": "esriFieldTypeDate"
+      },
+      {
+        "modelName": "district_28_legacy",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "district_28_legacy",
+        "length": 2147483647,
+        "alias": "district_28_legacy",
+        "type": "esriFieldTypeString"
+      },
+      {
+        "modelName": "district_code_28_legacy",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "district_code_28_legacy",
+        "length": 2147483647,
+        "alias": "district_code_28_legacy",
+        "type": "esriFieldTypeString"
+      },
+      {
+        "modelName": "district_name",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "district_name",
+        "length": 2147483647,
+        "alias": "district_name",
+        "type": "esriFieldTypeString"
+      },
+      {
+        "modelName": "district_lgd",
+        "nullable": true,
+        "editable": true,
+        "defaultValue": null,
+        "domain": null,
+        "name": "district_lgd",
+        "alias": "district_lgd",
+        "type": "esriFieldTypeDouble"
+      },
+      {
+        "virtual": true,
+        "nullable": true,
+        "editable": false,
+        "defaultValue": null,
+        "domain": null,
+        "name": "SHAPE__Length",
+        "alias": "SHAPE__Length",
+        "type": "esriFieldTypeDouble"
+      },
+      {
+        "virtual": true,
+        "nullable": true,
+        "editable": false,
+        "defaultValue": null,
+        "domain": null,
+        "name": "SHAPE__Area",
+        "alias": "SHAPE__Area",
+        "type": "esriFieldTypeDouble"
+      }
+    ],
+    "maxRecordCountFactor": 1,
+    "dateFieldsTimeReference": {
+      "respectsDaylightSaving": false,
+      "timeZone": "UTC"
+    },
+    "supportsFieldDescriptionProperty": true,
+    "hasM": false,
+    "allowGeometryUpdates": true,
+    "useStandardizedQueries": true,
+    "globalIdField": null,
+    "description": "",
+    "syncCanReturnChanges": true,
+    "supportsAsyncDelete": true,
+    "supportedSpatialRelationships": [
+      "esriSpatialRelIntersects",
+      "esriSpatialRelContains",
+      "esriSpatialRelCrosses",
+      "esriSpatialRelEnvelopeIntersects",
+      "esriSpatialRelOverlaps",
+      "esriSpatialRelTouches",
+      "esriSpatialRelWithin"
+    ],
+    "geometryProperties": {
+      "shapeAreaFieldName": "SHAPE__Area",
+      "shapeLengthFieldName": "SHAPE__Length",
+      "units": "esriMeters"
+    },
+    "supportsRollbackOnFailureParameter": true,
+    "isDataReplicaTracked": false,
+    "standardMaxRecordCountNoGeometry": 16000,
+    "indexes": [
+      {
+        "name": "r1070_sde_rowid_uk",
+        "isUnique": true,
+        "description": "",
+        "fields": "objectid_1",
+        "isAscending": true
+      },
+      {
+        "name": "a953_ix1",
+        "isUnique": true,
+        "description": "",
+        "fields": "shape",
+        "isAscending": true
+      }
+    ],
+    "editFieldsInfo": null,
+    "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+    "minScale": 0,
+    "hasAttachments": false,
+    "advancedQueryCapabilities": {
+      "supportsSqlExpression": true,
+      "supportsQueryWithResultType": true,
+      "supportsQueryWithCacheHint": false,
+      "supportsQueryWithDatumTransformation": true,
+      "supportsQueryAttachmentsWithReturnUrl": true,
+      "supportsQueryDateBins": false,
+      "supportsQueryWithLodSR": true,
+      "supportsPaginationOnAggregatedQueries": true,
+      "supportsPagination": true,
+      "supportsMaxRecordCountFactor": true,
+      "supportsStatistics": true,
+      "supportsOrderBy": true,
+      "supportsQueryWithDistance": true,
+      "supportsLod": true,
+      "supportsCountDistinct": true,
+      "supportsQueryAttachments": true,
+      "supportsReturningQueryExtent": true,
+      "supportsQueryAttachmentsCountOnly": true,
+      "supportsOrderByOnlyOnLayerFields": false,
+      "supportsOutFieldSqlExpression": true,
+      "supportsTopFeaturesQuery": true,
+      "supportsDistinct": true,
+      "supportsReturningGeometryCentroid": true,
+      "supportsQueryAnalytic": true,
+      "supportsPercentileStatistics": true,
+      "supportsHavingClause": true
+    },
+    "supportsValidateSQL": true,
+    "enableZDefaults": true,
+    "serviceItemId": "ac3c805402ca4dddb55aeef7539a5cad",
+    "allowUpdateWithoutMValues": true,
+    "supportsCoordinatesQuantization": true,
+    "types": [],
+    "capabilities": "Create,Editing,Uploads,Query,Update,Delete",
+    "maxScale": 0,
+    "supportsAppend": true,
+    "supportsExceedsLimitStatistics": true,
+    "defaultVisibility": true,
+    "advancedQueryAnalyticCapabilities": {
+      "supportsAsync": false,
+      "supportsLinearRegression": true,
+      "supportsPercentileAnalytic": false
+    },
+    "hasMetadata": true,
+    "supportedAppendFormats": "shapefile,geojson,csv,featureCollection,excel",
+    "tileMaxRecordCount": 2000,
+    "typeIdField": "",
+    "supportsASyncCalculate": true,
+    "supportedQueryFormats": "JSON, geoJSON, PBF",
+    "sqlParserVersion": "PG_10.9.1",
+    "drawingInfo": {
+      "renderer": {
+        "symbol": {
+          "outline": {
+            "color": [
+              110,
+              110,
+              110,
+              255
+            ],
+            "width": 0.4,
+            "style": "esriSLSSolid",
+            "type": "esriSLS"
+          },
+          "color": [
+            242,
+            230,
+            187,
+            255
+          ],
+          "style": "esriSFSSolid",
+          "type": "esriSFS"
+        },
+        "type": "simple"
+      },
+      "scaleSymbols": true,
+      "transparency": 0,
+      "labelingInfo": null
+    },
+    "geometryField": {
+      "modelName": "shape",
+      "nullable": true,
+      "editable": true,
+      "defaultValue": null,
+      "domain": null,
+      "name": "shape",
+      "alias": "Shape",
+      "type": "esriFieldTypeGeometry"
+    },
+    "copyrightText": "",
+    "zDefault": 0,
+    "geometryType": "esriGeometryPolygon"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "grid_counts": {
+    "stage10_centroid_cells": 241585,
+    "stage12b_total_intersecting_cells": 243931,
+    "stage12b_complete_interior_cells": 239287,
+    "stage12b_boundary_cells_total": 4644,
+    "stage12b_boundary_centroid_in": 2298,
+    "stage12b_boundary_centroid_out": 2346,
+    "stage12b_centroid_in_district": 241585,
+    "stage10_cell_id_exact_match": 1,
+    "district_vector_area_km2": 2416.0565,
+    "stage10_grid_area_km2": 2415.85,
+    "stage12b_overlap_area_km2": 2416.0565,
+    "stage12b_gross_polygon_area_km2": 2439.31
+  },
+  "geometry_validity": {
+    "grid_polygons_valid": 1,
+    "units_17_valid": 1,
+    "mandals_18_valid": 1,
+    "dsm_nan_cells": 0,
+    "slope_nan_cells": 0
+  },
+  "stage10_vs_12b_contradictions": {
+    "in_reserve_forest": {
+      "stage10_true_cells": 1228,
+      "stage10_contradictions_inTrue_distGt0": 195,
+      "stage12b_true_on_s10_subset": 1228,
+      "stage12b_true_all_cells": 1229,
+      "stage12b_contradictions_inTrue_distPolyGt0": 0,
+      "stage12b_edge_straddle_cells_distPoly0_distCentGt0": 196
+    },
+    "in_krishna_flood": {
+      "stage10_true_cells": 20319,
+      "stage10_contradictions_inTrue_distGt0": 994,
+      "stage12b_true_on_s10_subset": 20319,
+      "stage12b_true_all_cells": 20485,
+      "stage12b_contradictions_inTrue_distPolyGt0": 0,
+      "stage12b_edge_straddle_cells_distPoly0_distCentGt0": 1151
+    },
+    "in_hydro_waterbody": {
+      "stage10_true_cells": 15950,
+      "stage10_contradictions_inTrue_distGt0": 4672,
+      "stage12b_true_on_s10_subset": 15952,
+      "stage12b_true_all_cells": 16423,
+      "stage12b_contradictions_inTrue_distPolyGt0": 0,
+      "stage12b_edge_straddle_cells_distPoly0_distCentGt0": 4687
+    },
+    "in_flood_zone_mandal": {
+      "stage10_true_cells": 96726,
+      "stage10_contradictions_inTrue_distGt0": null,
+      "stage12b_true_on_s10_subset": 97232,
+      "stage12b_true_all_cells": 98114,
+      "stage12b_contradictions_inTrue_distPolyGt0": 0,
+      "stage12b_edge_straddle_cells_distPoly0_distCentGt0": 1388
+    }
+  },
+  "raster_qa": {
+    "dsm_elev": {
+      "path": "C:\\Guntur_School_Research\\08_Stage12_Revised_Preparation\\v1\\06_Stage12B_Technical_Preparation\\01_Processed_Rasters\\Guntur_Copernicus_DSM_30m_UTM44N_EGM2008.tif",
+      "dims": [
+        2436,
+        2252
+      ],
+      "valid_pixels": 2692335,
+      "nodata_pixels": 2793537,
+      "min": 1.0,
+      "max": 256.2766,
+      "mean": 23.4539,
+      "std": 18.9502,
+      "zero_count_valid": 0,
+      "neg_count_valid": 0
+    },
+    "slope_deg": {
+      "path": "C:\\Guntur_School_Research\\08_Stage12_Revised_Preparation\\v1\\06_Stage12B_Technical_Preparation\\01_Processed_Rasters\\Guntur_Copernicus_DSM_Slope_Deg_30m_UTM44N.tif",
+      "dims": [
+        2436,
+        2252
+      ],
+      "valid_pixels": 2692335,
+      "nodata_pixels": 2793537,
+      "min": 0.0,
+      "max": 46.6823,
+      "mean": 0.7189,
+      "std": 2.047,
+      "zero_count_valid": 15049,
+      "neg_count_valid": 0
+    },
+    "slope_pct": {
+      "path": "C:\\Guntur_School_Research\\08_Stage12_Revised_Preparation\\v1\\06_Stage12B_Technical_Preparation\\01_Processed_Rasters\\Guntur_Copernicus_DSM_Slope_Pct_30m_UTM44N.tif",
+      "dims": [
+        2436,
+        2252
+      ],
+      "valid_pixels": 2692335,
+      "nodata_pixels": 2793537,
+      "min": 0.0,
+      "max": 106.0518,
+      "mean": 1.2759,
+      "std": 3.8713,
+      "zero_count_valid": 15049,
+      "neg_count_valid": 0
+    }
+  }
+}

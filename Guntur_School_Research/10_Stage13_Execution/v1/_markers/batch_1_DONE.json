@@ -1,0 +1,73 @@
+{
+  "batch_id": "Batch 1",
+  "status": "DONE",
+  "qa_passed": true,
+  "completed_utc": "2026-12-10T14:54:54.820443+00:00",
+  "authorized_indicators_count": 18,
+  "authorized_indicators": [
+    "IND-A01",
+    "IND-A03",
+    "IND-A04",
+    "IND-A05",
+    "IND-A06",
+    "IND-A07",
+    "IND-A08a",
+    "IND-A08b",
+    "IND-A08c",
+    "IND-A09",
+    "IND-A10a",
+    "IND-A10b",
+    "IND-A10c",
+    "IND-A10d",
+    "IND-A11a",
+    "IND-A11b",
+    "IND-A11c",
+    "IND-A12"
+  ],
+  "pooled_stage12b_fields_accessed": false,
+  "upstream_manifests_reverified": 15,
+  "outputs": [
+    {
+      "relative_path": "01_Tier1_2_Tables/stage13_udise_5stratum_schools.csv",
+      "sha256": "832af020174fb986b9c272ba6edb662b9b295da3a0b784b8a4573af08b92738f"
+    },
+    {
+      "relative_path": "01_Tier1_2_Tables/stage13_udise_5stratum_units_17.csv",
+      "sha256": "f25156880edf6b4eac01adc0fe8544c6f3aef745fae3a3713e573701c5a2e79a"
+    },
+    {
+      "relative_path": "01_Tier1_2_Tables/stage13_udise_5stratum_disagg_matrix.csv",
+      "sha256": "c33131c537f6bd0be186f09d674f3cc9f9d67e23fd18fa3cb539b810057b39a3"
+    },
+    {
+      "relative_path": "01_Tier1_2_Tables/stage13_ind_a01_to_a12_summary.csv",
+      "sha256": "c75319e5ebf192c42019d584fcfca47f206ffe2a67eef22b27e9407c9e7711ec"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch1_Indicator_QA_Report.csv",
+      "sha256": "931c609f720e349377ec2fb7ace019c6070e5287ab6db0f834adf9bb6a4dde4f"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch1_Execution_Report.md",
+      "sha256": "cf8233571051b87256a8e0683f9bc6a94415e5d8ccca73da826a67230493b017"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch1_Lineage_Record.csv",
+      "sha256": "1f2a99f6ae4368a312a3b3d2be42ce1db1481c4b36c88ffa66149fbb2c440138"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch1_SHA256_Manifest.csv",
+      "sha256": "2374a640eeac9c8942d431b65f3192f7e9e88a638d5768c02163fd9a225a1407"
+    }
+  ],
+  "targeted_correction_utc": "2026-12-10T15:35:09.041361+00:00",
+  "targeted_corrections_applied": [
+    "DISC-B1-01",
+    "DISC-B1-02",
+    "DISC-B1-03",
+    "DISC-B1-04",
+    "DISC-B1-05"
+  ],
+  "final_sentinel_patch_utc": "2026-12-10T15:49:21.043850+00:00",
+  "residual_conditions_closed": true
+}

@@ -1,0 +1,61 @@
+{
+  "authorization_id": "AUTH-S14-ACT-A-01",
+  "version": "1.0.0",
+  "authorization_date": "2026-12-11",
+  "generated_utc": "2026-12-11T17:07:21.560460+00:00",
+  "approval_source": "Explicit user instruction in ChatGPT on 2026-12-11 approving Activity A (DEC-S14-AUT-A) only",
+  "parent_decision_package": "S14-PHASE1-SUPERVISOR-DECISION-AND-AUTHORIZATION-01",
+  "baseline_authorization_preserved": "AUTH-S14-P1_Final.json (unmodified)",
+  "approved_activity": "Activity A \u2014 Official public archive and interactive retrieval ONLY (14 bounded targets)",
+  "approved_target_count": 14,
+  "approved_target_ids": [
+    "INC02-GO-401",
+    "INC02-GO-180",
+    "INC02-GO-175",
+    "INC02-GO-145",
+    "INC02-GO-7",
+    "INC02-GO-120-GAZETTE-CHECK",
+    "INC02-REORG-186-GO",
+    "INC02-REORG-187-GO",
+    "INC02-REORG-188-GO",
+    "INC02-REORG-GAZ-485",
+    "INC02-REORG-GAZ-486",
+    "INC02-REORG-GAZ-487",
+    "INC02-LGD-2026-HIERARCHY",
+    "ADMIN-VILLAGE-MANDAL-XWALK"
+  ],
+  "activity_a_execution_authorized": true,
+  "institutional_requests_authorized": false,
+  "restricted_access_authorized": false,
+  "legal_transcription_authorized": false,
+  "legal_activation_authorized": false,
+  "parcel_execution_authorized": false,
+  "candidate_parcel_generation_authorized": false,
+  "suitability_scoring_authorized": false,
+  "ui_application_development_authorized": false,
+  "prohibited_work_packages": [
+    "WP14-03",
+    "WP14-04",
+    "WP14-05",
+    "WP14-06",
+    "WP14-07",
+    "WP14-08",
+    "WP14-09"
+  ],
+  "isolated_storage": {
+    "raw_intake_dir": "12_Stage14_Execution/v1/01_Raw_Intake/PUBLIC/Activity_A_01",
+    "validated_sources_dir": "12_Stage14_Execution/v1/02_Validated_Sources/Activity_A_01",
+    "authorization_dir": "12_Stage14_Execution/v1/03_QA_Reports/Activity_A_Authorization_01"
+  },
+  "mandatory_retrieval_rules": [
+    "Use official government archives and authoritative government portals only",
+    "Record exact source URL, retrieval UTC timestamp, document title, issuing authority, publication date, file size, SHA-256, and receipt sidecar",
+    "Preserve original files without modification",
+    "Keep G.O.186/187/188 strictly separate from Gazette 485/486/487; never infer equivalence from numbering or secondary notes",
+    "Record failed searches as NOT_ACQUIRED; failed retrieval never establishes nonexistence",
+    "Do not bypass CAPTCHA, authentication, access controls, TLS verification, or portal restrictions",
+    "If a user-operated CAPTCHA or interactive step is required, STOP cleanly and request user participation",
+    "Never use unofficial mirrors as substitutes for primary sources",
+    "Delete partial temporary downloads safely; never retain partial files as verified documents"
+  ]
+}

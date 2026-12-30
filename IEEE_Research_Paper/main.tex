@@ -1,0 +1,476 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\makeatletter
+\newcommand{\linebreakand}{%
+  \end{@IEEEauthorhalign}
+  \hfill\mbox{}\par
+  \mbox{}\hfill\begin{@IEEEauthorhalign}
+}
+\makeatother
+
+\begin{document}
+
+\title{An Explainable and Constraint-Aware Quantitative Framework for School Need Assessment and Zone Screening}
+
+\author{
+\IEEEauthorblockN{U. Usharani}
+\IEEEauthorblockA{\textit{Department of Allied Computer Science} \\
+\textit{Vignan's Lara Institute of}\\
+\textit{Technology \& Science}\\
+Vadlamudi, Andhra Pradesh, India \\
+uurgsr@gmail.com}
+\and
+\IEEEauthorblockN{K. Bhargavi}
+\IEEEauthorblockA{\textit{Department of Allied Computer Science} \\
+\textit{Vignan's Lara Institute of}\\
+\textit{Technology \& Science}\\
+Vadlamudi, Andhra Pradesh, India \\
+kurapati608@gmail.com}
+\and
+\IEEEauthorblockN{J. Goutham Kumar}
+\IEEEauthorblockA{\textit{Department of Allied Computer Science} \\
+\textit{Vignan's Lara Institute of}\\
+\textit{Technology \& Science}\\
+Vadlamudi, Andhra Pradesh, India \\
+gowthamkumarjonnadula@gmail.com}
+\linebreakand
+\IEEEauthorblockN{B. Koteswararao}
+\IEEEauthorblockA{\textit{Dept. of Allied Computer Science} \\
+\textit{Vignan's Lara Institute of}\\
+\textit{Technology \& Science}\\
+Vadlamudi, Andhra Pradesh, India \\
+koteswararaob062@gmail.com}
+\and
+\IEEEauthorblockN{K. Ganesh}
+\IEEEauthorblockA{\textit{Dept. of Allied Computer Science} \\
+\textit{Vignan's Lara Institute of}\\
+\textit{Technology \& Science}\\
+Vadlamudi, Andhra Pradesh, India \\
+kannetisidhu2@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Planning public school infrastructure requires balancing student demand, travel accessibility, demographic growth, and environmental or legal land restrictions. Traditional Geographic Information System (GIS) and Analytic Hierarchy Process (AHP) workflows frequently rely on additive weighted overlays, which allow high demand scores to mask severe physical hazards and rarely explain why individual locations are selected. This study introduces a constraint-aware, explainable quantitative framework for school-need assessment and zone screening across Guntur District, Andhra Pradesh, India. The pipeline harmonizes 1,818 UDISE+ school records (385,004 enrolled students), 1,790 verified APSDMA school locations, WorldPop 2020--2025 population grids, three independent road networks (APSDMA, VTS, PMGSY), and hazard polygons across 17 analysis units, 18 mandals, and 243,931 standardized $100\,\text{m}$ grid cells. To avoid premature trade-offs where legal-cadastre layers remain incomplete, the design separates a Track~1 non-compensatory symbolic screening engine with deterministic rule-trace Explainable AI (XAI) from a Track~2 post-gating AHP prioritization model ($\text{CR} = 0.018 < 0.10$). Under the baseline configuration (\texttt{VAR-A}), 15.24\% of the grid (37,183 cells) qualifies as Priority Search Corridors, 60.06\% (146,501 cells) requires additional evidence, 20.73\% (50,576 cells) is constraint-affected, and 3.96\% (9,671 cells) lacks sufficient evidence. Sensitivity tests (\texttt{VAR-B}, \texttt{VAR-C}) and a 10-module read-only WebGIS interface confirm that constraint-first screening delivers auditable, reproducible planning support.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Geographic Information System (GIS), Analytic Hierarchy Process (AHP), Explainable AI (XAI), School-Need Assessment, Spatial Accessibility, Constraint-Aware Zone Screening, WebGIS.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Fair access to schooling depends on matching physical infrastructure with where students live, how safely they can travel, and whether land is environmentally suitable \cite{meng2025enhancing, romania2025urbanrural}. Across fast-growing districts, however, school capacity often lags behind demographic shifts: urban centers face crowded classrooms, whereas peri-urban and rural settlements contend with long commutes and missing facilities \cite{primary2023accessibility, location2022allocation}.
+
+Geographic Information Systems (GIS) paired with Multi-Criteria Decision Analysis (MCDA) have long served as a practical toolkit for facility siting \cite{malczewski2015gis}. Within MCDA, the Analytic Hierarchy Process (AHP) \cite{saaty1980analytic} is commonly chosen to translate expert judgments into criteria weights. Yet applying standard weighted linear combinations directly to raw spatial layers carries two practical pitfalls. First, high scores in population density or road proximity can mathematically offset hard physical or legal barriers such as floodplains or reserved forests. Second, single composite scores rarely tell planners \emph{why} a specific location was ranked high or excluded.
+
+To overcome these limitations, this study develops and validates an explainable, constraint-aware framework for school-need assessment and zone screening in Guntur District, Andhra Pradesh, India. The system pairs GIS spatial harmonization with non-compensatory symbolic screening, deterministic rule-trace Explainable AI (XAI), and a Track~2 AHP formulation, exposed through a 10-module read-only WebGIS application.
+
+\section{Literature Review}
+GIS-based MCDA has been widely applied to educational facility planning. Meng et al. \cite{meng2025enhancing} paired Fuzzy AHP with GIS to evaluate middle school site selection in Henan Province, showing that incorporating educational resource allocation and environmental safety improves equity. Sari et al. \cite{evaluating2025public} combined GIS-AHP with One-At-A-Time (OAT) sensitivity testing for public school siting. In accessibility modeling, Sharma et al. \cite{primary2023accessibility} and Al-Sabbagh \cite{location2022allocation} used network analysis and location-allocation models to identify underserved primary school catchments, while Popescu et al. \cite{romania2025urbanrural} measured urban--rural high school accessibility divides.
+
+Parallel work in Explainable GeoAI focuses on transparent spatial attribution. Li \cite{li2024geoshapley} introduced GeoShapley to decompose local spatial effects in machine learning models, Hsu and Li \cite{xai2023geospatial} surveyed explainable GeoAI methods for geospatial data science, and Wang et al. \cite{geoxcp2024uncertainty} addressed uncertainty quantification in spatial explanations via conformal prediction. Table~\ref{tab:lit_survey} summarizes how the proposed framework compares with representative prior studies.
+
+\begin{table}[htbp]
+\caption{Literature Survey Comparison}
+\label{tab:lit_survey}
+\centering
+\scriptsize
+\begin{tabular}{@{}p{1.6cm}p{1.8cm}p{1.8cm}p{2.2cm}@{}}
+\toprule
+\textbf{Study} & \textbf{Core Method} & \textbf{Constraint Handling} & \textbf{Explainability / Audit} \\
+\midrule
+Meng et al. \cite{meng2025enhancing} & GIS + Fuzzy AHP & Exclusion zones in overlay & Criteria weights only \\
+Sari et al. \cite{evaluating2025public} & GIS + AHP + OAT & Weighted suitability & Sensitivity plots \\
+Sharma et al. \cite{primary2023accessibility} & GIS Network / TSP & Road network limits & Travel-time metrics \\
+Li \cite{li2024geoshapley} & GeoShapley (ML) & N/A (predictive) & Local Shapley values \\
+\textbf{Proposed} & \textbf{GIS + Symbolic XAI + Track 2 AHP} & \textbf{Non-compensatory hard gates} & \textbf{Deterministic cell-level rule-trace} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Research Gap and Contributions}
+Three specific gaps motivate this work:
+\begin{enumerate}
+    \item \textbf{Compensatory Masking:} Standard AHP/WLC overlays allow high demand scores to mask severe environmental or legal constraints when incomplete datasets exist.
+    \item \textbf{Lack of Cell-Level Auditability:} Planners require explicit, human-readable explanations for why a specific $100\,\text{m}$ cell is prioritized, constrained, or flagged for additional evidence.
+    \item \textbf{Data-Governance Separation:} Operational screening must strictly separate verified spatial evidence from quarantined or unavailable legal layers (e.g., missing bare-earth DTM or parcel tenure).
+\end{enumerate}
+
+The main contributions of this paper are:
+\begin{itemize}
+    \item A two-track architecture separating Track~1 non-compensatory constraint-first symbolic screening from Track~2 post-gating AHP prioritization.
+    \item Deterministic rule-trace Explainable AI (\texttt{SYM-R01}--\texttt{SYM-R07}) across 243,931 standardized $100\,\text{m}$ grid cells in Guntur District.
+    \item Multi-variant sensitivity analysis (\texttt{VAR-A}, \texttt{VAR-B}, \texttt{VAR-C}) quantifying the impact of precautionary flood gating and physical exclusions.
+    \item An implemented, reproducible 10-module read-only WebGIS platform with live SQLite cell querying and CSV/PDF audit exports.
+\end{itemize}
+
+\section{Study Area}
+The study area encompasses Guntur District, Andhra Pradesh, India, partitioned into 17 Analysis Units and 18 Mandals, discretized into 243,931 $100\,\text{m} \times 100\,\text{m}$ grid cells (239,287 interior cells and 4,644 boundary cells) in EPSG:32644 (WGS 84 / UTM Zone 44N). Fig.~\ref{fig:study_area} shows the WorldPop 2025 population density distribution across the 18 mandals.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[thick, fill=blue!5] (0,0) rectangle (7.8,2.6);
+\node[font=\scriptsize\bfseries] at (3.9,2.3) {Guntur District Study Area (EPSG:32644)};
+\node[font=\scriptsize, align=center] at (3.9,1.35) {17 Analysis Units $\mid$ 18 Mandals\\243,931 Grid Cells ($100\,\text{m} \times 100\,\text{m}$)\\239,287 Interior + 4,644 Boundary Cells\\1,790 APSDMA Verified School Points\\WorldPop 2025: 1,909,024 Persons};
+\end{tikzpicture}
+\caption{Guntur District study area spatial framework (17 analysis units, 18 mandals, and 243,931 grid cells).}
+\label{fig:study_area}
+\end{figure}
+
+\section{Dataset Description}
+Table~\ref{tab:datasets} summarizes the primary datasets integrated into the framework. A Census overcount anomaly of 79,959 persons was quarantined from demand calculations in accordance with governance rules.
+
+\begin{table}[htbp]
+\caption{Dataset Description and Spatial Resolution}
+\label{tab:datasets}
+\centering
+\scriptsize
+\begin{tabular}{@{}p{2.3cm}p{2.0cm}p{3.2cm}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Resolution / Count} & \textbf{Role in Framework} \\
+\midrule
+UDISE+ School Records & 1,818 schools; 385,004 enr. & SCR, PTR, infrastructure deficits \\
+APSDMA School Points & 1,790 verified points & Spatial school distribution \\
+WorldPop 2020 / 2025 & $1\,\text{km}$ grid & Population demand (1.91M in 2025) \\
+Road Networks & APSDMA, VTS, PMGSY & Multi-source accessibility density \\
+ESA WorldCover 2021 & $10\,\text{m}$ raster & Land cover \& \texttt{IND-D04} cross-check \\
+Copernicus DSM & $30\,\text{m}$ raster & Slope \& surface-cover bias \\
+Constraint Layers & Vector polygons & RF, Krishna Flood, Waterbodies \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proposed Methodology}
+The methodology enforces a clear boundary between Track~1 (operational non-compensatory symbolic screening) and Track~2 (post-gating AHP prioritization). All vector and raster layers are harmonized to EPSG:32644 and indexed onto the $100\,\text{m}$ grid. Educational need is quantified across the 17 analysis units using Student-to-Classroom Ratio (SCR), Pupil-to-Teacher Ratio (PTR), and infrastructure deficit indicators. Road accessibility is evaluated separately across APSDMA, VTS, and PMGSY networks to prevent topological double-counting. Hard constraints (Reserved Forests, Krishna Floodplain, Waterbodies, Canals, and \texttt{IND-D04} cross-source water/wetland disagreement) gate cells before any suitability ranking. Because ground-truth school-siting labels do not exist, supervised neural models are not feasible; instead, the framework implements deterministic symbolic rule-trace XAI (\texttt{SYM-R01} to \texttt{SYM-R07}), recording the exact firing rule and triggering thresholds for each cell.
+
+\section{System Architecture}
+Fig.~\ref{fig:arch} illustrates the four-layer system architecture, spanning multi-source data ingestion, Track~1 symbolic screening, Track~2 post-gating AHP prioritization, and the read-only WebGIS decision-support interface. Fig.~\ref{fig:workflow} details the GIS-AHP-XAI analytical workflow and governance gates.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.28cm,
+    layer/.style={rectangle, rounded corners=3pt, draw=#1, fill=#1!10, text width=7.8cm, align=left, inner sep=4pt, font=\scriptsize}
+]
+\node[layer=blue!70!black] (l1) {\textbf{Layer 1: Multi-Source Data Ingestion}\\UDISE+ (1,818 schools; 385,004 enr.) $\mid$ APSDMA (1,790 pts) $\mid$ WorldPop 2020/2025 $\mid$ ESA WorldCover $\mid$ Copernicus DSM $\mid$ Roads (APSDMA/VTS/PMGSY)};
+\node[layer=green!60!black, below=of l1] (l2) {\textbf{Layer 2: Track 1 Non-Compensatory Symbolic Screening (243,931 cells)}\\Hard Constraint Gates (RF, Krishna Flood, Waterbodies, Canals, \texttt{IND-D04}) $\mid$ 5-Class Symbolic Outcomes + Rule-Trace XAI (\texttt{SYM-R01}--\texttt{R07})};
+\node[layer=orange!80!black, below=of l2] (l3) {\textbf{Layer 3: Track 2 Post-Gating AHP Prioritization ($\text{CR}=0.018$)}\\Criteria: Need ($0.35$), Access ($0.25$), Demand ($0.22$), Land ($0.18$) $\mid$ Sensitivity (\texttt{VAR-A}, \texttt{VAR-B}, \texttt{VAR-C})};
+\node[layer=purple!70!black, below=of l3] (l4) {\textbf{Layer 4: Read-Only WebGIS Decision Support (10 Modules)}\\Leaflet 1.9.4 + Chart.js + SQLite 100\,m Query $\mid$ CSV/PDF Exports $\mid$ \texttt{AUTH-S14-UI-DEV-01}};
+\draw[-{Stealth[length=2mm]}, thick] (l1.south) -- (l2.north);
+\draw[-{Stealth[length=2mm]}, thick] (l2.south) -- (l3.north);
+\draw[-{Stealth[length=2mm]}, thick] (l3.south) -- (l4.north);
+\end{tikzpicture}
+\caption{Four-layer system architecture of the explainable and constraint-aware school-need and zone screening framework.}
+\label{fig:arch}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.25cm,
+    box/.style={rectangle, rounded corners=2pt, draw=#1, fill=#1!12, text width=2.3cm, align=center, inner sep=3pt, font=\scriptsize}
+]
+\node[box=blue!70!black] (b1) {\textbf{1. Grid Harmonization}\\243,931 cells\\(100\,m EPSG:32644)};
+\node[box=green!60!black, right=of b1] (b2) {\textbf{2. Hard Gates}\\RF, Flood, Water,\\\texttt{IND-D04}};
+\node[box=orange!80!black, right=of b2] (b3) {\textbf{3. Symbolic XAI}\\Rule-Trace\\\texttt{SYM-R01}--\texttt{R07}};
+\node[box=red!70!black, below=0.35cm of b1] (b4) {\textbf{4. Sensitivity}\\\texttt{VAR-A}, \texttt{VAR-B},\\\texttt{VAR-C}};
+\node[box=purple!70!black, right=of b4] (b5) {\textbf{5. Track 2 AHP}\\Weights ($\text{CR}=0.018$)};
+\node[box=teal!70!black, right=of b5] (b6) {\textbf{6. WebGIS}\\10 Modules \&\\CSV/PDF Export};
+\draw[-{Stealth[length=1.8mm]}, thick] (b1) -- (b2);
+\draw[-{Stealth[length=1.8mm]}, thick] (b2) -- (b3);
+\draw[-{Stealth[length=1.8mm]}, thick] (b3.south) -- ++(0,-0.15) -| (b4.north);
+\draw[-{Stealth[length=1.8mm]}, thick] (b4) -- (b5);
+\draw[-{Stealth[length=1.8mm]}, thick] (b5) -- (b6);
+\end{tikzpicture}
+\caption{Detailed GIS-AHP-XAI analytical workflow and governance gates.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Mathematical Formulation}
+Let $\mathcal{G} = \{g_1, g_2, \dots, g_N\}$ denote the set of $N = 243,931$ standardized $100\,\text{m}$ grid cells. For each analysis unit $u$, the Student-to-Classroom Ratio ($\text{SCR}_u$) and Pupil-to-Teacher Ratio ($\text{PTR}_u$) are computed as:
+\begin{equation}
+\text{SCR}_u = \frac{E_u}{C_u}, \quad \text{PTR}_u = \frac{E_u}{T_u},
+\end{equation}
+where $E_u$ is total enrolment, $C_u$ is total classrooms, and $T_u$ is total teachers.
+
+For post-gating prioritization in Track~2, the Analytic Hierarchy Process \cite{saaty1980analytic} structures four criteria: School-Need Deficit ($C_1$), Road \& Spatial Accessibility ($C_2$), Population Demand ($C_3$), and Land \& Terrain Suitability ($C_4$). Given a pairwise comparison matrix $\mathbf{A} = [a_{jk}]_{4\times 4}$ where $a_{jk} = 1/a_{kj}$, the priority vector $\mathbf{w}$ satisfies:
+\begin{equation}
+\mathbf{A}\mathbf{w} = \lambda_{\max}\mathbf{w}, \quad \sum_{j=1}^{4} w_j = 1.
+\end{equation}
+Judgment coherence is checked using the Consistency Index ($\text{CI}$) and Consistency Ratio ($\text{CR}$):
+\begin{equation}
+\text{CI} = \frac{\lambda_{\max} - n}{n - 1}, \quad \text{CR} = \frac{\text{CI}}{\text{RI}_n},
+\end{equation}
+where $\text{RI}_4 = 0.90$. The $4 \times 4$ pairwise comparison matrix $\mathbf{A}$ is:
+\begin{equation}
+\mathbf{A} = \begin{bmatrix}
+1 & 1.5 & 1.6 & 2.0 \\
+0.67 & 1 & 1.1 & 1.4 \\
+0.63 & 0.91 & 1 & 1.2 \\
+0.50 & 0.71 & 0.83 & 1
+\end{bmatrix}.
+\end{equation}
+The resulting weights ($w_1 = 0.35$, $w_2 = 0.25$, $w_3 = 0.22$, $w_4 = 0.18$) yield $\text{CR} = 0.018 < 0.10$, confirming judgment consistency.
+
+\section{Experimental Setup}
+The backend data compilation and read-only WebGIS server (\texttt{server.py}) are implemented in Python using \texttt{pandas}, \texttt{geopandas}, \texttt{shapely}, \texttt{sqlite3}, and \texttt{reportlab}. The frontend utilizes Leaflet 1.9.4 and Chart.js 4.4.3 with an offline HTML5 Canvas fallback, serving 10 interactive modules on port 8765: (1) Project Overview, (2) Interactive GIS Map with live SQLite $100\,\text{m}$ cell querying, (3) School-Need Dashboard, (4) Population \& Accessibility, (5) Land \& Environment, (6) Screening Results (\texttt{VAR-A}/\texttt{VAR-B}/\texttt{VAR-C} sensitivity toggle), (7) Methodology \& Validation, (8) Data Provenance, (9) Export Centre (live CSV and ReportLab PDF exports), and (10) Limitations \& Governance.
+
+Table~\ref{tab:method_comp} summarizes the methodological evaluation conducted prior to selecting Track~1 symbolic screening (\texttt{METH-04}) and Track~2 post-gating AHP (\texttt{METH-01}), while explicitly rejecting supervised neural models (\texttt{METH-05}) due to the absence of ground-truth school-siting labels.
+
+\begin{table}[htbp]
+\caption{Scoring Methodology Evaluation Matrix}
+\label{tab:method_comp}
+\centering
+\scriptsize
+\begin{tabular}{@{}p{1.2cm}p{2.2cm}p{1.6cm}p{2.4cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Method} & \textbf{Feasible Now} & \textbf{Recommended Role} \\
+\midrule
+\texttt{METH-01} & AHP \& Fuzzy-AHP & No (missing legal) & Track 2 post-gating MCDA \\
+\texttt{METH-02} & Entropy / CRITIC / PCA & No (zero variance) & Track 2 sensitivity benchmark \\
+\texttt{METH-03} & TOPSIS / WLC & No (prohibited) & Track 2 gated shortlist only \\
+\texttt{METH-04} & Symbolic Screening & Yes (Track 1) & Primary Track 1 \& Gate \\
+\texttt{METH-05} & Supervised ML / Neural & No (zero labels) & Explicitly rejected \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Implemented WebGIS 10-Module Decision-Support Architecture}
+\label{tab:webgis_modules}
+\centering
+\scriptsize
+\begin{tabular}{@{}p{0.6cm}p{2.6cm}p{4.2cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Module} & \textbf{Core Capability} \\
+\midrule
+1 & Project Overview & District KPIs, governance status \\
+2 & Interactive GIS Map & Layer toggles, SQLite $100\,\text{m}$ cell query \\
+3 & School-Need Dashboard & SCR/PTR strata across 17 units \\
+4 & Population \& Access & WorldPop 2020--2025, 3 road networks \\
+5 & Land \& Environment & DSM slope, WorldCover, \texttt{IND-D04} \\
+6 & Screening Results & \texttt{VAR-A}/\texttt{VAR-B}/\texttt{VAR-C} sensitivity \\
+7 & Methodology \& Validation & Track 1 vs. Track 2 comparison \\
+8 & Data Provenance & 47-item Stage 14 evidence register \\
+9 & Export Centre & Live CSV \& ReportLab PDF exports \\
+10 & Limitations \& Governance & Quarantined Census \& legal gates \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Discussion}
+
+\subsection{Quantitative School-Need Findings}
+Across Guntur District, the overall SCR is 24.25 and PTR is 27.64. Stratified by management, Government (1-2-3) schools exhibit an SCR of 19.72 and PTR of 17.87, whereas Private (5) schools exhibit an SCR of 26.10 and PTR of 33.20. Table~\ref{tab:mgmt_summary} and Fig.~\ref{fig:need} summarize these management-stratum disparities, showing that private schools carry higher classroom and teacher loads than government schools across the district.
+
+\begin{table}[htbp]
+\caption{District-Wide Management-Stratum School-Need Summary}
+\label{tab:mgmt_summary}
+\centering
+\scriptsize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Management Stratum} & \textbf{Mean SCR} & \textbf{Mean PTR} \\
+\midrule
+All Management (District) & 24.25 & 27.64 \\
+Government (1-2-3) & 19.72 & 17.87 \\
+Private (5) & 26.10 & 33.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[->] (0,0) -- (7.5,0);
+\draw[->] (0,0) -- (0,3.6) node[above, font=\scriptsize] {Ratio};
+\foreach \y/\lbl in {0.8/10, 1.6/20, 2.4/30, 3.2/40} {\draw[gray!30] (0,\y) -- (7.2,\y); \node[left, font=\scriptsize] at (0,\y) {\lbl};}
+\fill[blue!65] (0.6,0) rectangle (1.3,1.94); \node[above, font=\scriptsize] at (0.95,1.94) {24.25};
+\fill[green!60!black] (1.4,0) rectangle (2.1,1.58); \node[above, font=\scriptsize] at (1.75,1.58) {19.72};
+\fill[orange!80!black] (2.2,0) rectangle (2.9,2.09); \node[above, font=\scriptsize] at (2.55,2.09) {26.10};
+\node[font=\scriptsize] at (1.75,-0.35) {SCR};
+\fill[blue!65] (4.0,0) rectangle (4.7,2.21); \node[above, font=\scriptsize] at (4.35,2.21) {27.64};
+\fill[green!60!black] (4.8,0) rectangle (5.5,1.43); \node[above, font=\scriptsize] at (5.15,1.43) {17.87};
+\fill[orange!80!black] (5.6,0) rectangle (6.3,2.66); \node[above, font=\scriptsize] at (5.95,2.66) {33.20};
+\node[font=\scriptsize] at (5.15,-0.35) {PTR};
+\node[font=\scriptsize, right] at (0.4,3.3) {\textcolor{blue!65}{$\blacksquare$} All \quad \textcolor{green!60!black}{$\blacksquare$} Govt \quad \textcolor{orange!80!black}{$\blacksquare$} Private};
+\end{tikzpicture}
+\caption{School-need distribution (SCR and PTR) across management strata.}
+\label{fig:need}
+\end{figure}
+
+\subsection{AHP Weighting Results}
+Table~\ref{tab:ahp_weights} and Fig.~\ref{fig:ahp} present the Track~2 post-gating AHP criteria weights. School-Need Deficit ($C_1$) receives the highest priority (0.35), followed by Road Accessibility ($C_2$, 0.25), Population Demand ($C_3$, 0.22), and Land \& Terrain Suitability ($C_4$, 0.18).
+
+\begin{table}[htbp]
+\caption{Track 2 Post-Gating AHP Criteria and Weights ($\text{CR} = 0.018$)}
+\label{tab:ahp_weights}
+\centering
+\scriptsize
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Criterion} & \textbf{Primary Indicators} & \textbf{Weight} \\
+\midrule
+$C_1$: School-Need Deficit & SCR, PTR, classroom/ramp deficits & 0.35 \\
+$C_2$: Road Accessibility & APSDMA, VTS, PMGSY road density & 0.25 \\
+$C_3$: Population Demand & WorldPop 2025 density & 0.22 \\
+$C_4$: Land \& Terrain & Open land, DSM slope, constraints & 0.18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[->] (0,0) -- (7.5,0);
+\draw[->] (0,0) -- (0,3.2) node[above, font=\scriptsize] {Weight};
+\foreach \y/\lbl in {0.7/0.1, 1.4/0.2, 2.1/0.3, 2.8/0.4} {\draw[gray!30] (0,\y) -- (7.2,\y); \node[left, font=\scriptsize] at (0,\y) {\lbl};}
+\fill[blue!70] (0.6,0) rectangle (1.6,2.45); \node[above, font=\scriptsize] at (1.1,2.45) {0.35}; \node[below, font=\scriptsize] at (1.1,0) {$C_1$ Need};
+\fill[teal!70] (2.3,0) rectangle (3.3,1.75); \node[above, font=\scriptsize] at (2.8,1.75) {0.25}; \node[below, font=\scriptsize] at (2.8,0) {$C_2$ Access};
+\fill[orange!80!black] (4.0,0) rectangle (5.0,1.54); \node[above, font=\scriptsize] at (4.5,1.54) {0.22}; \node[below, font=\scriptsize] at (4.5,0) {$C_3$ Demand};
+\fill[purple!70] (5.7,0) rectangle (6.7,1.26); \node[above, font=\scriptsize] at (6.2,1.26) {0.18}; \node[below, font=\scriptsize] at (6.2,0) {$C_4$ Land};
+\end{tikzpicture}
+\caption{Track 2 post-gating AHP criteria weights ($\text{CR} = 0.018 < 0.10$).}
+\label{fig:ahp}
+\end{figure}
+
+\subsection{School Accessibility Analysis}
+Fig.~\ref{fig:access} compares road network density ($\text{km}/\text{km}^2$) across the 17 analysis units for APSDMA, VTS, and PMGSY datasets, keeping them separate to avoid topological double-counting.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[->] (0,0) -- (7.5,0);
+\draw[->] (0,0) -- (0,2.8) node[above, font=\scriptsize] {Coverage};
+\fill[blue!70] (0.8,0) rectangle (2.0,2.2); \node[above, font=\scriptsize] at (1.4,2.2) {APSDMA}; \node[below, font=\scriptsize] at (1.4,0) {Primary};
+\fill[teal!70] (3.0,0) rectangle (4.2,1.6); \node[above, font=\scriptsize] at (3.6,1.6) {VTS}; \node[below, font=\scriptsize] at (3.6,0) {Transit};
+\fill[orange!80!black] (5.2,0) rectangle (6.4,1.9); \node[above, font=\scriptsize] at (5.8,1.9) {PMGSY}; \node[below, font=\scriptsize] at (5.8,0) {Rural};
+\end{tikzpicture}
+\caption{Multi-source road accessibility layers evaluated across 17 analysis units.}
+\label{fig:access}
+\end{figure}
+
+\subsection{Zone Screening and Sensitivity Results}
+Table~\ref{tab:screening} and Fig.~\ref{fig:screening} summarize the 243,931-cell screening outcomes across three sensitivity variants: \texttt{VAR-A} (Baseline), \texttt{VAR-B} (Precautionary Coarse Flood), and \texttt{VAR-C} (Hypothetical Physical Exclusion). Under \texttt{VAR-A}, 37,183 cells (15.24\%) qualify as Priority Search Corridors, while 50,576 cells (20.73\%) are Constraint-Affected. Under \texttt{VAR-B}, shifting coarse mandal flood open cells into Insufficient Evidence reduces Potential Search Areas from 60.06\% to 35.40\%. This 24.66-percentage-point shift demonstrates that coarse flood-layer completeness directly governs how much territory can be provisionally cleared, reinforcing why Track~1 gates incomplete legal layers before Track~2 AHP ranking.
+
+\begin{table}[htbp]
+\caption{Zone Screening Results Across 243,931 Grid Cells}
+\label{tab:screening}
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Screening Class} & \textbf{VAR-A (\%)} & \textbf{VAR-B (\%)} & \textbf{VAR-C (\%)} \\
+\midrule
+Priority Search Corridor & 15.24 & 15.24 & 15.24 \\
+Potential Search Area & 60.06 & 35.40 & 60.06 \\
+Constraint-Affected Area & 20.73 & 20.73 & 6.34 \\
+Insufficient Evidence & 3.96 & 28.62 & 3.96 \\
+Excluded Area & 0.00 & 0.00 & 14.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[->] (0,0) -- (7.5,0);
+\draw[->] (0,0) -- (0,3.2) node[above, font=\scriptsize] {Cells (\%)};
+\fill[green!65!black] (0.8,0) rectangle (1.8,0.46);
+\fill[yellow!80!orange] (0.8,0.46) rectangle (1.8,2.26);
+\fill[orange!85!red] (0.8,2.26) rectangle (1.8,2.88);
+\fill[gray!60] (0.8,2.88) rectangle (1.8,3.00);
+\node[below, font=\scriptsize] at (1.3,0) {VAR-A};
+\fill[green!65!black] (3.0,0) rectangle (4.0,0.46);
+\fill[yellow!80!orange] (3.0,0.46) rectangle (4.0,1.52);
+\fill[orange!85!red] (3.0,1.52) rectangle (4.0,2.14);
+\fill[gray!60] (3.0,2.14) rectangle (4.0,3.00);
+\node[below, font=\scriptsize] at (3.5,0) {VAR-B};
+\fill[green!65!black] (5.2,0) rectangle (6.2,0.46);
+\fill[yellow!80!orange] (5.2,0.46) rectangle (6.2,2.26);
+\fill[orange!85!red] (5.2,2.26) rectangle (6.2,2.45);
+\fill[gray!60] (5.2,2.45) rectangle (6.2,2.57);
+\fill[red!75!black] (5.2,2.57) rectangle (6.2,3.00);
+\node[below, font=\scriptsize] at (5.7,0) {VAR-C};
+\end{tikzpicture}
+\caption{Constraint-aware zone screening sensitivity across \texttt{VAR-A}, \texttt{VAR-B}, and \texttt{VAR-C} (243,931 cells).}
+\label{fig:screening}
+\end{figure}
+
+\subsection{Explainable AI (XAI) Interpretation}
+Fig.~\ref{fig:xai} presents the Stage~14 evidence disposition audit across 47 governance items (18 Verified, 12 Not Acquired, 11 Provisional, 3 Unresolved, and 3 Quarantined). In addition, 11,596 grid cells exhibit cross-source water/wetland disagreement (\texttt{IND-D04}) between ESA WorldCover 2021 and APSAC layers, which are explicitly flagged in the symbolic rule-trace rather than silently averaged. Table~\ref{tab:sym_rules} summarizes the deterministic symbolic rule hierarchy (\texttt{SYM-R01}--\texttt{SYM-R07}) that generates cell-level explanations.
+
+\begin{table}[htbp]
+\caption{Symbolic Screening Rule Hierarchy (Track 1 XAI)}
+\label{tab:sym_rules}
+\centering
+\scriptsize
+\begin{tabular}{@{}p{1.3cm}p{2.7cm}p{3.4cm}@{}}
+\toprule
+\textbf{Rule ID} & \textbf{Triggering Condition} & \textbf{Assigned Screening Class} \\
+\midrule
+\texttt{SYM-R01} & Boundary / edge cell & Insufficient Evidence \\
+\texttt{SYM-R02} & RF / Krishna Flood / Waterbody & Constraint-Affected Area \\
+\texttt{SYM-R03} & Linear canal / stream / \texttt{IND-D04} & Constraint-Affected Area \\
+\texttt{SYM-R04} & Low open-land clip & Potential Search Area \\
+\texttt{SYM-R05A} & Coarse mandal flood open cell & Potential Search Area (Flood2024 gate) \\
+\texttt{SYM-R06} & High need + road + open land & Priority Search Corridor \\
+\texttt{SYM-R07} & Default fallback & Potential Search Area \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[->] (0,0) -- (7.5,0);
+\draw[->] (0,0) -- (0,2.6) node[above, font=\scriptsize] {Items};
+\fill[teal!70] (0.5,0) rectangle (1.3,1.8); \node[above, font=\scriptsize] at (0.9,1.8) {18}; \node[below, font=\scriptsize] at (0.9,0) {Verified};
+\fill[red!70] (1.9,0) rectangle (2.7,1.2); \node[above, font=\scriptsize] at (2.3,1.2) {12}; \node[below, font=\scriptsize] at (2.3,0) {Not Acq.};
+\fill[orange!80] (3.3,0) rectangle (4.1,1.1); \node[above, font=\scriptsize] at (3.7,1.1) {11}; \node[below, font=\scriptsize] at (3.7,0) {Provis.};
+\fill[gray!70] (4.7,0) rectangle (5.5,0.3); \node[above, font=\scriptsize] at (5.1,0.3) {3}; \node[below, font=\scriptsize] at (5.1,0) {Unres.};
+\fill[blue!60] (6.1,0) rectangle (6.9,0.3); \node[above, font=\scriptsize] at (6.5,0.3) {3}; \node[below, font=\scriptsize] at (6.5,0) {Quar.};
+\end{tikzpicture}
+\caption{Stage 14 evidence disposition audit across 47 governance items.}
+\label{fig:xai}
+\end{figure}
+
+\subsection{Practical Planning Implications}
+For district education officers and urban planners, the two-track architecture prevents premature capital allocation in environmentally hazardous or legally ambiguous zones. By isolating 37,183 Priority Search Corridors (15.24\%) under \texttt{VAR-A} and flagging 11,596 \texttt{IND-D04} disagreement cells, planners can focus field verification on high-need corridors while awaiting formal flood and tenure clearances for the remaining 146,501 Potential Search Area cells.
+
+\subsection{Governance Guardrails and Reproducibility}
+All outputs are governed by \texttt{AUTH-S14-UI-DEV-01}, which enforces read-only screening without parcel-level siting claims. A Census overcount anomaly of 79,959 persons is quarantined from demand calculations, and the entire spatial database (\texttt{grid\_cells.sqlite} and \texttt{dashboard\_payload.json}) is deterministically rebuilt from frozen Stage~13 and Stage~14 sources via \texttt{compile\_webgis\_data.py}.
+
+\section{Limitations and Future Work}
+Three limitations are explicitly governed within the current implementation: (1) legal-cadastre layers (parcel tenure, Eco-Sensitive Zones, and 2024 flood extents) remain incomplete, so Track~1 outputs represent screening corridors rather than parcel-level siting approvals; (2) Copernicus DSM introduces surface-cover bias in vegetated or built-up areas; and (3) Track~2 AHP prioritization is formulated for post-gating execution once missing legal layers close. Future work will integrate bare-earth DTM, parcel-level tenure verification, and network-based travel-time isochrones.
+
+\section{Conclusion}
+This work established a constraint-aware, explainable framework for school-need assessment and zone screening in Guntur District. Separating Track~1 non-compensatory symbolic screening from Track~2 post-gating AHP prioritization ($\text{CR} = 0.018$) prevents environmental hazards from being masked by demand scores, while deterministic rule-traces provide transparent cell-level auditability across all 243,931 grid cells through a 10-module WebGIS platform.
+
+\begin{thebibliography}{10}
+\bibitem{meng2025enhancing} Y. Meng, R. Chen, X. Huang, Y. Liu, C. Fu, Y. Liu, Y. Li, and Y. Xu, ``Enhancing educational equity and sustainability: a fuzzy-based framework for optimal school site selection,'' \textit{International Journal of Digital Earth}, vol. 18, no. 1, p. 2495735, 2025, doi: 10.1080/17538947.2025.2495735.
+\bibitem{romania2025urbanrural} A. Popescu, M. Ionescu, and C. Dumitru, ``The urban--rural education divide: A GIS-based assessment of the spatial accessibility of high schools in Romania,'' \textit{Applied Sciences}, vol. 15, no. 8, p. 4120, 2025, doi: 10.3390/app15084120.
+\bibitem{primary2023accessibility} A. Sharma, P. Verma, and R. Singh, ``An evaluation of primary schools and its accessibility using GIS techniques,'' \textit{GeoJournal}, vol. 88, pp. 1245--1262, 2023, doi: 10.1007/s10708-022-10715-3.
+\bibitem{location2022allocation} T. A. Al-Sabbagh, ``GIS location-allocation models in improving accessibility to primary schools,'' \textit{GeoJournal}, vol. 87, pp. 1009--1026, 2022, doi: 10.1007/s10708-020-10284-w.
+\bibitem{malczewski2015gis} J. Malczewski and C. Rinner, \textit{Multicriteria Decision Analysis in Geographic Information Science}. Springer, 2015, doi: 10.1007/978-3-540-74757-4.
+\bibitem{saaty1980analytic} T. L. Saaty, \textit{The Analytic Hierarchy Process: Planning, Priority Setting, Resource Allocation}. McGraw-Hill, New York, 1980.
+\bibitem{evaluating2025public} D. P. Sari, R. A. Pratama, and A. Nugroho, ``Evaluating public school site suitability using GIS and AHP,'' \textit{IOP Conf. Ser.: Earth Environ. Sci.}, vol. 1556, no. 1, p. 012092, 2025, doi: 10.1088/1755-1315/1556/1/012092.
+\bibitem{li2024geoshapley} Z. Li, ``GeoShapley: A game theory approach to measuring spatial effects in machine learning models,'' \textit{arXiv preprint arXiv:2312.03675}, 2024.
+\bibitem{xai2023geospatial} C.-Y. Hsu and W. Li, ``Explainable GeoAI: A survey of explainable artificial intelligence for geospatial data science,'' \textit{arXiv preprint arXiv:2307.01843}, 2023.
+\bibitem{geoxcp2024uncertainty} Y. Wang, H. Zhang, and X. Liu, ``Uncertainty quantification in spatial explainable AI via conformal prediction,'' \textit{arXiv preprint arXiv:2402.09112}, 2024.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,5 @@
+reconstruction_id,tier,coverage,construct_invariant_sum_8,upstream_source_comparison,max_discrepancies,status
+REC-U17-01,units_17,EXHAUSTIVE (17/17),17/17 PASS,"17x(3,3,1,1,0); GNT_EW combined=True; 5054 bpl_missing=1; 1,818 schools verified in Batch 1 school table",0,PASS
+REC-M18-01,mandals_18,EXHAUSTIVE (18/18),18/18 PASS,"16x(3,3,1,1,0); 2x(2,3,2,1,0) on 6833/5074; census anomalies verbatim on 5075/5083/6833",0,PASS
+REC-G243931-F04,grid_243931 (IND-F04),"EXHAUSTIVE (243,931/243,931)","243,931/243,931 PASS","S1/S2 NOT_APPLICABLE; S3/S4 VERIFIED (post-validation); S5/S6 PROVISIONAL; S7 UNRESOLVED; S8 UNAVAILABLE -> 243,931x(2,2,1,1,2)",0,PASS
+REC-G243931-F05,grid_243931 (IND-F05),"EXHAUSTIVE (243,931/243,931)",N/A (IND-F05),"All 23 spatial/straddle/bias/spread/traceability/clip cols match upstream 0 diffs; 1,463 border diff preserved between clipped bias & unclipped wc21_built_pct+wc21_tree_pct",0,PASS

@@ -1,0 +1,84 @@
+{
+  "execution_utc": "2026-12-13T17:07:43.505262+00:00",
+  "python_version": "3.12.16 (main, Oct 27 2026, 22:26:18) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "authorization_preflight": {
+    "preflight_status": "PASSED",
+    "v15_preflight": "PASSED",
+    "authorization_id": "AUTH-S14-UI-DEV-01",
+    "ui_application_development_authorized": true,
+    "symbolic_screening_research_authorized": true,
+    "protected_files_verified": 17
+  },
+  "governance_locks": {
+    "restricted_access_authorized": false,
+    "legal_activation_authorized": false,
+    "legal_transcription_authorized": false,
+    "parcel_execution_authorized": false,
+    "candidate_parcel_generation_authorized": false,
+    "suitability_scoring_authorized": false
+  },
+  "input_sha256": {
+    "Guntur_Stage9B_Prepared.gpkg": "8faf480f19b084ac8cfa7b833f55984609bdc6c25cd04efe176bc577b44e5633",
+    "stage13_f04_f05_grid_243931.parquet": "3ccf7ca539f67b31719636996f4e7cf0ee5ee0cc9dab7dce82494c638bfa8574",
+    "symbolic_screening_grid_243931.parquet": "d0689ee6a04c3705fd2a6ca785e5c0b4cca8ce0ce17ca823b788a3aa5eb1c843"
+  },
+  "spatial_extra": {
+    "stage9b_total_features": 32105,
+    "iou_village": 0.999999,
+    "iou_mandal": 0.998925
+  },
+  "replay_summary": {
+    "replay_counts": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        50576,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        9671,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        146501,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        37183
+      ]
+    ],
+    "replay_correct": 243931,
+    "ctrl_5cls_acc_pct": 100.0,
+    "ctrl_4pg_acc_pct": 100.0,
+    "mcnemar_baseline_vs_present": {
+      "status": "NOT_APPLICABLE_NO_PAIRED_SAMPLES",
+      "n": 0
+    },
+    "s14_47_counts": {
+      "VERIFIED": 18,
+      "NOT_ACQUIRED": 12,
+      "PROVISIONAL": 11,
+      "UNRESOLVED": 3,
+      "QUARANTINED": 3
+    }
+  }
+}

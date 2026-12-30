@@ -1,0 +1,61 @@
+{
+  "authorization_id": "AUTH-S14-P1",
+  "decision_record_id": "DEC-S14-P1-COND-01",
+  "decision": "APPROVE_WITH_CONDITIONS \u2014 BOUNDED_PHASE1_AUTHORIZATION_PREPARATION",
+  "generated_utc": "2026-12-11T15:06:27.130903+00:00",
+  "status": "DRAFT_AWAITING_FINAL_APPROVAL",
+  "authorized_work_packages": [
+    "WP14-01",
+    "WP14-02"
+  ],
+  "execution_authorized": false,
+  "restricted_access_authorized": false,
+  "parcel_execution_authorized": false,
+  "legal_activation_authorized": false,
+  "prohibited_work_packages": [
+    "WP14-03",
+    "WP14-04",
+    "WP14-05",
+    "WP14-06",
+    "WP14-07",
+    "WP14-08",
+    "WP14-09"
+  ],
+  "permitted_upon_final_approval": [
+    "Official public-source retrieval with full URI, timestamp, and SHA-256 receipts",
+    "Logging formal institutional requisitions (no implied release or portal bypass)",
+    "Controlled raw evidence intake into separately versioned Stage 14 Phase 1 workspace (12_Stage14_Execution/)",
+    "Technical source validation including dual-reviewer visual transcription and independent adjudication for G.O.4 and G.O.273 tables",
+    "Provenance sidecars and SHA-256 cryptographic verification",
+    "Evidence-gap status updates isolated within the separately versioned Phase 1 execution workspace"
+  ],
+  "explicitly_prohibited_actions": [
+    "Execution of WP14-03 through WP14-09",
+    "Legal-rule activation or statutory buffer/setback enforcement (legal_rule_status stays INACTIVE_PENDING_STAGE12A_LEGAL_COMPLETENESS)",
+    "Candidate parcel generation or parcel suitability analysis",
+    "Suitability scores, MCDA weights, ranks, percentiles, or arbitrary thresholds",
+    "Access-control bypass, guessed credentials, or unauthorized portal access",
+    "Silent vertical datum assumption (EPSG:3855 != MSL) or silent elevation transformation",
+    "Equating COP-DEM HEM/WBM/EDM/FLM auxiliary masks with certified local terrain, flood, or hydrological evidence",
+    "Forced matching of 1,818 UDISE+ and 1,790 APSDMA schools or altering quarantined Census 2011 (79,959 gap)",
+    "Modification of Stage 13 (Batches 0-7) or frozen Stage 14 Initial Readiness Review / Phase 1 Approval deliverables"
+  ],
+  "mandatory_amendments": [
+    "AMD-S14-P1-01",
+    "AMD-S14-P1-02",
+    "AMD-S14-P1-03",
+    "AMD-S14-P1-04"
+  ],
+  "evidence_disposition_semantics": {
+    "ACCEPTED_FOR_DOWNSTREAM_WP": "Technical acceptance strictly for named downstream_wp only; never certifies legal validity, ownership, vacancy, transferability, or parcel suitability",
+    "PROVISIONAL_WITH_CAVEATS": "Retained verbatim with explicit coverage/scale/completeness caveats",
+    "QUARANTINED": "Preserved verbatim without adjustment (Census 79,959 gap; unlinked schools)",
+    "REJECTED": "Excluded from downstream pipelines due to hash, authenticity, datum, OCR, or topology failure"
+  },
+  "frozen_baselines_sha256": {
+    "stage13_manifest_37_sha256": "74a038e9f739ff565988c5c86e316626d15f9ad3be9d21b6919bdb22cf02d320",
+    "stage13_marker_38_sha256": "d1dda90ba6a44e4b96fc5eeaf0dff4d6ef1c63152105051aa77c95fe821bb5e7",
+    "stage14_initial_manifest_8_sha256": "49f988a0bd5c2c7b75a281dfdd675252c60094ab76a9b4b36a74c76327c48db7",
+    "stage14_phase1_manifest_7_sha256": "b8e1e93b22cba1f17ff3a57a5da70dd4ec8ca86ab94a0b2a3a3c4c911937a2f9"
+  }
+}

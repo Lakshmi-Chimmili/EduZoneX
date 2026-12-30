@@ -1,0 +1,124 @@
+{
+  "plan_version": "v1.1_Runtime_Guards",
+  "design_baseline": "09_Stage13_Design/v1.2/",
+  "execution_authorized": false,
+  "isolated_output_root": "10_Stage13_Execution/v1",
+  "blk_02_resolution": {
+    "status": "RESOLVED",
+    "selected_architecture": "OPTION_A_UNIFIED_DEPENDENCY_BATCHES",
+    "forbidden_phase_split": [
+      "Stage13A",
+      "Stage13B"
+    ],
+    "active_batches": [
+      "Batch 0",
+      "Batch 1",
+      "Batch 2",
+      "Batch 3",
+      "Batch 4",
+      "Batch 5",
+      "Batch 6",
+      "Batch 7"
+    ],
+    "total_active_indicators": 43,
+    "total_sensitivity_tests": 7
+  },
+  "rev_01_sequential_chains": {
+    "Batch 1": [
+      [
+        "IND-A08a",
+        "IND-A08b"
+      ]
+    ],
+    "Batch 4": [
+      [
+        "IND-E02",
+        "IND-E05"
+      ]
+    ]
+  },
+  "rev_02_batch3_hard_prerequisite": {
+    "required_marker": "_markers/batch_3_DONE.json",
+    "prerequisite_indicator": "IND-D02",
+    "dependent_batches": [
+      "Batch 4",
+      "Batch 5",
+      "Batch 6"
+    ],
+    "explicitly_gated_batch4_indicators": [
+      "IND-B02",
+      "IND-B03",
+      "IND-C05",
+      "IND-D03",
+      "IND-D04",
+      "IND-E02",
+      "IND-E03",
+      "IND-E05"
+    ]
+  },
+  "rev_03_batch0_verification_targets": {
+    "manifests": [
+      "05_Stage9B_Prepared/v2/04_Reports/Stage9B_SHA256_Manifest.csv",
+      "06_Stage10_Features/v1/04_Reports/Stage10_SHA256_Manifest.csv",
+      "07_Stage11_Design/Stage11_SHA256_Manifest.csv",
+      "07_Stage11_Design_Revision/v1/Stage11A_SHA256_Manifest.csv",
+      "08_Stage12_Revised_Preparation/v1/05_Reports/Stage12A/Stage12A_SHA256_Manifest.csv",
+      "08_Stage12_Revised_Preparation/v1/05_Reports/Stage12A_Revision/Stage12A_Revision_SHA256_Manifest.csv",
+      "08_Stage12_Revised_Preparation/v1/06_Stage12B_Technical_Preparation/04_Reports/Stage12B_SHA256_Manifest.csv",
+      "08_Stage12_Revised_Preparation/v1/07_Stage12B_Targeted_Audit/Stage12B_Targeted_Audit_SHA256.csv",
+      "08_Stage12_Revised_Preparation/v1/06_Stage12B_Technical_Preparation_v2/04_Reports/Stage12B_v2_SHA256_Manifest.csv",
+      "09_Stage13_Design/v1/Stage13_Design_SHA256_Manifest.csv",
+      "09_Stage13_Design/Supervisor_Review/v1/Stage13_Supervisor_Review_SHA256.csv",
+      "09_Stage13_Design/v1.1/Stage13_Design_v1.1_SHA256_Manifest.csv",
+      "09_Stage13_Design/v1.2/Stage13_Design_v1.2_SHA256_Manifest.csv",
+      "09_Stage13_Design/Supervisor_Review/v1.2/Stage13_v1.2_Independent_Audit_SHA256.csv",
+      "09_Stage13_Design/Execution_Plan/v1/Stage13_Execution_Plan_SHA256.csv"
+    ],
+    "individual_files_required": [
+      {
+        "relative_path": "09_Stage13_Design/Supervisor_Review/v1.2/Stage13_Final_Runtime_Guardrails_Extraction.md",
+        "expected_sha256": "d31ff7a2e40a264541ae2e7254e22c5ee4db923f1da27fc8a2f4a52be1571bbd"
+      },
+      {
+        "relative_path": "09_Stage13_Design/Supervisor_Review/v1.2/Stage13_v1.2_Independent_Audit_SHA256.csv",
+        "expected_sha256": "e47ab601cc37a62643184bc2678ef667d7bde9196d1f5e494ed9ee488e560b45"
+      },
+      {
+        "relative_path": "09_Stage13_Design/Execution_Plan/v1/Stage13_Execution_Plan_SHA256.csv",
+        "expected_sha256": "1b2b4b215bd676253ffdd82491d9f65867d99578556227992501d2280d72b082"
+      }
+    ]
+  },
+  "rev_04_batch7_manifest_schema": {
+    "required_columns": [
+      "file_name",
+      "relative_path",
+      "size_bytes",
+      "sha256",
+      "generated_date",
+      "stage_status",
+      "batch_id",
+      "indicator_ids",
+      "source_provenance"
+    ]
+  },
+  "rev_05_safeguards": {
+    "ind_a10c_expected_hs_applicable": 188,
+    "ind_a10c_expected_na": 1630,
+    "ind_a11c_expected_total_schools": 1818,
+    "ind_a11c_expected_omitted": {
+      "bpl": 1,
+      "minority": 390,
+      "cwsn": 868
+    },
+    "ind_b04_census_quarantine": {
+      "evidence_class": "UNRESOLVED",
+      "demand_use_prohibited": true,
+      "expected_village_sum": 2280250,
+      "expected_mandal_sum": 2200291,
+      "expected_divergence": 79959,
+      "reconciliation_source": "05_Stage9B_Prepared/v2/04_Reports/Stage9B_Census_Population_Reconciliation.xlsx",
+      "ind_f05_flag_name": "CENSUS_79959_UNRESOLVED"
+    }
+  }
+}

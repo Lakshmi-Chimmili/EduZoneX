@@ -1,0 +1,96 @@
+{
+  "batch_id": "Batch 5",
+  "status": "DONE",
+  "qa_passed": true,
+  "completed_utc": "2026-12-11T13:01:38.286281+00:00",
+  "authorization": "AUTH-B5 (Batch 5 ONLY)",
+  "authorized_tests_count": 7,
+  "authorized_tests": [
+    "SENS-01",
+    "SENS-02",
+    "SENS-03",
+    "SENS-04",
+    "SENS-05",
+    "SENS-06",
+    "SENS-07"
+  ],
+  "production_contracts_count": 13,
+  "census_demand_prohibited": true,
+  "legal_rule_status": "INACTIVE_PENDING_STAGE12A_LEGAL_COMPLETENESS",
+  "sens05_s4_border_promotion_deferred_to": "Batch 6 (IND-F04)",
+  "stop_boundary_enforced": "STOPPED_BEFORE_BATCH_6",
+  "outputs": [
+    {
+      "relative_path": "03_Sensitivity/stage13_sens01_mgmt_pooling_scr_ptr.csv",
+      "sha256": "e523768a08fdddebde7667bb4ecc4f05f56d011cc244a390c74af41436250e8c"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens01_spearman_rank_shift_summary.csv",
+      "sha256": "26df1adce0c7cb83f52029888a87986413c8f4016773871a7f29e30bc6c4f68f"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens02_denominator_sparsity_audit.csv",
+      "sha256": "0864cf700151891ec06e2e390a125675cad2401cfd34b78610e6dbbc1218ffe4"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens03_worldpop_intervals.csv",
+      "sha256": "26bf0194c88a2a7dee4224a81c30b6c6aba3c94f2f44ff4403472a2b36b66b3f"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens03_worldpop_rank_correlation_summary.csv",
+      "sha256": "931ec29f61bbf1c80ab04e870f9aaac41de0baee556abf6a0cbf62b4bab015bd"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens04_dsm_mask_comparison.csv",
+      "sha256": "f57611aa5957a59bac3e2bd98e808c0e283d76d41ce5a0487efe1e9a124393cf"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens04_dsm_bias_slope_bivariate.csv",
+      "sha256": "8deba7756e63a3376df67a2f41cbb698a2f0276a8b1e1f0f313b3dbe564c5b1f"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens04_dsm_unit_spearman_summary.csv",
+      "sha256": "7b346ae88bc544f13b81a90f832411d68e6a602a99104a929712e37754e8c37b"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens05_border_worldcover_shift.csv",
+      "sha256": "f2e5daa650bad9b57d378d5ec3472b8cf8310b12dc53131b21a30fef446ca681"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens05_d03_d04_border_impact.csv",
+      "sha256": "031dcc8b91a924da423fa482d449bd082be60954b8aa4805f75d1eae89cc926a"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens06_roads_envelope_regimes_densities.csv",
+      "sha256": "bb3ab4200bd39c2166afcadf3c42a078db37008e52203bded43f74ea261dc942"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens07_constraint_centroid_flood_toggle.csv",
+      "sha256": "f1a86927a98caf66d5d5c6b8f3ba590693a019186bcc4b5b90cee4dcd87e3095"
+    },
+    {
+      "relative_path": "03_Sensitivity/stage13_sens07_ind_d04_hydro_disagreement_11596.csv",
+      "sha256": "50bec333a5ff337859f29f7fc36036191484f6dd1c6f4349a3dfa08f32de55e6"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch5_Sensitivity_QA_Report.csv",
+      "sha256": "eda341d39768c5807a3022f4c3bfe0cd401b16a7bf8d91adffb85f24e5546f24"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch5_Execution_Report.md",
+      "sha256": "3012c67fe2acf4fc2f211680ff75092ef0765b72711c4b957290743086bf8c3d"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch5_Lineage_Record.csv",
+      "sha256": "f005c63e20231d48f4235828847abfa3e82f072f0c75d2215c6384f1b9ad04ff"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch5_Source_Provenance.csv",
+      "sha256": "db85585cc32374dd7cba6f7e3fb2ced59b805e8accca715f8e529fbf2bca836d"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch5_SHA256_Manifest.csv",
+      "sha256": "b0d2bc9c8d15e7477c0cee42ba0d7f404d02fd8d1c066c27279b86c2c7702262"
+    }
+  ]
+}

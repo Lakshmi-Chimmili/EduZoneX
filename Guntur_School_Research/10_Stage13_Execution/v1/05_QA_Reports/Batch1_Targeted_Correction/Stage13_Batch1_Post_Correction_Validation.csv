@@ -1,0 +1,10 @@
+check_id,target,description,status,observed,expected
+VAL-01,stage13_udise_5stratum_units_17.csv,All 58 original columns unchanged across 17 rows,PASS,"rows=17, diffs=0","rows=17, diffs=0"
+VAL-02,stage13_udise_5stratum_disagg_matrix.csv,All original columns preserved except 4 DISC-B1-03 cells,PASS,"rows=324, unexpected_diffs=0, fixed=4","rows=324, unexpected_diffs=0, fixed=4"
+VAL-03,stage13_ind_a01_to_a12_summary.csv,All 33 original columns unchanged across 6 rows,PASS,"rows=6, diffs=0","rows=6, diffs=0"
+VAL-04-units_17,units_17,5 IND-A11a grade-stage shares sum to 100.0% within 4-dec rounding,PASS,max_sum_err=0.000100%,<=0.0005%
+VAL-04-disagg_matrix,disagg_matrix,5 IND-A11a grade-stage shares sum to 100.0% within 4-dec rounding,PASS,max_sum_err=0.000100%,<=0.0005%
+VAL-04-summary,summary,5 IND-A11a grade-stage shares sum to 100.0% within 4-dec rounding,PASS,max_sum_err=0.000100%,<=0.0005%
+VAL-05,disagg_matrix.csv,145 empty unit-stratum cells remain strictly NULL across all columns,PASS,"empty_rows=145, all_null=True","empty_rows=145, all_null=True"
+VAL-06,disagg_matrix.csv,DISC-B1-03 4 cells NOT_APPLICABLE and valid 5078 ZERO_FUNC_TOILET_DENOM preserved,PASS,True,True
+VAL-07,Protected Upstream & Schools CSV,"Stage 7 CSV, Stage 12B v2 GPKG, schools.csv, Batch 0 & Independent Audit untouched",PASS,True,True

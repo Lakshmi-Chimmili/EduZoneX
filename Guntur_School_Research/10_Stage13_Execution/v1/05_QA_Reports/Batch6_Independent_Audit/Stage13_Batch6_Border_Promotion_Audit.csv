@@ -1,0 +1,9 @@
+border_check_id,check_description,expected_value,observed_value,evidence_notes,status
+BRD-01,Interior cell count,239287,239287,"COMPLETE_INTERIOR == 239,287",PASS
+BRD-02,Border cell count,4644,4644,"PARTIAL_BOUNDARY == 4,644",PASS
+BRD-03,Pixel-centre border cells,4409,4409,"wc21_clip_px_n > 0 on 4,409/4,409",PASS
+BRD-04,Subpixel vector-fallback cells,235,235,wc21_clip_px_n == 0 AND d02.wc21_clip_valid_area_m2 > 0 on 235/235,PASS
+BRD-05,Centroid-in vs centroid-out border split,4644,4644,"2,298 IN + 2,346 OUT",PASS
+BRD-06,"Border promotion flag True strictly on 4,644 border cells",4644,4644,Interior promoted count == 0,PASS
+BRD-07,Batch 4 pending prerequisite preserved unchanged,4644,4644,Upstream Batch 4 Parquet SHA-256 unchanged,PASS
+BRD-08,wc21_clip_valid_area_m2 excluded / never district-summed,0,0,Absent from all 3 outputs; AUD-B3-01 preserved,PASS

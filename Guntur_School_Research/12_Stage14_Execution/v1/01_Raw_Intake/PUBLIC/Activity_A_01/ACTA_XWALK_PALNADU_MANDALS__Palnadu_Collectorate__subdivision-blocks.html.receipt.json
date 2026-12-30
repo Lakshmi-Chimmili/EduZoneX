@@ -1,0 +1,13 @@
+{
+  "target_id": "ADMIN-VILLAGE-MANDAL-XWALK",
+  "source_url": "https://palnadu.ap.gov.in/subdivision-blocks/",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "expected_bytes": 128752,
+  "acquired_bytes": 128752,
+  "sha256": "ae1c87167b57052b745567256e965e5b682fe4b6ac7bbf7f56f752fc5b7bcf28",
+  "pdf_signature": null,
+  "page_count": null,
+  "extracted_text_chars": null,
+  "retrieval_timestamp_utc": "2026-12-11T17:30:04.923850+00:00"
+}

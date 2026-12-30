@@ -1,0 +1,19 @@
+{
+  "acq_id": "INC01-LEG-02",
+  "increment_id": "INC01_PUBLIC",
+  "domain": "LEGAL",
+  "custodian_agency": "Directorate of Town and Country Planning (DTCP) / MA&UD Dept., Govt. of AP",
+  "access_mechanism": "PUBLIC_OFFICIAL_PORTAL",
+  "official_permission_ref": "PUBLIC_OFFICIAL_URL: https://dtcp.ap.gov.in/admin/upload_files/gos_circular/Feb2025/06Feb2025/VMWhHid2.pdf",
+  "source_url": "https://dtcp.ap.gov.in/admin/upload_files/gos_circular/Feb2025/06Feb2025/VMWhHid2.pdf",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "retrieval_timestamp_utc": "2026-12-11T15:14:55.425107+00:00",
+  "source_reference_date": "2025-02-04",
+  "source_version": "DTCP gos_circular upload 06Feb2025",
+  "file_name": "INC01_LEG_02__DTCP_AP__GO_Ms_No_20_Circular__2025-02-06__v01.pdf",
+  "relative_path_under_stage14": "01_Raw_Intake/PUBLIC/Public_Increment_01/DTCP_GO20/INC01_LEG_02__DTCP_AP__GO_Ms_No_20_Circular__2025-02-06__v01.pdf",
+  "size_bytes": 931845,
+  "sha256": "ced871009fb37c6ae73d14292b889738a53cdcdd50fba8682d3059eb6b4e388b",
+  "authorization_id": "AUTH-S14-P1"
+}

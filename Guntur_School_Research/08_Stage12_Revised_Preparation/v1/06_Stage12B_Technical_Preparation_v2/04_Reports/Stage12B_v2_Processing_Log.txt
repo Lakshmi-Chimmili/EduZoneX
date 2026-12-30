@@ -1,0 +1,7 @@
+STAGE 12B v2 — TARGETED CORRECTIONS EXECUTION LOG
+Started UTC: 2026-12-10T13:11:48.502523+00:00
+Python: 3.12.16 | GeoPandas: 1.2.0 | Shapely: 2.2.0 | GDAL: 3.13.3
+[1] Created Slope_Deg_v2.tif and Slope_Pct_v2.tif (bitwise pixel identical to v1; 2.7s).
+[2] Computed strict pixel-centre (2,684,483 px) vs ALL_TOUCHED (2,692,335 px) stats (3.1s).
+[3] Built Guntur_Stage12B_Prepared_v2.gpkg (243931 polygons, internal_mandal_border_cells=5610) in 100.5s.
+[4] Built complete literal Stage12B_Feature_Dictionary_v2.xlsx (100.8s).
