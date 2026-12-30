@@ -1,7 +1,0 @@
-open_issue_id,linked_decision,status,severity,issue_summary,blocking_for_auth_b6
-OPEN-B6-01,DEC-B6-01,OPEN_CONFIRMATION_REQUIRED,MODERATE,"IND-F05 proposed non-locked columns (factual bools, covariates/deciles, border audit cols, screening caveat, metadata) await supervisor sign-off in Batch6_IND_F05_Field_Reconciliation.csv.",True
-OPEN-B6-02,DEC-B6-02,OPEN_SOURCE_CONFLICT,MODERATE,"Catalogue R44 unclipped wc21_built_pct+wc21_tree_pct differs from Batch 4 clipped IND-C05 on 1,463 border cells (155,406 vs 155,762 zeros); supervisor ruling required to lock recommended Batch 4 source.",True
-OPEN-B6-03,DEC-B6-03,OPEN_SCOPE_CONFIRMATION,MINOR,"Catalogue R43 mentions '1,818 schools' and R44 mentions 'District-wide', whereas Dependency Register R8 locks strictly the 3 files (17/18/243,931); formal confirmation needed.",True
-OPEN-B6-04,DEC-B6-04,CLOSED_GUARD_PREPARED_AND_TESTED,NONE,"v1.3_Batch6_Runtime_Guards implemented, hashed, and tested (6/6 PASS) with execution_authorized=false; v1.1 (5/5) & v1.2 (4/4) untouched.",False
-OPEN-B6-05,DEC-B6-05,CLOSED_DISCLOSURES_ENCODED,NONE,"N vs N+1 manifest/marker accounting, EPSG:32644 tabular coordinates, and Batch 2-5 carried findings encoded into updated contracts and report.",False
-OPEN-B6-06,AUTH-B6,PENDING_AUTHORIZATION,HARD_GATE,Stage 13 Batch 6 (IND-F04 & IND-F05) and Batch 7 remain unauthorized and blocked; 04_Completeness/ contains 0 files and no DONE markers exist for Batch 6 or 7.,True

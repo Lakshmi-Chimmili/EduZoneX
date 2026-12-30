@@ -1,8 +1,0 @@
-deliverable_id,workstream,artifact_name,status,target_gate_or_owner
-DEL-01,MANAGEMENT,"12_Project_Completion_Program/ (15 baseline planning, inventory, amendment & blueprint files)",COMPLETED,Executed this turn
-DEL-02,Workstream A (Track 1),SEQ-01 Simulated/Human Scan Dossier & SEQ-02 Portal Exports (G.O.120/485-487/LGD),WAITING_FOR_HUMAN_APPROVAL,HUM-DEC-01/02/03 & Supervisor
-DEL-03,Workstream B,"Quantitative-Symbolic 5-Category Screening Tables & 243,931-cell GeoParquet/GeoJSON",IN_PROGRESS,Diagnostic strata done; final export after corridor sign-off
-DEL-04,Workstream C + D,Interactive Local Web GIS Application (QGIS Python HTTP Server + Leaflet/MapLibre + Chart.js + CSV/ReportLab PDF Exports),BLOCKED_BY_DEPENDENCY,Strictly gated on AUTH-S14-UI-DEV-01 approval (TSK-010)
-DEL-05,Workstream E,"Final Independent Validation & Reproducibility Audit Dossier (Data, CRS, Logic, UI, Export QA)",BLOCKED_BY_DEPENDENCY,Post DEL-03 & DEL-04
-DEL-06,Workstream F,Complete 15-Section IEEE Research Manuscript + Publication Figures/Tables + BibTeX,IN_PROGRESS,15-section blueprint completed; full manuscript finalized post DEL-05
-DEL-07,Workstream A (Track 2),WP14-05..09 Restricted Institutional Parcel & Field Feasibility Upgrade (v2 Add-On),RESTRICTED,REQ-S14-01..06 external agency releases + HUM-DEC-06..14

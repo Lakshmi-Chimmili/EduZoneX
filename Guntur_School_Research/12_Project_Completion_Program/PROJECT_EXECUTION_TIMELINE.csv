@@ -1,7 +1,0 @@
-phase_id,parallel_group,track,tasks_included,estimated_duration,prerequisites,deliverable_milestone
-PH-0,PG-0,TRACK_1_FAST,TSK-001..TSK-006,COMPLETED NOW (Turn 1),None,"Workspace audit, data inventory, screening diagnostics, IEEE blueprint, UI amendment & Master Completion Plan."
-PH-1,PG-1,TRACK_1_FAST,TSK-007 + Human Sign-Offs (TSK-008..010),0.5 - 2 hours (user approvals + optional CAPTCHA),Supervisor review of PH-0 outputs,AUTH-S14-UI-DEV-01 signed; symbolic rule confirmed; optional SEQ-02 CAPTCHA & SEQ-01 simulation closed.
-PH-2,PG-2,TRACK_1_FAST,TSK-011 + TSK-012 + TSK-013 (Parallel),1 - 2 focused working sessions (same day post-UI auth),TSK-010 (UI Auth) + TSK-011 rule approval,Final 5-category screening outputs + full 6-module Python/Leaflet/Chart.js Web GIS + CSV/PDF export engine.
-PH-3,PG-3,TRACK_1_FAST,TSK-014 + TSK-015 + TSK-016 (Parallel),1 - 2 focused working sessions,PH-2 complete,Independent Validation Report (zero critical failures) + Complete 15-section IEEE Paper & verified tables/figures.
-PH-4,PG-4,TRACK_1_FAST,TSK-019,0.5 session,TSK-014 + TSK-015,Reproducible Demonstration Package (Track 1 Project Completion Ready).
-PH-5,PG-4/PG-5,TRACK_2_EXTERNAL,TSK-017 -> TSK-018,4 - 16+ weeks (external government SLAs & field DGPS),TSK-009 dispatch + agency MOUs + field clearance,Parcel-level WP14-05..09 legal/tenure/hazard/field closure integrated into modular v2 GIS.

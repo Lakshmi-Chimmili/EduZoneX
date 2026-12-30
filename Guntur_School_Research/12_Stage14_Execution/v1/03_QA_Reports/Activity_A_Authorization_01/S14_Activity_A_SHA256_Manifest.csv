@@ -1,4 +1,0 @@
-file_name,relative_path,size_bytes,sha256,authorization_id,generated_utc
-AUTH-S14-ACT-A-01.json,12_Stage14_Execution/v1/03_QA_Reports/Activity_A_Authorization_01/AUTH-S14-ACT-A-01.json,2803,5e40d57d414a4754cdae8c5b42f084f53769b342b213c7ab4f414fd3ed20f8bd,AUTH-S14-ACT-A-01,2026-12-11T17:07:21.560460+00:00
-S14_Activity_A_Authorization_Record.md,12_Stage14_Execution/v1/03_QA_Reports/Activity_A_Authorization_01/S14_Activity_A_Authorization_Record.md,3139,14527d8eab8340792203eba270a67f41da73a39f61f2abc681feef83f49b36d1,AUTH-S14-ACT-A-01,2026-12-11T17:07:21.560460+00:00
-S14_Activity_A_Target_Register.csv,12_Stage14_Execution/v1/03_QA_Reports/Activity_A_Authorization_01/S14_Activity_A_Target_Register.csv,9658,c6f24d7ae7a064086f45f59acda7ede0b5e9c0bb214b67dd133bbce378a98bf8,AUTH-S14-ACT-A-01,2026-12-11T17:07:21.560460+00:00

@@ -1,7 +1,0 @@
-stop_id,trigger_condition,severity,mandatory_action
-INC02-SC-01,Attempt to execute Increment 02 downloads while execution_authorized=false in proposal,CRITICAL,Halt immediately; emit FAIL_CLOSED log; await formal authorization
-INC02-SC-02,"Attempt to bypass SSL certificate errors (guntur.ap.gov.in), HTTP 499 tokens, or scrape unofficial mirrors",CRITICAL,Abort acquisition; delete unofficial/unverified bytes; log policy breach
-INC02-SC-03,Attempt to transcribe G.O.4 or G.O.273 scanned tables or activate legal setbacks,CRITICAL,Halt immediately; enforce INACTIVE_PENDING_STAGE12A_LEGAL_COMPLETENESS
-INC02-SC-04,"Attempt to touch APSDMA, CCLA, IGRS, Irrigation FTL, Forest GIS, SoI LiDAR, or DEO crosswalk in public track",CRITICAL,Block execution; retain datasets in RESTRICTED_HOLD
-INC02-SC-05,"Any modification to Stage 13, AUTH-S14-P1_Final.json, Increment 01 raw/deliverables/backups, or v1.5 guards",CRITICAL,Fail closed immediately; preserve mismatch log and escalate to supervisor
-INC02-SC-06,"Any framing implying WP14-03..WP14-09 authorization, parcel generation, or suitability scoring",CRITICAL,Reject deliverable; enforce PENDING_SEPARATE_AUTHORIZATION boundary
