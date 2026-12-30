@@ -1,0 +1,21 @@
+{
+  "acq_id": "INC02-GO-120",
+  "parent_target": "INC02-GO-120",
+  "increment_id": "INC02_PUBLIC",
+  "domain": "LEGAL",
+  "custodian_agency": "MA&UD (M) Dept. / DTCP, Govt. of AP",
+  "access_mechanism": "PUBLIC_OFFICIAL_PORTAL",
+  "official_permission_ref": "PUBLIC_OFFICIAL_URL: https://dtcp.ap.gov.in/admin/upload_files/latest_updates/Jul2025/14Jul2025/gAtmX5dl.pdf",
+  "source_url": "https://dtcp.ap.gov.in/admin/upload_files/latest_updates/Jul2025/14Jul2025/gAtmX5dl.pdf",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "expected_bytes_header": 414890,
+  "retrieval_timestamp_utc": "2026-12-11T15:54:44.368387+00:00",
+  "source_reference_date": "2025-07-13",
+  "source_version": "DTCP latest_updates upload 14Jul2025",
+  "file_name": "INC02_GO_120__DTCP_AP__GO_Ms_No_120_SCS_Rev__2025-07-13.pdf",
+  "relative_path_under_stage14": "01_Raw_Intake/PUBLIC/Public_Increment_02/GOVT_ORDERS/INC02_GO_120__DTCP_AP__GO_Ms_No_120_SCS_Rev__2025-07-13.pdf",
+  "size_bytes": 414890,
+  "sha256": "28c5f9886abf3057a557442b5f2d6b036e03ad601c19bee23aa96e2020390cc6",
+  "authorization_id": "AUTH-S14-INC02"
+}

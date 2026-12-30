@@ -1,0 +1,742 @@
+{
+  "acquisition": {
+    "id": "D_apsac_hydro_tanks_data_bbox",
+    "category": "D. Environmental Constraints",
+    "org": "APSAC",
+    "service_url": "https://apsac.ap.gov.in/gisserver/rest/services/HYDROLOGY/hydrology_final_ap/MapServer/14",
+    "layer_name": "Tanks_with_data",
+    "where": "1=1",
+    "use_bbox": true,
+    "out_sr": "4326",
+    "id_count_reported": 67,
+    "features_downloaded": 67,
+    "filename": "D_apsac_hydro_tanks_data_bbox.esrijson",
+    "size_bytes": 268395,
+    "sha256": "f6c83f9749a7c10a91c4787481baa1fa4ac5a4db90386d7720676347ac033535",
+    "download_utc": "2026-12-10T05:23:32.387457+00:00",
+    "elapsed_s": 1.24,
+    "status": "OK"
+  },
+  "layer_metadata": {
+    "currentVersion": 10.61,
+    "cimVersion": "2.2.0",
+    "id": 14,
+    "name": "Tanks_with_data",
+    "type": "Feature Layer",
+    "description": "tis_with_data",
+    "geometryType": "esriGeometryPolygon",
+    "sourceSpatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326,
+      "xyTolerance": 8.98315284119521e-09,
+      "zTolerance": 0.001,
+      "mTolerance": 0.001,
+      "falseX": -400,
+      "falseY": -400,
+      "xyUnits": 1111948722.22222,
+      "falseZ": 0,
+      "zUnits": 1,
+      "falseM": 0,
+      "mUnits": 1
+    },
+    "copyrightText": "",
+    "parentLayer": {
+      "id": 13,
+      "name": "Tanks"
+    },
+    "subLayers": [],
+    "minScale": 0,
+    "maxScale": 0,
+    "drawingInfo": {
+      "renderer": {
+        "type": "simple",
+        "symbol": {
+          "type": "esriSFS",
+          "style": "esriSFSSolid",
+          "color": [
+            55,
+            108,
+            189,
+            255
+          ],
+          "outline": {
+            "type": "esriSLS",
+            "style": "esriSLSSolid",
+            "color": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "width": 0.4
+          }
+        }
+      },
+      "transparency": 0,
+      "labelingInfo": null
+    },
+    "defaultVisibility": true,
+    "extent": {
+      "xmin": 8555554.057482691,
+      "ymin": 1417851.89509412,
+      "xmax": 9431435.191695735,
+      "ymax": 2174165.5709541673,
+      "spatialReference": {
+        "wkid": 102100,
+        "latestWkid": 3857,
+        "xyTolerance": 0.001,
+        "zTolerance": 0.001,
+        "mTolerance": 0.001,
+        "falseX": -20037700,
+        "falseY": -30241100,
+        "xyUnits": 148923141.92838538,
+        "falseZ": -100000,
+        "zUnits": 10000,
+        "falseM": -100000,
+        "mUnits": 10000
+      }
+    },
+    "hasAttachments": false,
+    "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+    "displayField": "objectid",
+    "typeIdField": null,
+    "subtypeFieldName": null,
+    "subtypeField": null,
+    "defaultSubtypeCode": null,
+    "fields": [
+      {
+        "name": "objectid_1",
+        "type": "esriFieldTypeOID",
+        "alias": "objectid_1",
+        "domain": null
+      },
+      {
+        "name": "objectid",
+        "type": "esriFieldTypeInteger",
+        "alias": "OBJECTID",
+        "domain": null
+      },
+      {
+        "name": "sno",
+        "type": "esriFieldTypeString",
+        "alias": "SNO",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "dmv_t",
+        "type": "esriFieldTypeString",
+        "alias": "DMV_T",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "t_no",
+        "type": "esriFieldTypeString",
+        "alias": "T_No",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "tank_n",
+        "type": "esriFieldTypeString",
+        "alias": "TANK_N",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "dmv_n",
+        "type": "esriFieldTypeString",
+        "alias": "DMV_N",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "dmv_c",
+        "type": "esriFieldTypeString",
+        "alias": "DMV_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "dm_n",
+        "type": "esriFieldTypeString",
+        "alias": "DM_N",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "dm_c",
+        "type": "esriFieldTypeString",
+        "alias": "DM_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "d_n",
+        "type": "esriFieldTypeString",
+        "alias": "D_N",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "d_c",
+        "type": "esriFieldTypeString",
+        "alias": "D_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "hab_n",
+        "type": "esriFieldTypeString",
+        "alias": "HAB_N",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "hab_c",
+        "type": "esriFieldTypeString",
+        "alias": "HAB_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "sbdiv",
+        "type": "esriFieldTypeString",
+        "alias": "SBDIV",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "sbdiv_c",
+        "type": "esriFieldTypeString",
+        "alias": "SBDIV_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "div",
+        "type": "esriFieldTypeString",
+        "alias": "DIV",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "div_c",
+        "type": "esriFieldTypeString",
+        "alias": "DIV_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "circle",
+        "type": "esriFieldTypeString",
+        "alias": "CIRCLE",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "circle_c",
+        "type": "esriFieldTypeString",
+        "alias": "CIRCLE_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "lat",
+        "type": "esriFieldTypeString",
+        "alias": "LAT",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "lon",
+        "type": "esriFieldTypeString",
+        "alias": "LON",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "t_type",
+        "type": "esriFieldTypeString",
+        "alias": "T_TYPE",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "tank_p",
+        "type": "esriFieldTypeString",
+        "alias": "TANK_P",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "topo_id",
+        "type": "esriFieldTypeString",
+        "alias": "TOPO_ID",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "topo_sc",
+        "type": "esriFieldTypeString",
+        "alias": "TOPO_SC",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "sb",
+        "type": "esriFieldTypeString",
+        "alias": "SB",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "sb_c",
+        "type": "esriFieldTypeString",
+        "alias": "SB_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "mib",
+        "type": "esriFieldTypeString",
+        "alias": "MIB",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "mib_c",
+        "type": "esriFieldTypeString",
+        "alias": "MIB_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "mjb",
+        "type": "esriFieldTypeString",
+        "alias": "MJB",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "mjb_c",
+        "type": "esriFieldTypeString",
+        "alias": "MJB_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "grp",
+        "type": "esriFieldTypeString",
+        "alias": "Grp",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "sit",
+        "type": "esriFieldTypeString",
+        "alias": "Sit",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "dis_v_km",
+        "type": "esriFieldTypeString",
+        "alias": "Dis_V_Km",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "wua_c",
+        "type": "esriFieldTypeString",
+        "alias": "WUA_C",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "is_rly_e",
+        "type": "esriFieldTypeString",
+        "alias": "IS_RLY_E",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "tank_s",
+        "type": "esriFieldTypeString",
+        "alias": "TANK_S",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "s_c_n",
+        "type": "esriFieldTypeString",
+        "alias": "S_C_N",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "u_s_n",
+        "type": "esriFieldTypeString",
+        "alias": "U_S_N",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "ca_free",
+        "type": "esriFieldTypeString",
+        "alias": "CA_Free",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "i_ca",
+        "type": "esriFieldTypeString",
+        "alias": "I_CA",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "ca_sqkm",
+        "type": "esriFieldTypeDouble",
+        "alias": "CA_SQKM",
+        "domain": null
+      },
+      {
+        "name": "rg_n",
+        "type": "esriFieldTypeString",
+        "alias": "RG_N",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "ar_mm",
+        "type": "esriFieldTypeDouble",
+        "alias": "AR_MM",
+        "domain": null
+      },
+      {
+        "name": "yd_mcft",
+        "type": "esriFieldTypeDouble",
+        "alias": "YD_MCFT",
+        "domain": null
+      },
+      {
+        "name": "su_coma",
+        "type": "esriFieldTypeString",
+        "alias": "Su_ComA",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "su_toty",
+        "type": "esriFieldTypeString",
+        "alias": "Su_TotY",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "su_fccap",
+        "type": "esriFieldTypeString",
+        "alias": "Su_FCCap",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "su_supd",
+        "type": "esriFieldTypeString",
+        "alias": "Su_SupD",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "sup",
+        "type": "esriFieldTypeString",
+        "alias": "Sup",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "su_tyav",
+        "type": "esriFieldTypeString",
+        "alias": "Su_TYAv",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "sill_l",
+        "type": "esriFieldTypeString",
+        "alias": "Sill_L",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "ftl_m",
+        "type": "esriFieldTypeDouble",
+        "alias": "FTL_M",
+        "domain": null
+      },
+      {
+        "name": "mwl_m",
+        "type": "esriFieldTypeDouble",
+        "alias": "MWL_M",
+        "domain": null
+      },
+      {
+        "name": "trl",
+        "type": "esriFieldTypeString",
+        "alias": "TRL",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "tau_mcft",
+        "type": "esriFieldTypeDouble",
+        "alias": "TAU_MCFT",
+        "domain": null
+      },
+      {
+        "name": "tbl_m",
+        "type": "esriFieldTypeDouble",
+        "alias": "TBL_M",
+        "domain": null
+      },
+      {
+        "name": "bnd_tw_m",
+        "type": "esriFieldTypeDouble",
+        "alias": "Bnd_TW_M",
+        "domain": null
+      },
+      {
+        "name": "slope_f",
+        "type": "esriFieldTypeString",
+        "alias": "SLOPE_F",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "slope_r",
+        "type": "esriFieldTypeString",
+        "alias": "SLOPE_R",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "mx_ht_sl",
+        "type": "esriFieldTypeString",
+        "alias": "MX_HT_SL",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "bm_loc",
+        "type": "esriFieldTypeString",
+        "alias": "BM_LOC",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "bm_v_m",
+        "type": "esriFieldTypeDouble",
+        "alias": "BM_V_M",
+        "domain": null
+      },
+      {
+        "name": "bm_lat",
+        "type": "esriFieldTypeString",
+        "alias": "BM_Lat",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "bm_long",
+        "type": "esriFieldTypeString",
+        "alias": "BM_Long",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "mx_d_cs",
+        "type": "esriFieldTypeDouble",
+        "alias": "MX_D_CS",
+        "domain": null
+      },
+      {
+        "name": "tdc_mcft",
+        "type": "esriFieldTypeString",
+        "alias": "TDC_MCFT",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "wsaftlha",
+        "type": "esriFieldTypeDouble",
+        "alias": "WsaFTLHa",
+        "domain": null
+      },
+      {
+        "name": "p_c_t_yl",
+        "type": "esriFieldTypeString",
+        "alias": "P_C_T_YL",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "p_a_yl",
+        "type": "esriFieldTypeString",
+        "alias": "P_A_YL",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "avy_mcft",
+        "type": "esriFieldTypeString",
+        "alias": "AvY_mcft",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "no_fills",
+        "type": "esriFieldTypeDouble",
+        "alias": "NO_FILLS",
+        "domain": null
+      },
+      {
+        "name": "duty",
+        "type": "esriFieldTypeString",
+        "alias": "Duty",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "sy_rabi",
+        "type": "esriFieldTypeString",
+        "alias": "SY_Rabi",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "sy_kha",
+        "type": "esriFieldTypeString",
+        "alias": "SY_Kha",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "sy_dc",
+        "type": "esriFieldTypeString",
+        "alias": "SY_DC",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "rg_ay_ha",
+        "type": "esriFieldTypeString",
+        "alias": "Rg_Ay_HA",
+        "length": 254,
+        "domain": null
+      },
+      {
+        "name": "shape_leng",
+        "type": "esriFieldTypeDouble",
+        "alias": "Shape_Leng",
+        "domain": null
+      },
+      {
+        "name": "status",
+        "type": "esriFieldTypeString",
+        "alias": "status",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "complete",
+        "type": "esriFieldTypeString",
+        "alias": "COMPLETE",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "symbology",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "symbology",
+        "domain": null
+      },
+      {
+        "name": "shape",
+        "type": "esriFieldTypeGeometry",
+        "alias": "shape",
+        "domain": null
+      },
+      {
+        "name": "st_area(shape)",
+        "type": "esriFieldTypeDouble",
+        "alias": "st_area(shape)",
+        "domain": null
+      },
+      {
+        "name": "st_length(shape)",
+        "type": "esriFieldTypeDouble",
+        "alias": "st_length(shape)",
+        "domain": null
+      }
+    ],
+    "geometryField": {
+      "name": "shape",
+      "type": "esriFieldTypeGeometry",
+      "alias": "shape"
+    },
+    "indexes": [
+      {
+        "name": "r42_sde_rowid_uk",
+        "fields": "objectid_1",
+        "isAscending": true,
+        "isUnique": true,
+        "description": ""
+      },
+      {
+        "name": "a32_ix1",
+        "fields": "shape",
+        "isAscending": true,
+        "isUnique": true,
+        "description": ""
+      }
+    ],
+    "subtypes": [],
+    "relationships": [],
+    "canModifyLayer": true,
+    "canScaleSymbols": false,
+    "hasLabels": false,
+    "capabilities": "Map,Query,Data",
+    "maxRecordCount": 2000,
+    "supportsStatistics": true,
+    "supportsAdvancedQueries": true,
+    "supportedQueryFormats": "JSON, AMF, geoJSON",
+    "isDataVersioned": false,
+    "ownershipBasedAccessControlForFeatures": {
+      "allowOthersToQuery": true
+    },
+    "useStandardizedQueries": true,
+    "advancedQueryCapabilities": {
+      "useStandardizedQueries": true,
+      "supportsStatistics": true,
+      "supportsHavingClause": true,
+      "supportsOrderBy": true,
+      "supportsDistinct": true,
+      "supportsCountDistinct": true,
+      "supportsPagination": true,
+      "supportsTrueCurve": true,
+      "supportsReturningQueryExtent": true,
+      "supportsQueryWithDistance": true,
+      "supportsSqlExpression": true
+    },
+    "supportsDatumTransformation": true,
+    "hasMetadata": true,
+    "isDataArchived": false,
+    "archivingInfo": {
+      "supportsQueryWithHistoricMoment": false,
+      "startArchivingMoment": -1
+    },
+    "supportsCoordinatesQuantization": true
+  }
+}

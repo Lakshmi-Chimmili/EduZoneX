@@ -1,0 +1,17 @@
+{
+  "target_id": "INC02-GO-401",
+  "source_portal": "https://goir.ap.gov.in/",
+  "source_url": "https://goir.ap.gov.in/dgo.ashx?gid=398890&fileType=E",
+  "go_seq_id": "398890",
+  "http_status": 200,
+  "content_type": "Application/pdf",
+  "content_disposition": "attachment; filename=2017MAUD_MS401.PDF",
+  "expected_bytes": 158036,
+  "acquired_bytes": 158036,
+  "sha256": "e5b8d84437ef84ea61fbd131ddb05296287b83c325777a5959e6de471946da28",
+  "pdf_signature": true,
+  "page_count": 9,
+  "extracted_text_chars": 18106,
+  "retrieval_timestamp_utc": "2026-12-11T17:24:01.526448+00:00",
+  "first_page_excerpt": "1 GOVERNMENT OF ANDHRA PRADESH A B S T R A C T Municipal Administration and Urban Development Department - The Andhra Pradesh Building Rules, 2017 \u2013Amendments - Notification - Orders \u2013 Issued. MUNICIPAL ADMINISTRATION AND URBAN DEVELOPMENT (M) DEPARTMENT G.O.MS.No. 401 Dated: 15-11-2017 R e a d t h e f o l l o w i n g : - 1.G.O.Ms.No.119, M.A & U.D (H) Department, dated: 28-03-2017. 2.From the Director of Town and Country Planning, A.P., Guntur, Lr.Rc.No.3290/2016/P, Dt:12.07.2017. *** ORDER: Government in the G.O 1st read above, have issued the Andhra Pradesh Building Rules, 2017 duly revising Andhra Pradesh Building Rules 2012 along with certain amendments to the Transferable Development R"
+}

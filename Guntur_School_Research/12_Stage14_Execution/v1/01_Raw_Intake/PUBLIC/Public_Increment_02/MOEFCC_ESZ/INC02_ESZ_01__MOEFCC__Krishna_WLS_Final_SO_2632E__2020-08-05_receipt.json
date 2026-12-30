@@ -1,0 +1,21 @@
+{
+  "acq_id": "INC02-ESZ-GAZETTE-01",
+  "parent_target": "INC02-ESZ-GAZETTE",
+  "increment_id": "INC02_PUBLIC",
+  "domain": "ESZ_GAZETTE_PUBLIC",
+  "custodian_agency": "Ministry of Environment, Forest and Climate Change (MoEFCC), Govt. of India",
+  "access_mechanism": "PUBLIC_OFFICIAL_PORTAL",
+  "official_permission_ref": "PUBLIC_OFFICIAL_URL: https://moef.gov.in/uploads/2019/10/krishna-1.pdf",
+  "source_url": "https://moef.gov.in/uploads/2019/10/krishna-1.pdf",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "expected_bytes_header": 2296869,
+  "retrieval_timestamp_utc": "2026-12-11T15:54:04.079500+00:00",
+  "source_reference_date": "2020-08-05",
+  "source_version": "S.O. 2632(E) Final ESZ Notification \u2014 Krishna Wildlife Sanctuary",
+  "file_name": "INC02_ESZ_01__MOEFCC__Krishna_WLS_Final_SO_2632E__2020-08-05.pdf",
+  "relative_path_under_stage14": "01_Raw_Intake/PUBLIC/Public_Increment_02/MOEFCC_ESZ/INC02_ESZ_01__MOEFCC__Krishna_WLS_Final_SO_2632E__2020-08-05.pdf",
+  "size_bytes": 2296869,
+  "sha256": "04cb6dc650fe02e6afc565e54246cc591e9dd6a0255428fa231413b4d70447c3",
+  "authorization_id": "AUTH-S14-INC02"
+}

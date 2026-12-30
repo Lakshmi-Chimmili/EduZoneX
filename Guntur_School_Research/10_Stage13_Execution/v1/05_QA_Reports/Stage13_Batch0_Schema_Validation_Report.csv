@@ -1,0 +1,52 @@
+dataset_path,layer_or_table,row_or_pixel_count,column_or_band_meta_count,crs_auth,extent_or_geotransform,notes,status
+02_Processed_Data/v2_verified/Guntur_School_Master_2024_25.csv,CSV_Table,1818,216,Tabular (PK pseudocode),N/A,enr=385004; cls=15878; tch=13927,PASS
+08_Stage12_Revised_Preparation/v1/06_Stage12B_Technical_Preparation_v2/04_Reports/stage12b_dsm_district_stats_v2.csv,CSV_Table,6,12,EPSG:32644 summary,N/A,2684483 vs 2692335 strict isolation verified,PASS
+02_Processed_Data/v2_verified/Guntur_School_Analysis.gpkg,lgd_mandals_18,18,10,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+02_Processed_Data/v2_verified/Guntur_School_Analysis.gpkg,analysis_units_17,17,33,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+02_Processed_Data/v2_verified/Guntur_School_Analysis.gpkg,district_boundary_dissolved_18,1,5,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,A_apsdma_schools_lgd506,1790,27,EPSG:32644,"[408519.7,478781.2,1768485.3,1832040.2]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,B_apsdma_road_network_lgd506,3671,17,EPSG:32644,"[405813.5,478997.6,1767057.7,1832263.2]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,B_apsac_vts_ap_road_bbox,17561,13,EPSG:32644,"[398797.8,479435.6,1755105.2,1874489.0]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,B_apsac_pmgsy_road_drrp_bbox,1000,20,EPSG:32644,"[400000.3,479558.7,1758386.2,1840797.7]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,C_apsdma_pop_mandal_lgd506,18,28,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,C_apsdma_pop_village_lgd506,229,112,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,D_apsac_hydro_river_bbox,1,6,EPSG:32644,"[218646.0,514473.9,1736880.5,1860569.0]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,D_apsac_hydro_canals_bbox,8,6,EPSG:32644,"[383951.5,488285.4,1730001.6,1828188.3]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,D_apsac_hydro_stream_bbox,728,5,EPSG:32644,"[404552.6,457865.0,1769114.5,1830956.8]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,D_apsac_hydro_tanks_data_bbox,30,86,EPSG:32644,"[414000.4,453509.7,1793173.1,1827860.8]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,D_apsac_hydro_tanks_nodata_bbox,712,11,EPSG:32644,"[409354.3,472966.8,1768907.4,1829379.1]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,D_apsdma_reserve_forest_lgd506,6,18,EPSG:32644,"[435086.4,456804.1,1816977.7,1822050.5]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,D_apsdma_krishna_flood_lgd506,109,26,EPSG:32644,"[436693.3,478707.2,1795587.5,1832605.5]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,D_apsdma_flood_zones_lgd506,7,22,EPSG:32644,"[426102.4,479048.4,1790423.2,1834387.3]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,E_apsac_sis_dp_lulc_10k_bbox,4154,12,EPSG:32644,"[383991.3,514137.5,1752288.8,1860561.7]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,E_apsdma_lulc_2015_16_lgd506,1977,15,EPSG:32644,"[402862.8,478975.6,1759949.7,1834537.7]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/Guntur_Spatial_Evidence_Validated.gpkg,F_apsac_guntur_ulb_govt_lands,1858,32,EPSG:32644,"[427571.7,449921.2,1793627.5,1809676.3]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,ref_lgd_mandals_18,18,10,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,ref_analysis_units_17,17,33,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,ref_district_boundary_18,1,5,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,pop_census2011_village_repaired,229,114,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,pop_census2011_mandal_flagged,18,29,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,lulc_apsac_sisdp_10k_repaired,4154,14,EPSG:32644,"[383991.3,514137.5,1752288.8,1860561.7]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,lulc_apsdma_50k_2015_16_repaired,1977,17,EPSG:32644,"[402862.8,478975.6,1759949.7,1834537.7]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,con_hydro_streams_dedup,728,6,EPSG:32644,"[404552.6,457865.0,1769114.5,1830956.8]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,con_hydro_river,1,8,EPSG:32644,"[218646.0,514473.9,1736880.5,1860569.0]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,con_hydro_canals,8,8,EPSG:32644,"[383951.5,488285.4,1730001.6,1828188.3]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,con_hydro_tanks_with_data,30,88,EPSG:32644,"[414000.4,453509.7,1793173.1,1827860.8]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,con_hydro_tanks_nodata,712,13,EPSG:32644,"[409354.3,472966.8,1768907.4,1829379.1]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,con_reserve_forest,6,20,EPSG:32644,"[435086.4,456804.1,1816977.7,1822050.5]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,con_krishna_flood_areas,109,28,EPSG:32644,"[436693.3,478707.2,1795587.5,1832605.5]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,con_flood_zones_mandal,7,24,EPSG:32644,"[426102.4,479048.4,1790423.2,1834387.3]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,net_roads_apsdma,3671,19,EPSG:32644,"[405813.5,478997.6,1767057.7,1832263.2]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,net_roads_apsac_vts,17561,15,EPSG:32644,"[398797.8,479435.6,1755105.2,1874489.0]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,net_roads_apsac_pmgsy_drrp,1000,22,EPSG:32644,"[400000.3,479558.7,1758386.2,1840797.7]",Live OGR schema inspected,PASS
+05_Stage9B_Prepared/v2/01_Repaired_Constraints_GPKG/Guntur_Stage9B_Prepared.gpkg,opt_ulb_govt_lands_unverified,1858,33,EPSG:32644,"[427571.7,449921.2,1793627.5,1809676.3]",Live OGR schema inspected,PASS
+08_Stage12_Revised_Preparation/v1/06_Stage12B_Technical_Preparation_v2/02_Stage12B_GPKG/Guntur_Stage12B_Prepared_v2.gpkg,feat_analysis_units_17,17,116,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+08_Stage12_Revised_Preparation/v1/06_Stage12B_Technical_Preparation_v2/02_Stage12B_GPKG/Guntur_Stage12B_Prepared_v2.gpkg,feat_lgd_mandals_18,18,77,EPSG:32644,"[406128.2,479048.4,1766903.1,1834387.3]",Live OGR schema inspected,PASS
+08_Stage12_Revised_Preparation/v1/06_Stage12B_Technical_Preparation_v2/02_Stage12B_GPKG/Guntur_Stage12B_Prepared_v2.gpkg,feat_grid_100m_polygons,243931,76,EPSG:32644,"[406100.0,479100.0,1766900.0,1834400.0]",Live OGR schema inspected,PASS
+08_Stage12_Revised_Preparation/v1/06_Stage12B_Technical_Preparation_v2/02_Stage12B_GPKG/Guntur_Stage12B_Prepared_v2.gpkg,feat_grid_100m_centroids,243931,7,EPSG:32644,"[406150.0,479050.0,1766950.0,1834350.0]",Live OGR schema inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/rasters/ESA_WorldCover_2021_10m_Guntur_UTM44N.tif,Raster_Band1,7600x7100,16,EPSG:32644,"gt=(405000.0,10.0,1836000.0,-10.0) NoData=0.0",Live GDAL raster metadata inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/rasters/WorldPop_2020_1km_Guntur_UTM44N.tif,Raster_Band1,76x71,2,EPSG:32644,"gt=(405000.0,1000.0,1836000.0,-1000.0) NoData=-99999.0",Live GDAL raster metadata inspected,PASS
+04_Spatial_Evidence/02_Validated_Data/rasters/WorldPop_2025_R2025A_1km_Guntur_UTM44N.tif,Raster_Band1,76x71,2,EPSG:32644,"gt=(405000.0,1000.0,1836000.0,-1000.0) NoData=-99999.0",Live GDAL raster metadata inspected,PASS
+08_Stage12_Revised_Preparation/v1/06_Stage12B_Technical_Preparation/01_Processed_Rasters/Guntur_Copernicus_DSM_30m_UTM44N_EGM2008.tif,Raster_Band1,2436x2252,11,EPSG:32644,"gt=(406070.0,30.0,1834430.0,-30.0) NoData=-9999.0",Live GDAL raster metadata inspected,PASS
+08_Stage12_Revised_Preparation/v1/06_Stage12B_Technical_Preparation_v2/01_Processed_Rasters/Guntur_Copernicus_DSM_Slope_Deg_30m_UTM44N_v2.tif,Raster_Band1,2436x2252,12,EPSG:32644,"gt=(406070.0,30.0,1834430.0,-30.0) NoData=-9999.0",Live GDAL raster metadata inspected,PASS
+08_Stage12_Revised_Preparation/v1/06_Stage12B_Technical_Preparation_v2/01_Processed_Rasters/Guntur_Copernicus_DSM_Slope_Pct_30m_UTM44N_v2.tif,Raster_Band1,2436x2252,12,EPSG:32644,"gt=(406070.0,30.0,1834430.0,-30.0) NoData=-9999.0",Live GDAL raster metadata inspected,PASS

@@ -1,0 +1,13 @@
+{
+  "target_id": "ADMIN-VILLAGE-MANDAL-XWALK",
+  "source_url": "https://cdn.s3waas.gov.in/s345c48cce2e2d7fbdea1afc51c7c6ad26/uploads/2022/04/2022042125.pdf",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "expected_bytes": 9681164,
+  "acquired_bytes": 9681164,
+  "sha256": "4af20f22fe984effcaf06bd24cf773a03fe5d752af72d16a24ca8c513b85d4ec",
+  "pdf_signature": true,
+  "page_count": 295,
+  "extracted_text_chars": 394423,
+  "retrieval_timestamp_utc": "2026-12-11T17:29:52.413136+00:00"
+}

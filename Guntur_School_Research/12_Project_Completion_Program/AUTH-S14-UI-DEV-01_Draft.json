@@ -1,0 +1,36 @@
+{
+  "amendment_id": "AUTH-S14-UI-DEV-01",
+  "version": "1.0.0-DRAFT",
+  "generated_utc": "2026-12-11T18:41:56.909557+00:00",
+  "proposal_status": "PROPOSED_PENDING_USER_APPROVAL",
+  "supersedes_historical_lock": false,
+  "parent_authorization_preserved": "AUTH-S14-P1_Final.json & AUTH-S14-ACT-A-01.json (UNCHANGED)",
+  "proposed_flag_change": {
+    "ui_application_development_authorized": true,
+    "ui_scope": "READ_ONLY_SCREENING_AND_EVIDENCE_VISUALIZATION_ONLY"
+  },
+  "explicit_unchanged_hard_locks": {
+    "restricted_access_authorized": false,
+    "legal_activation_authorized": false,
+    "parcel_execution_authorized": false,
+    "candidate_parcel_generation_authorized": false,
+    "suitability_scoring_authorized": false,
+    "census_demand_use_prohibited": true,
+    "udise_apsdma_forced_linkage_prohibited": true,
+    "stage13_baseline_mutation_prohibited": true,
+    "prohibited_work_packages_for_ui_claims": [
+      "WP14-05_parcel_tenure_claims",
+      "WP14-06_certified_hazard_clearance_claims",
+      "WP14-07_candidate_parcel_generation",
+      "WP14-08_parcel_suitability_scoring"
+    ]
+  },
+  "mandatory_ui_disclosure_requirements": [
+    "Banner and export headers explicitly state: SCREENING-ZONE AND EVIDENCE DIAGNOSTICS ONLY \u2014 NOT PARCEL AVAILABILITY OR SITE SUITABILITY.",
+    "Visual and tabular separation of Verified, Provisional, Unresolved, Missing/Unavailable (Flood2024/ESZ HTTP 499, DTM), and Quarantined/Restricted (Census 2011, tenure) evidence.",
+    "Missing Flood2024/ESZ/FTL/tenure layers must NEVER be rendered or computed as zero risk.",
+    "APSDMA (1,790 verified points) remains visually and analytically distinct from unlinked UDISE+ (1,818 unit/mandal tabular rows).",
+    "Three road networks (APSDMA, VTS, PMGSY) displayed and toggled separately with source spread disclosure.",
+    "All UI calculations traceable 1:1 to frozen Stage 13 manifest SHA-256 outputs inside isolated application directory (e.g., 13_WebGIS_App/)."
+  ]
+}

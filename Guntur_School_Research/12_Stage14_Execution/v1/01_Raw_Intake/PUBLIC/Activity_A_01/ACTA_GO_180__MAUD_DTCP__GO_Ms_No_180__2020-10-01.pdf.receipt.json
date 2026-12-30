@@ -1,0 +1,14 @@
+{
+  "target_id": "INC02-GO-180",
+  "source_url": "https://dtcp.ap.gov.in/admin/upload_files/gos_circular/Sep2024/13Sep2024/oKdcxiTb.pdf",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "expected_bytes": 114696,
+  "acquired_bytes": 114696,
+  "sha256": "8ea717543ebd0982c5e74fed8f996ad4dc309c6c501608ae557187b1f0c8efb5",
+  "pdf_signature": true,
+  "page_count": 8,
+  "extracted_text_chars": 14911,
+  "retrieval_timestamp_utc": "2026-12-11T17:21:28.124610+00:00",
+  "first_page_excerpt": "GOVERNMENT OF ANDHRA PRADESH ABSTRACT Municipal Administration & Urban Development Department \u2013 The Andhra Pradesh Building Rules, 2017 \u2013 Certain amendments \u2013 Orders - Issued MUNICIPAL ADMINISTRATION & URBAN DEVELOPMENT (M) DEPARTMENT G.O.Ms.No.180 Dated:01.10.2020 Read the following: 1. G.O.Ms.No.119, MA&UD (H) Dept., dt: 28.03.2017. 2. G.O.Ms.No.401 MA&UD (M) Dept., 15.11.2017. 3. G.O.Ms.No.223 MA&UD (M) Dept., 09.07.2018. 4. Govt., Memo.No.3052433/M1/2019, dt:22.11.2019. 5. From the DTCP, AP, Lr. RoC.No.MAU03-17/406/2019-PLG-DOTCP, dated: 24.03.2020, 03.06.2020, 16.06.2020 and 30.08.2020 **"
+}

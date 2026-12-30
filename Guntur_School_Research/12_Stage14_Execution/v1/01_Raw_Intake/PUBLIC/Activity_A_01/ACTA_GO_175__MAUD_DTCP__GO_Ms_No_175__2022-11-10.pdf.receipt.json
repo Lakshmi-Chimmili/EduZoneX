@@ -1,0 +1,14 @@
+{
+  "target_id": "INC02-GO-175",
+  "source_url": "https://dtcp.ap.gov.in/admin/upload_files/gos_circular/Sep2024/13Sep2024/YIFYLVrc.pdf",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "expected_bytes": 3113757,
+  "acquired_bytes": 3113757,
+  "sha256": "773f6ad61d2dc4261682c4d4a2d30725fde5e16a320c11915167a8dedb8357f2",
+  "pdf_signature": true,
+  "page_count": 8,
+  "extracted_text_chars": 0,
+  "retrieval_timestamp_utc": "2026-12-11T17:21:28.481500+00:00",
+  "first_page_excerpt": " "
+}

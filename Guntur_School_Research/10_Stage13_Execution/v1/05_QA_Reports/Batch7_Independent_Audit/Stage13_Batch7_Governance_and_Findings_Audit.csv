@@ -1,0 +1,10 @@
+governance_id,requirement,verified_evidence,status
+GOV-01,"Census quarantine & DEMAND_USE_PROHIBITED=True & 79,959 gap",Verified in Stage13_Execution_Validation_Report.md + 04_Completeness/ + Batch 2-5 tables,PASS
+GOV-02,"UDISE+ (1,818) & APSDMA (1,790) remain unlinked",Verified in Stage13_Execution_Validation_Report.md + 04_Completeness/ + Batch 2-5 tables,PASS
+GOV-03,WorldPop remains Tier 2 1km (no 100m downscaling),Verified in Stage13_Execution_Validation_Report.md + 04_Completeness/ + Batch 2-5 tables,PASS
+GOV-04,DSM not bare-earth DTM,Verified in Stage13_Execution_Validation_Report.md + 04_Completeness/ + Batch 2-5 tables,PASS
+GOV-05,Road networks separate & not treated as independent,Verified in Stage13_Execution_Validation_Report.md + 04_Completeness/ + Batch 2-5 tables,PASS
+GOV-06,Flood evidence remains mandal-level & HTTP 499 disclosed,Verified in Stage13_Execution_Validation_Report.md + 04_Completeness/ + Batch 2-5 tables,PASS
+GOV-07,Tenure/vacancy/legal availability unverified; legal INACTIVE,Verified in Stage13_Execution_Validation_Report.md + 04_Completeness/ + Batch 2-5 tables,PASS
+GOV-08,Exact screening caveat preserved across all 3 Batch 6 files,Verified in Stage13_Execution_Validation_Report.md + 04_Completeness/ + Batch 2-5 tables,PASS
+GOV-09,All 20 historical findings represented without modifying closed Batch 2-6 audits,20/20 matching IDs verified in Stage13_Batch7_Carried_Findings_Disposition.csv & Report Sec 4,PASS

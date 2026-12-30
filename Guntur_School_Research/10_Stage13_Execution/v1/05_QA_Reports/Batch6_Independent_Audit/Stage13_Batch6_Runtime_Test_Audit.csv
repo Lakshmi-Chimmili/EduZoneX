@@ -1,0 +1,6 @@
+test_case_id,suite,tests_run,failures_or_errors,observed_behavior,classification
+RT-V13-LIVE,v1.3_Batch6_Runtime_Guards (unmodified against live EX_ROOT),6,1,5/6 PASS; test_03 line 71 fails solely because live EX_ROOT now contains committed _markers/batch_6_DONE.json,TEST_FIXTURE_ISSUE (NON-DEFECT)
+RT-V13-ISO-EMPTY,"v1.3 assert_batch7_blocked_until_b6_accepted (isolated tmp, missing marker)",1,0,Raises RuntimeGuardError (BATCH7 BLOCKED) even with batch7_execution_authorized=True & batch6_accepted=True,PASS (FAIL-CLOSED CONFIRMED)
+RT-V13-ISO-BADMRK,"v1.3 assert_batch7_blocked_until_b6_accepted (isolated tmp, qa_passed=False)",1,0,Raises RuntimeGuardError when batch_6_DONE.json has qa_passed=False,PASS (FAIL-CLOSED CONFIRMED)
+RT-V13-LIVE-GATES,v1.3 assert_batch7_blocked_until_b6_accepted (live EX_ROOT with legitimate batch_6_DONE.json),2,0,Blocks Batch 7 with production locks (False); permits passage ONLY when BOTH batch7_execution_authorized=True AND batch6_accepted=True,PASS (CORRECT POST-EXECUTION BEHAVIOR)
+RT-V12-V11,v1.2 (4 tests) & v1.1 (5 tests) unmodified frozen suites,9,0,v1.2=4/4 OK; v1.1=5/5 OK,PASS (FROZEN SUITES INTACT)

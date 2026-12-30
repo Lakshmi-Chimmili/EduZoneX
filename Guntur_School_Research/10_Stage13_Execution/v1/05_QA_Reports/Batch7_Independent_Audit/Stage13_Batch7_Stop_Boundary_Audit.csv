@@ -1,0 +1,6 @@
+stop_check_id,requirement,observed_result,status
+SB-01,Batch 0-6 DONE markers & 24 manifests unmodified,24/24 manifests & 7/7 prior DONE markers verified 0 diffs,PASS
+SB-02,Batch 7 DONE marker valid & batch_7_FAILED.json absent,batch_7_DONE.json 38/38 valid; batch_7_FAILED.json=False,PASS
+SB-03,_tmp/ cleaned and absent,_tmp exists=False,PASS
+SB-04,Stage 14 unexecuted & no scores/weights/legal activation,stage14_dirs_exist=False; stage14_auth=False,PASS
+SB-05,Runtime guards v1.1-v1.4 hashes unchanged & suites evaluated,"v1.4=5/6 (test_02 checks pre-DONE state as designed), v1.2=4/4, v1.1=5/5",PASS

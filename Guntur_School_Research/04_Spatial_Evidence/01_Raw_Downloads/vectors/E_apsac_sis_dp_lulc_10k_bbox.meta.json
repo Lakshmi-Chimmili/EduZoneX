@@ -1,0 +1,623 @@
+{
+  "acquisition": {
+    "id": "E_apsac_sis_dp_lulc_10k_bbox",
+    "category": "E. Land-Use and Land-Cover",
+    "org": "APSAC / NRSC",
+    "service_url": "https://apsac.ap.gov.in/gisserver/rest/services/LANDUSE/ap_sis_dp_lulc_10k/MapServer/0",
+    "layer_name": "Landuse Landcover (SIS DP 10K)",
+    "where": "1=1",
+    "use_bbox": true,
+    "out_sr": "4326",
+    "id_count_reported": 7839,
+    "features_downloaded": 7839,
+    "filename": "E_apsac_sis_dp_lulc_10k_bbox.esrijson",
+    "size_bytes": 38196070,
+    "sha256": "b2df2a280f2397437277b0fdc0e0b0b7b0baea4d45511d9b379b2229ec226686",
+    "download_utc": "2026-12-10T05:24:13.625053+00:00",
+    "elapsed_s": 36.09,
+    "status": "OK"
+  },
+  "layer_metadata": {
+    "currentVersion": 10.61,
+    "cimVersion": "2.2.0",
+    "id": 0,
+    "name": "Landuse Landcover (SIS DP 10K)",
+    "type": "Feature Layer",
+    "description": "",
+    "geometryType": "esriGeometryPolygon",
+    "sourceSpatialReference": {
+      "wkid": 102100,
+      "latestWkid": 3857,
+      "xyTolerance": 0.001,
+      "zTolerance": 0.001,
+      "mTolerance": 0.001,
+      "falseX": -20037700,
+      "falseY": -30241100,
+      "xyUnits": 10000,
+      "falseZ": -100000,
+      "zUnits": 10000,
+      "falseM": -100000,
+      "mUnits": 10000
+    },
+    "copyrightText": "",
+    "parentLayer": null,
+    "subLayers": [],
+    "minScale": 20000000,
+    "maxScale": 0,
+    "drawingInfo": {
+      "renderer": {
+        "type": "uniqueValue",
+        "field1": "dscr3",
+        "uniqueValueInfos": [
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                230,
+                152,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Agriculture plantation",
+            "label": "Agriculture plantation"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                0,
+                77,
+                168,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Aquaculture / pisciculture",
+            "label": "Aquaculture / pisciculture"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                115,
+                0,
+                76,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Barren rocky",
+            "label": "Barren rocky"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                168,
+                56,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Built up (Rural)",
+            "label": "Built up (Rural)"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                168,
+                0,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Built up (Urban)",
+            "label": "Built up (Urban)"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                115,
+                223,
+                255,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Canal",
+            "label": "Canal"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                255,
+                0,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Core urban",
+            "label": "Core urban"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                255,
+                255,
+                140,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Crop land",
+            "label": "Crop land"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                38,
+                115,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Forest",
+            "label": "Forest"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                168,
+                168,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Forest Plantation",
+            "label": "Forest Plantation"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                197,
+                0,
+                255,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Gullied / ravenous",
+            "label": "Gullied / ravenous"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                255,
+                79,
+                158,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Hamlets and dispersed household",
+            "label": "Hamlets and dispersed household"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                115,
+                178,
+                255,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Lakes / Ponds",
+            "label": "Lakes / Ponds"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                0,
+                235,
+                141,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Mangrove / Swamp area",
+            "label": "Mangrove / Swamp area"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                77,
+                46,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Mining / industrial",
+            "label": "Mining / industrial"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                255,
+                167,
+                127,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Mixed settlement",
+            "label": "Mixed settlement"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                255,
+                85,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Peri urban",
+            "label": "Peri urban"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                0,
+                112,
+                255,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Reservoir / Tanks",
+            "label": "Reservoir / Tanks"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                0,
+                77,
+                168,
+                255
+              ],
+              "outline": null
+            },
+            "value": "River / Stream / Drain",
+            "label": "River / Stream / Drain"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                255,
+                138,
+                233,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Salt affected",
+            "label": "Salt affected"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                215,
+                194,
+                158,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Sandy areas",
+            "label": "Sandy areas"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                230,
+                0,
+                169,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Scrub land Dense",
+            "label": "Scrub land Dense"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                205,
+                102,
+                153,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Scrub land Open",
+            "label": "Scrub land Open"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                185,
+                252,
+                179,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Shifting cultivation - Current",
+            "label": "Shifting cultivation - Current"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                245,
+                122,
+                122,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Transportation",
+            "label": "Transportation"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                230,
+                0,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Village",
+            "label": "Village"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                102,
+                205,
+                171,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Waterlogged",
+            "label": "Waterlogged"
+          }
+        ],
+        "fieldDelimiter": ","
+      },
+      "transparency": 20,
+      "labelingInfo": null
+    },
+    "defaultVisibility": true,
+    "extent": {
+      "xmin": 8544951.311700001,
+      "ymin": 1416776.1114000008,
+      "xmax": 9435957.2762,
+      "ymax": 2174449.144699998,
+      "spatialReference": {
+        "wkid": 102100,
+        "latestWkid": 3857,
+        "xyTolerance": 0.001,
+        "zTolerance": 0.001,
+        "mTolerance": 0.001,
+        "falseX": -20037700,
+        "falseY": -30241100,
+        "xyUnits": 10000,
+        "falseZ": -100000,
+        "zUnits": 10000,
+        "falseM": -100000,
+        "mUnits": 10000
+      }
+    },
+    "hasAttachments": false,
+    "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+    "displayField": "pi_code",
+    "typeIdField": null,
+    "subtypeFieldName": null,
+    "subtypeField": null,
+    "defaultSubtypeCode": null,
+    "fields": [
+      {
+        "name": "objectid",
+        "type": "esriFieldTypeOID",
+        "alias": "objectid",
+        "domain": null
+      },
+      {
+        "name": "pi_code",
+        "type": "esriFieldTypeString",
+        "alias": "PI_CODE",
+        "length": 100,
+        "domain": null
+      },
+      {
+        "name": "landuse.sde.ap_sis_dp_lulc_10k.area",
+        "type": "esriFieldTypeDouble",
+        "alias": "landuse.sde.ap_sis_dp_lulc_10k.area",
+        "domain": null
+      },
+      {
+        "name": "lc_code",
+        "type": "esriFieldTypeString",
+        "alias": "lc_code",
+        "length": 8,
+        "domain": null
+      },
+      {
+        "name": "dscr1",
+        "type": "esriFieldTypeString",
+        "alias": "dscr1",
+        "length": 25,
+        "domain": null
+      },
+      {
+        "name": "dscr2",
+        "type": "esriFieldTypeString",
+        "alias": "dscr2",
+        "length": 35,
+        "domain": null
+      },
+      {
+        "name": "dscr3",
+        "type": "esriFieldTypeString",
+        "alias": "dscr3",
+        "length": 35,
+        "domain": null
+      },
+      {
+        "name": "webcode",
+        "type": "esriFieldTypeString",
+        "alias": "webcode",
+        "length": 3,
+        "domain": null
+      },
+      {
+        "name": "shape",
+        "type": "esriFieldTypeGeometry",
+        "alias": "shape",
+        "domain": null
+      },
+      {
+        "name": "st_area(shape)",
+        "type": "esriFieldTypeDouble",
+        "alias": "st_area(shape)",
+        "domain": null
+      },
+      {
+        "name": "st_length(shape)",
+        "type": "esriFieldTypeDouble",
+        "alias": "st_length(shape)",
+        "domain": null
+      }
+    ],
+    "geometryField": {
+      "name": "shape",
+      "type": "esriFieldTypeGeometry",
+      "alias": "shape"
+    },
+    "indexes": [
+      {
+        "name": "r12_sde_rowid_uk",
+        "fields": "objectid",
+        "isAscending": true,
+        "isUnique": true,
+        "description": ""
+      },
+      {
+        "name": "a2_ix1",
+        "fields": "shape",
+        "isAscending": true,
+        "isUnique": true,
+        "description": ""
+      }
+    ],
+    "subtypes": [],
+    "relationships": [],
+    "canModifyLayer": true,
+    "canScaleSymbols": false,
+    "hasLabels": false,
+    "capabilities": "Map,Query,Data",
+    "maxRecordCount": 2000,
+    "supportsStatistics": true,
+    "supportsAdvancedQueries": true,
+    "supportedQueryFormats": "JSON, AMF, geoJSON",
+    "isDataVersioned": false,
+    "ownershipBasedAccessControlForFeatures": {
+      "allowOthersToQuery": true
+    },
+    "useStandardizedQueries": true,
+    "advancedQueryCapabilities": {
+      "useStandardizedQueries": true,
+      "supportsStatistics": true,
+      "supportsHavingClause": true,
+      "supportsOrderBy": true,
+      "supportsDistinct": true,
+      "supportsCountDistinct": true,
+      "supportsPagination": true,
+      "supportsTrueCurve": true,
+      "supportsReturningQueryExtent": true,
+      "supportsQueryWithDistance": true,
+      "supportsSqlExpression": true
+    },
+    "supportsDatumTransformation": true,
+    "hasMetadata": true,
+    "isDataArchived": false,
+    "archivingInfo": {
+      "supportsQueryWithHistoricMoment": false,
+      "startArchivingMoment": -1
+    },
+    "supportsCoordinatesQuantization": true
+  }
+}

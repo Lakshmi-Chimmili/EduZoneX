@@ -1,0 +1,62 @@
+{
+  "plan_version": "v1.5_Stage14_Phase1_Guards",
+  "authorization_artifact": "11_Stage14_Design/Phase1_Supervisor_Approval/AUTH-S14-P1_Final.json",
+  "phase1_execution_root": "12_Stage14_Execution/v1",
+  "allowed_execution_subdirs": [
+    "01_Raw_Intake",
+    "02_Validated_Sources",
+    "03_QA_Reports",
+    "_markers",
+    "_tmp"
+  ],
+  "expected_frozen_hashes": {
+    "10_Stage13_Execution/v1/05_QA_Reports/Stage13_Execution_SHA256_Manifest.csv": "74a038e9f739ff565988c5c86e316626d15f9ad3be9d21b6919bdb22cf02d320",
+    "10_Stage13_Execution/v1/_markers/batch_7_DONE.json": "d1dda90ba6a44e4b96fc5eeaf0dff4d6ef1c63152105051aa77c95fe821bb5e7",
+    "11_Stage14_Design/Initial_Readiness_Review/Stage14_Initial_Readiness_SHA256_Manifest.csv": "49f988a0bd5c2c7b75a281dfdd675252c60094ab76a9b4b36a74c76327c48db7",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/Stage14_Phase1_SHA256_Manifest.csv": "b8e1e93b22cba1f17ff3a57a5da70dd4ec8ca86ab94a0b2a3a3c4c911937a2f9",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/Stage14_Phase1_Decision_SHA256_Manifest.csv": "fdada4abf02a0db41793e2c3d83ec56b60b3e3b99fd5cc172e8cd8feb519c1a4",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/Stage14_Phase1_Authorization_Proposal.md": "668b3b58e676fd7e1034e935dbaaa31d790b5cb7a4e0d27134aa11b3a4e878f2",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/WP14_01_Evidence_Acquisition_Protocol.md": "a06e4127f2875f929c5ce6a59a4ee32740483b21cedcb986e63e3002b55a6b73",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/WP14_02_Source_Validation_Protocol.md": "2b2fc9e49ebb0d87857f83196ee236ec593a7ac5116db360e32e3f56dc1eb4ac",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/Stage14_Phase1_Acceptance_Criteria.csv": "e2c1dceb871e8d9a5db9bbbf9fea239d1f1c2feadbb34c977c8308284cac9c8b",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/Stage14_Phase1_Stop_Conditions.csv": "2f9943f2d70ffa65d5157c51e8ac33b76d5bbfa6736bf9ddf9d4d7494d4782cd",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/Stage14_Phase1_Agency_Access_Matrix.csv": "a249ff307c43479771423cd6295bcedf7c6b884256b25cabcf2f9e33cb7f07a4",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/Stage14_Phase1_Open_Decisions.csv": "fd3173bcd11d890084a8459f872ca7a7ec63da3e527327f9f908a6cf017ce11b",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/Stage14_Phase1_Conditional_Decision.md": "e80d070feead14091890ee46d21f8d5917e0cc05b727b43bf1f6314825b970eb",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/Stage14_Phase1_Amendment_Register.csv": "43ef03c6f2a2ae437bb099ac2db214f6c33a06b1c822b1082fc685328fa6f850",
+    "11_Stage14_Design/Phase1_Supervisor_Approval/AUTH-S14-P1_Draft.json": "128c72bbd683412f153647cfcb78edb787942e7a8cd9bdfff51123aef6a74d94"
+  },
+  "required_auth_booleans": {
+    "execution_authorized": true,
+    "restricted_access_authorized": false,
+    "parcel_execution_authorized": false,
+    "legal_activation_authorized": false,
+    "candidate_parcel_generation_authorized": false,
+    "suitability_scoring_authorized": false
+  },
+  "required_authorized_work_packages": [
+    "WP14-01",
+    "WP14-02"
+  ],
+  "required_prohibited_work_packages": [
+    "WP14-03",
+    "WP14-04",
+    "WP14-05",
+    "WP14-06",
+    "WP14-07",
+    "WP14-08",
+    "WP14-09"
+  ],
+  "required_amendments": [
+    "AMD-S14-P1-01",
+    "AMD-S14-P1-02",
+    "AMD-S14-P1-03",
+    "AMD-S14-P1-04"
+  ],
+  "allowed_dispositions": [
+    "ACCEPTED_FOR_DOWNSTREAM_WP",
+    "PROVISIONAL_WITH_CAVEATS",
+    "QUARANTINED",
+    "REJECTED"
+  ]
+}

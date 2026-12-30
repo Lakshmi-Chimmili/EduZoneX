@@ -1,0 +1,21 @@
+{
+  "acq_id": "INC02-ESZ-GAZETTE-02",
+  "parent_target": "INC02-ESZ-GAZETTE",
+  "increment_id": "INC02_PUBLIC",
+  "domain": "ESZ_GAZETTE_PUBLIC",
+  "custodian_agency": "Ministry of Environment, Forest and Climate Change (MoEFCC), Govt. of India",
+  "access_mechanism": "PUBLIC_OFFICIAL_PORTAL",
+  "official_permission_ref": "PUBLIC_OFFICIAL_URL: https://moef.gov.in/uploads/2020/08/Nagarjunasagar.pdf",
+  "source_url": "https://moef.gov.in/uploads/2020/08/Nagarjunasagar.pdf",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "expected_bytes_header": 4792626,
+  "retrieval_timestamp_utc": "2026-12-11T15:54:18.586387+00:00",
+  "source_reference_date": "2020-08 (MoEFCC upload)",
+  "source_version": "Final ESZ Notification \u2014 Nagarjunasagar-Srisailam Tiger Reserve",
+  "file_name": "INC02_ESZ_02__MOEFCC__Nagarjunasagar_Srisailam_TR_Final_ESZ.pdf",
+  "relative_path_under_stage14": "01_Raw_Intake/PUBLIC/Public_Increment_02/MOEFCC_ESZ/INC02_ESZ_02__MOEFCC__Nagarjunasagar_Srisailam_TR_Final_ESZ.pdf",
+  "size_bytes": 4792626,
+  "sha256": "36a4f1d41df866bea06c2172c48af66d4e44f8d78d76970a00c96db21b7f6954",
+  "authorization_id": "AUTH-S14-INC02"
+}

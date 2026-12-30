@@ -1,0 +1,14 @@
+table_name,row_key,column_name,before_value,after_value,expected_value,validation_status
+stage13_udise_5stratum_disagg_matrix.csv,5056 | MGMT_4_CENTRAL_OTHER | ALL_RU,ind_a08a_girls_cov_pct,NULL,NOT_APPLICABLE,NOT_APPLICABLE,PASS
+stage13_udise_5stratum_disagg_matrix.csv,5056 | MGMT_4_CENTRAL_OTHER | ALL_RU,ind_a08c_girls_cwsn_cov_pct,NULL,NOT_APPLICABLE,NOT_APPLICABLE,PASS
+stage13_udise_5stratum_disagg_matrix.csv,5056 | MGMT_4_CENTRAL_OTHER | RURAL,ind_a08a_girls_cov_pct,NULL,NOT_APPLICABLE,NOT_APPLICABLE,PASS
+stage13_udise_5stratum_disagg_matrix.csv,5056 | MGMT_4_CENTRAL_OTHER | RURAL,ind_a08c_girls_cwsn_cov_pct,NULL,NOT_APPLICABLE,NOT_APPLICABLE,PASS
+stage13_udise_5stratum_disagg_matrix.csv,5083 | MGMT_4_CENTRAL_OTHER | ALL_RU,ind_a08a_boys_cov_pct,NULL,NOT_APPLICABLE,NOT_APPLICABLE,PASS
+stage13_udise_5stratum_disagg_matrix.csv,5083 | MGMT_4_CENTRAL_OTHER | ALL_RU,ind_a08c_boys_cwsn_cov_pct,NULL,NOT_APPLICABLE,NOT_APPLICABLE,PASS
+stage13_udise_5stratum_disagg_matrix.csv,5083 | MGMT_4_CENTRAL_OTHER | RURAL,ind_a08a_boys_cov_pct,NULL,NOT_APPLICABLE,NOT_APPLICABLE,PASS
+stage13_udise_5stratum_disagg_matrix.csv,5083 | MGMT_4_CENTRAL_OTHER | RURAL,ind_a08c_boys_cwsn_cov_pct,NULL,NOT_APPLICABLE,NOT_APPLICABLE,PASS
+stage13_ind_a01_to_a12_summary.csv,MGMT_5_UNRECOGNIZED,ind_a10c_hs_phy_lab_deficit_pct,NULL,NOT_APPLICABLE,NOT_APPLICABLE,PASS
+stage13_ind_a01_to_a12_summary.csv,MGMT_4_CENTRAL_OTHER,ind_a10d_no_alt_pg_cond_pct,NULL,NOT_APPLICABLE,NOT_APPLICABLE,PASS
+stage13_udise_5stratum_disagg_matrix.csv,145 empty cells (n_schools==0),ALL metric cols,NULL (145 rows),NULL (145 rows),NULL (145 rows),PASS
+stage13_udise_5stratum_disagg_matrix.csv,5078 | MGMT_2_GOVT_AIDED | RURAL,ind_a08b_boys/girls_pupil_toilet,ZERO_FUNC_TOILET_DENOM,ZERO_FUNC_TOILET_DENOM / ZERO_FUNC_TOILET_DENOM,ZERO_FUNC_TOILET_DENOM,PASS
+disagg_matrix + summary + units_17 + schools,ALL non-empty rows (A08a..A10d),all A08/A10c/A10d cols,10 NULL anomalies,0 non-empty NULLs,0 non-empty NULLs,PASS

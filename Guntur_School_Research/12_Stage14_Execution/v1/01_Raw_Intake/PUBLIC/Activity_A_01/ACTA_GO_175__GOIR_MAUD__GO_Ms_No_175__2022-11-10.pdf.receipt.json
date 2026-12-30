@@ -1,0 +1,17 @@
+{
+  "target_id": "INC02-GO-175",
+  "source_portal": "https://goir.ap.gov.in/",
+  "source_url": "https://goir.ap.gov.in/dgo.ashx?gid=491278&fileType=E",
+  "go_seq_id": "491278",
+  "http_status": 200,
+  "content_type": "Application/pdf",
+  "content_disposition": "attachment; filename=2022MAUD_MS175.pdf",
+  "expected_bytes": 522706,
+  "acquired_bytes": 522706,
+  "sha256": "d633d46e930ba67f9acb8796f59c7097eb5b8d6da25c611514135501a1012ef9",
+  "pdf_signature": true,
+  "page_count": 10,
+  "extracted_text_chars": 0,
+  "retrieval_timestamp_utc": "2026-12-11T17:23:57.418231+00:00",
+  "first_page_excerpt": " "
+}

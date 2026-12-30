@@ -1,0 +1,78 @@
+{
+  "batch_id": "Batch 4",
+  "status": "DONE",
+  "qa_passed": true,
+  "completed_utc": "2026-12-10T18:45:24.282168+00:00",
+  "authorized_indicators_count": 8,
+  "authorized_indicators": [
+    "IND-B02",
+    "IND-B03",
+    "IND-C05",
+    "IND-D03",
+    "IND-D04",
+    "IND-E02",
+    "IND-E03",
+    "IND-E05"
+  ],
+  "rev_01_e02_before_e05": true,
+  "rev_02_d02_verified": true,
+  "census_demand_prohibited": true,
+  "legal_rule_status": "INACTIVE_PENDING_STAGE12A_LEGAL_COMPLETENESS",
+  "outputs": [
+    {
+      "relative_path": "01_Tier1_2_Tables/stage13_ind_b02_wp_shift_units_mandals.csv",
+      "sha256": "175a7e741ee7408be45cac021f337f827e7e614c4f4441345ab0465871bbfcb1"
+    },
+    {
+      "relative_path": "01_Tier1_2_Tables/stage13_ind_b03_attend_wp_units17.csv",
+      "sha256": "24d3a1c957b60aa529bacb773782e051c5511c595020a5c226c9a74f435a28b5"
+    },
+    {
+      "relative_path": "01_Tier1_2_Tables/stage13_ind_c05_bivariate_decile_tables.csv",
+      "sha256": "8e073c16baf753f26d9169346bdbc91340ff0c36546760de769da104a1157670"
+    },
+    {
+      "relative_path": "01_Tier1_2_Tables/stage13_ind_c05_spearman_rho_units.csv",
+      "sha256": "d18d97aeb4428c9be2425075670080c6990b7d09dc2f0de06c3397f8965f2f5e"
+    },
+    {
+      "relative_path": "01_Tier1_2_Tables/stage13_ind_d03_d04_tier2_summary.csv",
+      "sha256": "532c3fefac48455efe8c4c6f13f986cab52d1a7481f816fc7ccf7ba0a57f89cd"
+    },
+    {
+      "relative_path": "01_Tier1_2_Tables/stage13_ind_e05_road_quantiles_sens.csv",
+      "sha256": "1961786d6b978d73fdbb8d95a066bb0d61efb82fe3d9a7390d44ab15083f051d"
+    },
+    {
+      "relative_path": "02_Tier3_Grid/stage13_batch4_tier3_indicators_243931.parquet",
+      "sha256": "b3924e656e9f2b6ce277e859a846462ae466d67182deb30087ca109bcbe58a08"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch4_Indicator_QA_Report.csv",
+      "sha256": "91c5cb8a2da9a2c7b64366be6a0456d274792a66d71bce95b347b70ae7d6f14b"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch4_Execution_Report.md",
+      "sha256": "4aade709285599263f30d013655e378297a2028edab0276bd34eba1d36749458"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch4_Lineage_Record.csv",
+      "sha256": "1a56bd619c34975aa5594de4f64e5ca2204afb0655954d6f1f082624225d23e2"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch4_Source_Provenance.csv",
+      "sha256": "6e79d50e144b686dab71efe6fc200fff8cdba928045e1ac342c06d73d11e3bec"
+    },
+    {
+      "relative_path": "05_QA_Reports/Stage13_Batch4_SHA256_Manifest.csv",
+      "sha256": "12c83415693de9b28f43cb2ab592c617394480d77ed1f190c4ff485dde02ac38"
+    }
+  ],
+  "aud_b4_01_targeted_correction": {
+    "applied_utc": "2026-12-10T19:00:09.937354+00:00",
+    "bias_bins": "0 (n=155,762 exact zero) + 1..9 (pd.qcut q=10 duplicates='drop' on 88,169 positive cells)",
+    "slope_bins": "1..10 (pd.qcut q=10 duplicates='drop' on 243,931 cells)",
+    "zero_split_ties": true,
+    "row_order_invariant": true
+  }
+}

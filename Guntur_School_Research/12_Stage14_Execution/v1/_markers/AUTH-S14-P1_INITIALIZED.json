@@ -1,0 +1,11 @@
+{
+  "marker_type": "PHASE1_INITIALIZATION_RECEIPT_ONLY",
+  "authorization_id": "AUTH-S14-P1",
+  "status": "INITIALIZED_EXECUTION_NOT_STARTED",
+  "initialized_utc": "2026-12-11T15:09:38.822053+00:00",
+  "wp14_01_executed": false,
+  "wp14_02_executed": false,
+  "datasets_retrieved": 0,
+  "guard_package": "11_Stage14_Design/Execution_Plan/v1.5_Stage14_Phase1_Guards",
+  "guard_tests_passed": "8/8"
+}

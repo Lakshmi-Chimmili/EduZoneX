@@ -1,0 +1,7 @@
+stop_id,trigger_condition,severity,mandatory_action
+INC02-SC-01,Attempt to execute downloads while execution_authorized=false,CRITICAL,Halt immediately; emit FAIL_CLOSED log
+INC02-SC-02,"Incomplete ORGI Census transfer, HTTP Range / Content-Range mismatch, size != 28,526,480 or 53,742,618, or attempt to un-quarantine Census",CRITICAL,"Reject and delete incomplete file; preserve QUARANTINED & 79,959 discrepancy lock"
+INC02-SC-03,"Retry limit exceeded on failing official GO/Gazette endpoints or attempt to bypass TLS (guntur.ap.gov.in), HTTP 499, or use unofficial mirrors",CRITICAL,Stop retrying after approved cap; log exact failure; discard unverified sources
+INC02-SC-04,Attempt to transcribe G.O.4 or G.O.273 scanned numeric tables without assigned independent reviewers or activate legal rules,CRITICAL,Halt immediately; keep legal_rule_status = INACTIVE_PENDING_STAGE12A_LEGAL_COMPLETENESS
+INC02-SC-05,"Attempt to retrieve INC02-ESZ-RF-GIS, INC02-FLD-2024, INC02-FTL-IRR, or INC02-DTM-CERT publicly, or substitute ESZ Gazette text for GIS geometry",CRITICAL,Block execution; retain GIS/terrain in RESTRICTED_HOLD
+INC02-SC-06,"Any use of INC02-LGD-2026 as proof of 2022 legal reorganization history, or any start of WP14-03..WP14-09 / parcel scoring / Stage 13 or Inc01 mutation",CRITICAL,Fail closed immediately; preserve baselines intact

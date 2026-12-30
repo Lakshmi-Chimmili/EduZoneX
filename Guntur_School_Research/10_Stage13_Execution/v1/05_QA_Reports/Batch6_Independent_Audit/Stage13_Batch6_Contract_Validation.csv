@@ -1,0 +1,4 @@
+contract_id,output_file,expected_rows,observed_rows,expected_cols,observed_cols,column_order_exact,dtype_check_pass,pk_unique_count,null_count,excluded_fields_present,sha256,audit_status
+B6-OUT-01,stage13_f04_f05_units_17.csv,17,17,29,29,True,True,17,0,0,1680956627757354e104f95dc8a71e39212755eae7d1a53678816f162903e7ca,PASS
+B6-OUT-02,stage13_f04_f05_mandals_18.csv,18,18,30,30,True,True,18,0,0,8b2057c1b5d0afa8803c186745cd9e5af3ed0940faed61f4912da7f3850d0e2a,PASS
+B6-OUT-03,stage13_f04_f05_grid_243931.parquet,243931,243931,49,49,True,True,243931,0,0,3ccf7ca539f67b31719636996f4e7cf0ee5ee0cc9dab7dce82494c638bfa8574,PASS

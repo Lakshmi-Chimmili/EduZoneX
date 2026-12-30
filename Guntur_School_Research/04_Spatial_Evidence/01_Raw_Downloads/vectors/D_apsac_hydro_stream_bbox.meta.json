@@ -1,0 +1,177 @@
+{
+  "acquisition": {
+    "id": "D_apsac_hydro_stream_bbox",
+    "category": "D. Environmental Constraints",
+    "org": "APSAC",
+    "service_url": "https://apsac.ap.gov.in/gisserver/rest/services/HYDROLOGY/hydrology_final_ap/MapServer/12",
+    "layer_name": "Stream",
+    "where": "1=1",
+    "use_bbox": true,
+    "out_sr": "4326",
+    "id_count_reported": 1893,
+    "features_downloaded": 1893,
+    "filename": "D_apsac_hydro_stream_bbox.esrijson",
+    "size_bytes": 2120912,
+    "sha256": "3e24962e3583aca7833138c5413f608912bf04d0981449e5ac26063bc1c24e16",
+    "download_utc": "2026-12-10T05:23:31.150336+00:00",
+    "elapsed_s": 5.36,
+    "status": "OK"
+  },
+  "layer_metadata": {
+    "currentVersion": 10.61,
+    "cimVersion": "2.2.0",
+    "id": 12,
+    "name": "Stream",
+    "type": "Feature Layer",
+    "description": "Stream",
+    "geometryType": "esriGeometryPolyline",
+    "sourceSpatialReference": {
+      "wkt": "PROJCS[\"Lambert Conformal Conic\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"False_Easting\",1000000.0],PARAMETER[\"False_Northing\",1000000.0],PARAMETER[\"Central_Meridian\",80.875],PARAMETER[\"Standard_Parallel_1\",13.75],PARAMETER[\"Standard_Parallel_2\",18.75],PARAMETER[\"Latitude_Of_Origin\",16.25543298],UNIT[\"Meter\",1.0]]",
+      "xyTolerance": 0.001,
+      "zTolerance": 0.001,
+      "mTolerance": 0.001,
+      "falseX": -36158400,
+      "falseY": -25375800,
+      "xyUnits": 10000,
+      "falseZ": 0,
+      "zUnits": 1,
+      "falseM": 0,
+      "mUnits": 1
+    },
+    "copyrightText": "",
+    "parentLayer": null,
+    "subLayers": [],
+    "minScale": 700000,
+    "maxScale": 0,
+    "drawingInfo": {
+      "renderer": {
+        "type": "simple",
+        "symbol": {
+          "type": "esriSLS",
+          "style": "esriSLSSolid",
+          "color": [
+            190,
+            210,
+            255,
+            255
+          ],
+          "width": 1
+        }
+      },
+      "transparency": 0,
+      "labelingInfo": null
+    },
+    "defaultVisibility": true,
+    "extent": {
+      "xmin": 8535044.08290887,
+      "ymin": 1414031.2100125689,
+      "xmax": 9433260.31535904,
+      "ymax": 2175771.390897814,
+      "spatialReference": {
+        "wkid": 102100,
+        "latestWkid": 3857,
+        "xyTolerance": 0.001,
+        "zTolerance": 0.001,
+        "mTolerance": 0.001,
+        "falseX": -20037700,
+        "falseY": -30241100,
+        "xyUnits": 148923141.92838538,
+        "falseZ": -100000,
+        "zUnits": 10000,
+        "falseM": -100000,
+        "mUnits": 10000
+      }
+    },
+    "hasAttachments": false,
+    "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+    "displayField": "name",
+    "typeIdField": null,
+    "subtypeFieldName": null,
+    "subtypeField": null,
+    "defaultSubtypeCode": null,
+    "fields": [
+      {
+        "name": "objectid",
+        "type": "esriFieldTypeOID",
+        "alias": "objectid",
+        "domain": null
+      },
+      {
+        "name": "name",
+        "type": "esriFieldTypeString",
+        "alias": "NAME",
+        "length": 50,
+        "domain": null
+      },
+      {
+        "name": "shape",
+        "type": "esriFieldTypeGeometry",
+        "alias": "shape",
+        "domain": null
+      },
+      {
+        "name": "st_length(shape)",
+        "type": "esriFieldTypeDouble",
+        "alias": "st_length(shape)",
+        "domain": null
+      }
+    ],
+    "geometryField": {
+      "name": "shape",
+      "type": "esriFieldTypeGeometry",
+      "alias": "shape"
+    },
+    "indexes": [
+      {
+        "name": "r32_sde_rowid_uk",
+        "fields": "objectid",
+        "isAscending": true,
+        "isUnique": true,
+        "description": ""
+      },
+      {
+        "name": "a22_ix1",
+        "fields": "shape",
+        "isAscending": true,
+        "isUnique": true,
+        "description": ""
+      }
+    ],
+    "subtypes": [],
+    "relationships": [],
+    "canModifyLayer": true,
+    "canScaleSymbols": false,
+    "hasLabels": false,
+    "capabilities": "Map,Query,Data",
+    "maxRecordCount": 2000,
+    "supportsStatistics": true,
+    "supportsAdvancedQueries": true,
+    "supportedQueryFormats": "JSON, AMF, geoJSON",
+    "isDataVersioned": false,
+    "ownershipBasedAccessControlForFeatures": {
+      "allowOthersToQuery": true
+    },
+    "useStandardizedQueries": true,
+    "advancedQueryCapabilities": {
+      "useStandardizedQueries": true,
+      "supportsStatistics": true,
+      "supportsHavingClause": true,
+      "supportsOrderBy": true,
+      "supportsDistinct": true,
+      "supportsCountDistinct": true,
+      "supportsPagination": true,
+      "supportsTrueCurve": true,
+      "supportsReturningQueryExtent": true,
+      "supportsQueryWithDistance": true,
+      "supportsSqlExpression": true
+    },
+    "supportsDatumTransformation": true,
+    "hasMetadata": true,
+    "isDataArchived": false,
+    "archivingInfo": {
+      "supportsQueryWithHistoricMoment": false,
+      "startArchivingMoment": -1
+    },
+    "supportsCoordinatesQuantization": true
+  }
+}

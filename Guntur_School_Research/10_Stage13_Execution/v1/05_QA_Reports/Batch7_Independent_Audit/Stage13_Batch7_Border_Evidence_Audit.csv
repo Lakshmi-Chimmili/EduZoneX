@@ -1,0 +1,11 @@
+audit_id,metric_description,expected_count,reconstructed_count,status
+BRD-01,Interior cells (COMPLETE_INTERIOR),239287,239287,PASS
+BRD-02,Border cells (PARTIAL_BOUNDARY),4644,4644,PASS
+BRD-03,Pixel-centre border cells (wc21_clip_px_n > 0),4409,4409,PASS
+BRD-04,Vector-fallback border cells (px_n == 0 & area > 0),235,235,PASS
+BRD-05,Boundary-centroid-in cells,2298,2298,PASS
+BRD-06,Boundary-centroid-out cells,2346,2346,PASS
+BRD-07,Border cells promoted in S4 (ind_d02_border_s4_promoted_from_sens05),4644,4644,PASS
+BRD-08,Interior cells falsely marked as border promotions,0,0,PASS
+BRD-09,Fallback cells with wc21_clip_px_n == 0 and d02 valid area > 0,235,235,PASS
+BRD-10,wc21_clip_valid_area_m2 columns present in 04_Completeness,0,0,PASS

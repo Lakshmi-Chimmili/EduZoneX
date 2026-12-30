@@ -1,0 +1,262 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+
+\begin{document}
+
+\title{An Explainable, Constraint-Aware Quantitative--Symbolic Geospatial Framework for School-Need and Feasibility Zone Screening: Evidence from Reconstituted Guntur District, Andhra Pradesh}
+
+\author{Guntur~School-Need~and~Spatial~Feasibility~Research~Consortium%
+\thanks{Prepared under active governance authorization \texttt{AUTH-S14-UI-DEV-01}, preserving the immutable Stage~13 baseline (\texttt{ACCEPT BATCH 7}, 37/37 SHA-256 manifest) and Stage~14 Phase~1 boundaries (\texttt{WP14-03}--\texttt{WP14-09} and parcel/suitability execution remain inactive pending official institutional data releases).}}
+
+\maketitle
+
+\begin{abstract}
+Equitable expansion of public school infrastructure in rapidly urbanizing and administratively reorganized regions requires simultaneously diagnosing institutional capacity deficits and screening buildable search corridors without fabricating missing legal, hydrological, or cadastral evidence. Conventional GIS suitability pipelines frequently pool heterogeneous school-management data, ignore post-reorganization demographic discrepancies, substitute satellite Digital Surface Models (DSMs) for bare-earth Digital Terrain Models (DTMs), or treat unacquired hazard and Eco-Sensitive Zone (ESZ) datasets as zero risk. This paper introduces an explainable, constraint-aware quantitative and non-compensatory symbolic screening framework implemented across reconstituted Guntur District, Andhra Pradesh, India (18 Local Government Directory mandals aggregated into 17 analytical units, clipped \texttt{EPSG:32644} extent of $2,416.06\text{ km}^2$, and $243,931$ square $100\text{ m}\times 100\text{ m}$ grid cells). Across 1,818 validated UDISE+ (2024--25) school records serving 385,004 learners, management-disaggregated analysis prevents pooling distortion (\texttt{SENS-01}) by contrasting Government/Local Body capacity (982 schools, 85,015 enrolment, Student--Classroom Ratio $\text{SCR}=19.72$, Pupil--Teacher Ratio $\text{PTR}=17.87$) against Private Unaided provision (730 schools, 283,626 enrolment, $\text{SCR}=26.10$, $\text{PTR}=33.20$). Rather than computing premature Multi-Criteria Decision Analysis (MCDA) weights over incomplete tenure and inactive Andhra Pradesh Building Rules (APBR 2017--2025) statutes, every grid cell enforces an 8-construct evidence-completeness invariant ($\sum_{k=1}^{8}=8$) feeding six precedence-ordered symbolic rules (\texttt{SYM-R01}--\texttt{SYM-R06}). Under baseline non-legalized governance (\texttt{VAR-A}), 37,183 cells (15.24\%) enter the Provisional Diagnostic Candidate Pool, 146,501 (60.06\%) require additional evidence, 50,576 (20.73\%) fall in Constraint-Affected Area (including 11,596 \texttt{IND-D04} hydrological disagreements split between 10,094 vector-only and 1,502 optical-only detections), 9,671 (3.96\%) exhibit Insufficient Evidence, and 0 (0.00\%) trigger statutory Excluded Area strictly because legal rules remain inactive. Evaluation of eight \texttt{SYM-R06} formulations (1,174--97,614 cells) reveals that 78.92\% of baseline pool cells contain cropland only and 100\% depend on geometric road-line intersection without verified legal Right-of-Way, establishing why transparent symbolic screening and an offline-capable read-only Web GIS platform outperform opaque suitability scores prior to institutional clearance.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Educational GIS, school infrastructure planning, UDISE+, non-compensatory symbolic screening, uncertainty accounting, Web GIS, Guntur District, India.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Expanding school capacity under national and state universal-education mandates demands simultaneous assessment of educational shortages (classroom congestion, teacher deployment, and water/sanitation/accessibility deficits) and physical--regulatory land feasibility. In rapidly restructuring Indian districts—exemplified by reconstituted Guntur District following Andhra Pradesh's April 2022 administrative reorganization—geospatial planners must integrate multi-agency administrative registries with multi-resolution Earth Observation datasets under uneven institutional data availability.
+
+When spatial analysts apply conventional GIS-based Multi-Criteria Decision Analysis (MCDA) directly over incomplete datasets, six systematic distortions emerge: (i) management-pooling bias between Government and Private Unaided schools masks localized public deficits; (ii) conditional-denominator and omission errors skew accessibility and social-equity metrics; (iii) unquarantined pre-reorganization census mismatches inflate local demand totals; (iv) global satellite DSMs are conflated with bare-earth engineering terrain heights above local Mean Sea Level (MSL); (v) unclipped boundary cells contaminate area-weighted land-cover averages; and (vi) unmerged multi-agency road networks and missing flood or ESZ polygons are misrepresented as unobstructed accessible land. This work develops, audits, and packages an end-to-end quantitative--symbolic geospatial screening framework together with a read-only interactive Web GIS application that eliminates silent fabrication while preserving transparent decision support.
+
+\section{Literature Review and Research Gaps}
+Spatial facility siting in the educational sector combines demographic coverage rules with GIS-based MCDA frameworks \cite{malczewski1999gis,jankowski1995integrating,malczewski2006survey}. Classical workflows rely primarily on compensatory additive weighting—notably Weighted Linear Combination (WLC) and the Analytic Hierarchy Process (AHP) \cite{saaty1980ahp}—or distance-to-ideal rankings such as TOPSIS \cite{hwang1981topsis}. Recent applications pair these weightings with remote sensing land-cover products for educational siting in Malaysia \cite{anjang2021school} and hazard-aware educational planning worldwide \cite{gagnon2024unesco}. In the Indian Right to Education (RTE) context, Agrawal and Gupta \cite{agrawal2026rte} integrated Census~2011 village records (326 villages, $743.60\text{ km}^2$), 475 handheld-GPS school surveys linked manually to DISE registries, Euclidean $1\text{ km}/3\text{ km}$ walking buffers, and supervised Sentinel-2B Maximum Likelihood LULC overlays (Bara tehsil, Uttar Pradesh), building upon earlier service-oriented WebGIS school architectures \cite{agrawal2020webgis}.
+
+Four critical methodological gaps remain unaddressed in prior literature:
+\begin{enumerate}
+\item \textbf{Compensatory Masking:} Additive WLC/AHP lets high proximity scores offset hard flood, waterbody, or statutory prohibitions unless non-compensatory gating precedes ranking \cite{malczewski2006survey}.
+\item \textbf{Silent Null-as-Safe Assumption:} Unacquired flood or cadastral layers are commonly omitted or treated as zeros rather than explicitly represented as epistemic uncertainty gates.
+\item \textbf{DSM vs.\ Bare-Earth Confusion:} Copernicus GLO-30 and SRTM products track rooftop and tree canopies rather than surveyed bare-earth drainage surfaces.
+\item \textbf{Reorganization & Linkage Governance:} District bifurcations break historical census–village hierarchies and automated string/proximity joins risk mismatching school identities across unaligned state vs.\ national registries.
+\end{enumerate}
+
+\section{Study Area and Validated Data Sources}
+\subsection{Study Area}
+Under Government of Andhra Pradesh Revenue Orders \texttt{G.O.Ms.No.186}, \texttt{187}, and \texttt{188} dated 2~April~2022 \cite{ap_reorg_2022}, reconstituted Guntur District comprises 18 LGD mandals mapped natively in projected \texttt{EPSG:32644} (WGS~84 / UTM Zone~44N). Clipping precisely to the authoritative boundary yields $2,416.06\text{ km}^2$ ($2,416.0564\text{ km}^2$). Subtracting $112.90\text{ km}^2$ of mapped hydrological waterbodies gives $2,303.16\text{ km}^2$ (\texttt{terr\_excl\_wb\_km2}), and subtracting $10.29\text{ km}^2$ of Reserve Forest polygons yields $2,292.87\text{ km}^2$ (\texttt{terr\_excl\_wb\_rf\_km2}). Combining Guntur East (6833) and Guntur West (5074) into urban unit \texttt{GNT\_EW} prevents cross-mandal UDISE+ institutional leakage across 17 analytical units (Fig.~\ref{fig:study_area}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_study_area_units_apsdma.png}
+\caption{Reconstituted Guntur District study area displaying 17 analytical units, mapped Reserve Forest polygons ($10.29\text{ km}^2$), and 1,790 unlinked APSDMA school points.}
+\label{fig:study_area}
+\end{figure}
+
+\subsection{Multi-Source Data Inventory and Evidence Quarantine}
+Every dataset is hashed, pinned to CRS, and governed separately:
+\begin{itemize}
+\item \textbf{UDISE+ (2024--25) \cite{udise2025}:} 1,818 validated schools serving 385,004 learners across five clean management strata.
+\item \textbf{APSDMA School Points (Unlinked):} 1,790 GIS point features maintained strictly separate from UDISE+ (+28 net delta; +71 in \texttt{GNT\_EW}) pending official DEO crosswalk (\texttt{REQ-S14-05}).
+\item \textbf{WorldPop 1~km Population \cite{tatem2017worldpop}:} Unconstrained 1~km modeled population summing to $1,863,176.9$ (2020) and $1,909,023.6$ (2025, $+2.46\%$) at Tier-2 unit/mandal scale, with zero synthetic downscaling to 100~m cells.
+\item \textbf{Census 2011 (Quarantined):} Legacy village aggregation ($2,280,250$) exceeds mandal totals ($2,200,291$) by $+79,959$ (\texttt{IND-B04}) and remains strictly quarantined (\texttt{DEMAND\_USE\_PROHIBITED = True}).
+\item \textbf{Earth Observation & Elevation:} 10~m ESA WorldCover 2021 v200 \cite{zanaga2022worldcover} clipped cleanly over all 243,931 cells (explicitly reconciling 4,644 district-border cells) paired with Copernicus GLO-30 DSM \cite{esa_copdem_glo30} ($2,684,483$ strict pixel centers = $2,416.0347\text{ km}^2$).
+\item \textbf{Unmerged Road Networks:} Separate APSDMA ($3,248.79\text{ km}$), APSAC VTS ($6,880.37\text{ km}$), and PMGSY DRRP ($2,854.27\text{ km}$) centerlines without geometric conflation.
+\item \textbf{Stage~14 Regulatory & Cadastral Records:} 47 consolidated evidence records spanning APBR orders (\texttt{G.O.119}--\texttt{G.O.273} \cite{apbr2017go119}), historical ESZ Gazettes (\texttt{S.O.\ 4373(E)}, \texttt{S.O.\ 1134(E)}), Copernicus HEM/WBM/EDM/FLM quality masks, and a partial unverified ULB government-land layer (1,858 rows / $3,736.05\text{ ha}$ restricted strictly to Guntur and Pedakakani, retired from exclusionary use pending \texttt{REQ-S14-01}).
+\end{itemize}
+
+\section{Problem Formulation and Limitations of Traditional Scoring/MCDA}
+Let $\mathcal{G} = \{g_1,\dots,g_{243,931}\}$ partition the study extent into $100\text{ m}\times 100\text{ m}$ cells indexed inside analytical units $u \in \mathcal{U}$ ($|\mathcal{U}|=17$) and mandals $m \in \mathcal{M}$ ($|\mathcal{M}|=18$). Given an attribute space $\mathbf{x}(g)$, missing statutory layers $\mathcal{M}_{\text{miss}}=\{\text{Flood2024}, \text{ESZ}, \text{DTM}, \text{CCLA\_Cadastre}, \text{APBR\_Active}\}$, and an unknown regulatory truth state $S^*(g)$, linear scoring functions $S_{\text{WLC}}(g)=\sum_j w_j f_j(g)$ violate validity in three formal ways:
+\begin{enumerate}
+\item \textbf{Compensatory Substitution:} High weights on road proximity ($w_{\text{road}} f_{\text{road}}$) mask hazard flags or legal setbacks unless gated prior to ranking.
+\item \textbf{Zero-Risk Imputation Fallacy:} Evaluating $\mathbb{I}(g \in \text{Flood2024})=0$ when $\text{Flood2024} \notin \mathcal{D}_{\text{avail}}$ conflates \emph{unobserved hazard} with \emph{verified dry ground}.
+\item \textbf{Scale Mixing:} Downscaling 1~km demographic totals or unlinked point records into 100~m cell denominators injects synthetic sub-pixel variance without physical calibration.
+\end{enumerate}
+We therefore formulate Stage~13/14 screening as a \emph{non-compensatory state-partition mapping} paired with formal construct-level completeness auditing.
+
+\section{Proposed Quantitative + Symbolic Geospatial Screening Architecture}
+As illustrated in Fig.~\ref{fig:workflow}, the architecture decouples three analytical tiers enforced by immutable SHA-256 checksums and automated runtime guards (\texttt{v1.5} 8/8 and \texttt{v1.6} 4/4 tests):
+\begin{itemize}
+\item \textbf{Tier~1 (Institutional Capacity):} Clean 5-stratum UDISE+ indicators computed strictly per analytical unit $u$ with zero school-code imputation.
+\item \textbf{Tier~2 (Unit/Mandal Spatial Context):} Unblended 1~km WorldPop exposure, unmerged three-network road density, and clipped 10~m WorldCover areas under three exact spatial denominators.
+\item \textbf{Tier~3 (100~m Symbolic Grid):} Precedence-ordered symbolic classification accompanied by eight independent evidence-construct states and seven transparent diagnostic variables per cell.
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig0_methodology_workflow.png}
+\caption{End-to-end evidence-grounded quantitative--symbolic screening, runtime governance, Web GIS visualization, and Track~2 institutional closure workflow.}
+\label{fig:workflow}
+\end{figure*}
+
+\section{Quantitative Spatial Analysis}
+\subsection{School-Need Stratification and Denominator Discipline}
+For each stratum $s$ in unit $u$, institutional Student--Classroom and Pupil--Teacher ratios are computed cleanly over observed non-pooled denominators:
+\begin{equation}
+\text{SCR}_{u,s} = \frac{\sum_{i \in u,s} E_i}{\sum_{i \in u,s} C_i}, \qquad
+\text{PTR}_{u,s} = \frac{\sum_{i \in u,s} E_i}{\sum_{i \in u,s} T_i}.
+\end{equation}
+Conditioned metrics (e.g., handrail deficit computed strictly over ramp-equipped schools, $29.20\%$ vs.\ unadjusted $7.70\%$) avoid structural denominator bias, while missing student-attribute rows (\texttt{BPL}=1, \texttt{Minority}=390, \texttt{CWSN}=868) are preserved explicitly rather than treated as zeros (\texttt{SENS-02}).
+
+\subsection{Hydrological Disagreement, DSM Surface Bias & Road Spread}
+Overlaying ESA WorldCover water/wetland against APSAC vector hydrology reveals 11,596 disagreeing cells (\texttt{IND-D04}, 4.75\% of the grid): $10,094$ cells ($87.05\%$) exhibit \texttt{WC21=0 \& APSAC=1} (dry seasonal tank beds, minor drains/canals $<10\text{ m}$, or shaded channels) while $1,502$ cells ($12.95\%$) exhibit \texttt{WC21>0 \& APSAC=0} (aquaculture ponds or ephemeral surface water). Concurrently, Copernicus GLO-30 displays elevation $1.00$--$256.28\text{ m}$ (mean $23.44\text{ m}$, std $18.93\text{ m}$), slope mean $0.72^\circ$, and mean built+tree surface-cover bias $17.12\%$ (Spearman $\rho=0.6334$ against DSM slope; 155,762 zero-bias cells in decile~0), confirming \texttt{DSM\_NOT\_DTM} and unresolved \texttt{EPSG:3855} equivalence against Indian MSL. Separate Euclidean distance surfaces from APSDMA, VTS, and PMGSY road lines exhibit a district mean inter-source cell spread of $262.69\text{ m}$ (\texttt{SENS-06}), proving that unmerged network choice strongly governs site proximity.
+
+\section{Explainable Rule-Based Symbolic Reasoning Model}
+\subsection{Eight-Construct Evidence-Completeness Invariant}
+Every analytical unit (17), mandal (18), and grid cell (243,931) carries eight distinct construct statuses (\texttt{ev\_s1}--\texttt{ev\_s8}) partitioning deterministically:
+\begin{equation}
+N_V(g) + N_P(g) + N_U(g) + N_X(g) + N_{NA}(g) = 8,
+\end{equation}
+where across all 243,931 cells, verified (\texttt{V}=2: base geometry/WorldCover), provisional (\texttt{P}=2: DSM surface/roads), unresolved (\texttt{U}=1: hydrological FTL/disagreement), unavailable (\texttt{X}=1: tenure/Flood2024/ESZ gap), and not-applicable (\texttt{NA}=2: unit-level UDISE+/WorldPop constructs) satisfy invariant sums without ever inflating record metadata into evidentiary validity.
+
+\subsection{Precedence-Ordered Symbolic Classifier}
+For each cell $g \in \mathcal{G}$, letting $O(g)$ denote clipped ESA open cover (crop + scrub/grass + bare land), $F_{\text{RF}}(g)$, $F_{\text{KF}}(g)$, $F_{\text{WB}}(g)$, $F_{\text{D04}}(g)$, and $F_{\text{MF}}(g)$ represent Reserve Forest, Krishna flood, hydro polygon, \texttt{IND-D04} disagreement, and coarse mandal flood indicators, and $d_{\min}(g)=\min_{r \in \{\text{APSDMA},\text{VTS},\text{PMGSY}\}} d_r(g)$, six mutually exclusive deterministic rules apply in strict decreasing precedence:
+\begin{equation}
+\mathcal{C}(g)=
+\begin{cases}
+\text{Excluded Area} & \text{if } L_{\text{active}}(g)=1 \quad [\texttt{SYM-R01}]\\
+\text{Constraint-Affected} & \text{if } F_{\text{RF}}\lor F_{\text{KF}}\lor F_{\text{WB}} \quad [\texttt{SYM-R02}]\\
+\text{Constraint-Affected} & \text{if } F_{\text{D04}}(g)\lor O_{\text{water+wet}}(g)>0 \quad [\texttt{SYM-R03}]\\
+\text{Insufficient Evidence} & \text{if } O(g)\le 0 \quad [\texttt{SYM-R04}]\\
+\text{Potential Search (MF)} & \text{if } F_{\text{MF}}(g)=1 \quad [\texttt{SYM-R05A}]\\
+\text{Potential Search (NoRd)} & \text{if } d_{\min}(g)>0 \quad [\texttt{SYM-R05B}]\\
+\text{Provisional Pool} & \text{otherwise } (d_{\min}(g)=0) \quad [\texttt{SYM-R06}].
+\end{cases}
+\end{equation}
+Crucially, zero active exclusions under \texttt{SYM-R01} holds exclusively because \texttt{legal\_rule\_status = INACTIVE}, not because legal prohibitions are absent, and \texttt{SYM-R06} is accompanied by seven separate diagnostic fields (cropland share, non-crop open share, built-up share, per-source road intersection flags, per-source road distances, constraint state, and evidence gate).
+
+\section{Sensitivity Analysis}
+Tables~\ref{tab:sens13} and~\ref{tab:sym_alts} summarize all seven Stage~13 empirical sensitivity studies (\texttt{SENS-01}--\texttt{SENS-07}), Stage~14 governance variants (\texttt{VAR-A/B/C}, Fig.~\ref{fig:variants}), and eight candidate reformulations of \texttt{SYM-R06} (\texttt{ALT-0}--\texttt{ALT-7}). Pooling public and private schools raises district SCR ($19.72 \rightarrow 24.25$) and PTR ($17.87 \rightarrow 27.64$) and alters unit rank order ($\rho=0.8676$ for SCR, max shift~6; $\rho=0.8431$ for PTR, max shift~5). Border clipping (\texttt{SENS-05}) prevents area-inflation bias across 4,409 pixel-center border cells ($-0.25\text{ pp}$) and 235 subpixel fallback border cells ($-1.68\text{ pp}$). Under \texttt{VAR-B}, shifting coarse mandal-flood cells to Insufficient Evidence leaves \texttt{VAR-A} pool size unchanged at 37,183 while increasing Insufficient Evidence from 9,671 to 69,815. Under \texttt{ALT-0}--\texttt{ALT-7}, \texttt{SYM-R06} ranges from 1,174 cells (\texttt{ALT-4}, $\ge 25\%$ non-crop open) to 97,614 cells (\texttt{ALT-7}, $d_{\min}\le 250\text{ m}$), showing that 78.92\% of \texttt{VAR-A} consists of cropland-only cells and 5,881 cells have $<50\%$ open cover. Without CCLA land-use conversion policies or verified APBR minimums, adopting uncalibrated cutoffs (e.g., 25\%/50\%) is scientifically unjustified; therefore \texttt{VAR-A} is retained explicitly as a \emph{Provisional Diagnostic Candidate Pool}.
+
+\begin{table}[!t]
+\caption{Stage 13 Empirical Sensitivity Studies Summary (\texttt{SENS-01}--\texttt{SENS-07})}
+\label{tab:sens13}
+\centering
+\scriptsize
+\begin{tabular}{p{1.15cm}p{1.2cm}p{5.35cm}}
+\toprule
+Study & Contract Scope & Key Empirical Sensitivity Findings \\
+\midrule
+\texttt{SENS-01} & 54 + 6 rows & Management pooling raises SCR ($19.72\!\rightarrow\!24.25$) and PTR ($17.87\!\rightarrow\!27.64$); $\rho=0.8676$ (max rank shift~6) and $\rho=0.8431$ (shift~5). \\
+\texttt{SENS-02} & 180 rows & Conditioning handrails on ramp schools ($29.20\%$) shifts $+21.50\text{ pp}$ vs.\ all-school denominator ($7.70\%$); preserves \texttt{BPL}=1, \texttt{Min}=390, \texttt{CWSN}=868 omissions. \\
+\texttt{SENS-03} & 35 + 6 rows & WorldPop 2020--25 correlation $\rho=0.9363$--$0.9804$ across 3 area denominators; attendance weighting yields $\rho=0.8284$ (shift~7). \\
+\texttt{SENS-04} & 243,931 cells & \texttt{ALL\_TOUCHED=True} adds 7,852 px ($+7.07\text{ km}^2$); DSM slope vs.\ surface bias $\rho=0.6334$; 155,762 exact zero-bias cells in decile~0. \\
+\texttt{SENS-05} & 4,644 border & District-border clipping shifts open cover by $-0.25\text{ pp}$ (4,409 pixel-center) and $-1.68\text{ pp}$ (235 subpixel fallback border cells). \\
+\texttt{SENS-06} & 144 rows & Unmerged roads: APSDMA $3,248.79\text{ km}$, VTS $6,880.37\text{ km}$, PMGSY $2,854.27\text{ km}$; mean spread $262.69\text{ m}$; regime $\Delta p_{50}\le 3.93\text{ m}$. \\
+\texttt{SENS-07} & 252 + 11,596 & Centroid check misses 100\% of canals (2,862) and streams (13,060); 11,596 \texttt{IND-D04} splits 10,094 APSAC-only + 1,502 optical-only. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Evaluation of Alternative \texttt{SYM-R06} Candidate Rules (\texttt{N=243,931})}
+\label{tab:sym_alts}
+\centering
+\scriptsize
+\begin{tabular}{lrrrrl}
+\toprule
+Alt ID & Cells & \% Grid & $\Delta$ vs.\ \texttt{VAR-A} & Crop-Only & Decision \\
+\midrule
+\texttt{ALT-0} (\texttt{VAR-A}) & 37,183 & 15.24\% & 0 & 78.92\% & Retained Provisional \\
+\texttt{ALT-1} ($\ge$50\% open, $<$50\% built) & 31,292 & 12.83\% & $-5,891$ & 84.23\% & Sensitivity Only \\
+\texttt{ALT-2} ($\ge$50\% open, B+T$<$50\%) & 31,196 & 12.79\% & $-5,987$ & 84.42\% & Sensitivity Only \\
+\texttt{ALT-3} (noncrop$>$0\%, built$<$50\%) & 6,351 & 2.60\% & $-30,832$ & 0.00\% & Sensitivity Only \\
+\texttt{ALT-4} (noncrop$\ge$25\%, built$<$50\%) & 1,174 & 0.48\% & $-36,009$ & 0.00\% & Rejected Heuristic \\
+\texttt{ALT-5} ($\ge$2 road hits, $\ge$50\% open) & 15,031 & 6.16\% & $-22,152$ & 82.77\% & Sensitivity Only \\
+\texttt{ALT-6} ($d_{\min}\le 100\text{ m}$, $\ge$50\% open) & 67,367 & 27.62\% & $+30,184$ & 88.74\% & Proximity Bench. \\
+\texttt{ALT-7} ($d_{\min}\le 250\text{ m}$, $\ge$50\% open) & 97,614 & 40.02\% & $+60,431$ & 90.26\% & Proximity Bench. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Web-Based GIS Decision Support System Architecture}
+A zero-mutation local Web GIS platform (\texttt{13\_WebGIS\_App/}) operationalizes all research layers for planners via a read-only Python HTTP backend (\texttt{server.py}) connected to a pre-indexed \texttt{SQLite} database (\texttt{grid\_cells.sqlite?mode=ro}, 243,931 cells), projected-to-\texttt{EPSG:4326} GeoJSON boundaries, two-tone directional \texttt{IND-D04} and DSM bias raster overlays, ReportLab PDF export generation, and validated CSV table downloads across 10 interactive modules: (1) Overview, (2) Interactive Web Map with sub-millisecond cell inspection, (3) School-Need Dashboard, (4) Population & Unmerged Roads, (5) Land Cover, DSM Terrain & Cadastre Disclosures, (6) Symbolic Screening & \texttt{ALT-0}--\texttt{7} Sensitivity, (7) Scoring Governance Comparison, (8) Stage~14 Evidence Registry (47 records, Fig.~\ref{fig:evidence}), (9) Export Centre, and (10) Hard Authorization Locks. Offline HTML5 Canvas charts and map rendering fall back cleanly whenever CDN access is unavailable.
+
+\section{Experimental Results and Comparison with Existing Methods}
+\subsection{Quantitative School-Need & Symbolic Grid Outcomes}
+Table~\ref{tab:mgmt_strata} and Fig.~\ref{fig:mgmt} verify systematic capacity gaps between Government Local Body ($\text{SCR}=19.72$, $\text{PTR}=17.87$) and Private Unaided ($\text{SCR}=26.10$, $\text{PTR}=33.20$) strata across all 1,818 schools. Fig.~\ref{fig:sym_map} visualizes the exact five-category partition: 37,183 Provisional Diagnostic Candidate Pool (15.24\%), 146,501 Potential Search Area (60.06\%), 50,576 Constraint-Affected Area (20.73\%), 9,671 Insufficient Evidence (3.96\%), and 0 Excluded Area (0.00\%). An experimental synthetic check on 12 artificial test sites verifies that unconstrained AHP--WLC admits three hazard-violating parcels into its Top-3 ranks, whereas constraint-first symbolic gating isolates them prior to prioritization.
+
+\begin{table}[!t]
+\caption{UDISE+ (2024--25) Clean Management Stratum Summary}
+\label{tab:mgmt_strata}
+\centering
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Stratum & Schools & Enrolment & SCR & PTR \\
+\midrule
+\textbf{\texttt{ALL\_STRATA}} & \textbf{1,818} & \textbf{385,004} & \textbf{24.25} & \textbf{27.64} \\
+\texttt{MGMT\_1\_GOVT\_LOCAL} & 982 & 85,015 & 19.72 & 17.87 \\
+\texttt{MGMT\_2\_GOVT\_AIDED} & 90 & 11,928 & 22.17 & 28.54 \\
+\texttt{MGMT\_3\_PRIVATE\_UNAIDED} & 730 & 283,626 & 26.10 & 33.20 \\
+\texttt{MGMT\_4\_CENTRAL\_OTHER} & 5 & 3,302 & 34.04 & 20.51 \\
+\texttt{MGMT\_5\_UNRECOGNIZED} & 11 & 1,133 & 17.43 & 23.60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_mgmt_scr_ptr_comparison.png}
+\caption{Disaggregated unit-level Government \{1,2,3\} vs.\ Private Unaided \{5\} SCR and PTR profiles.}
+\label{fig:mgmt}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_symbolic_screening_5class_grid.png}
+\caption{100~m non-compensatory symbolic screening classification (\texttt{VAR-A}, $N=243,931$ cells; statutory exclusions inactive).}
+\label{fig:sym_map}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_symbolic_sensitivity_variants.png}
+\caption{Category redistribution under Stage~14 governance and hazard sensitivity variants (\texttt{VAR-A}, \texttt{VAR-B}, \texttt{VAR-C}).}
+\label{fig:variants}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_stage14_evidence_dispositions.png}
+\caption{Consolidated Stage~14 technical evidence dispositions across 47 governance items (technical acceptance does not imply legal validity).}
+\label{fig:evidence}
+\end{figure}
+
+\subsection{Comparison with Base Literature and Conventional MCDA}
+Table~\ref{tab:method_compare} contrasts our framework against the rural RTE model of Agrawal and Gupta \cite{agrawal2026rte} and classical compensatory GIS-MCDA \cite{malczewski2006survey,anjang2021school}. Whereas \cite{agrawal2026rte} uses unquarantined Census~2011 village populations, manual GPS–DISE matching, Euclidean buffers, and qualitative LULC clipping without statutory setback gates or uncertainty accounting, our pipeline adds cryptographic provenance, stratum isolation, DSM bias audits, 8-construct evidence completeness, and explicit freeze locks wherever data remain legally incomplete.
+
+\begin{table*}[!t]
+\caption{Methodological Comparison Between Prior Literature, Compensatory GIS-MCDA, and This Quantitative--Symbolic Framework}
+\label{tab:method_compare}
+\centering
+\scriptsize
+\begin{tabular}{p{2.7cm}p{4.3cm}p{4.3cm}p{4.8cm}}
+\toprule
+Dimension & Agrawal \& Gupta (2026) \cite{agrawal2026rte} & Classical GIS-MCDA (AHP / WLC) \cite{saaty1980ahp,malczewski2006survey} & Proposed Quantitative--Symbolic Framework \\
+\midrule
+Demography & Census 2011 village counts ($\ge 300$/$\ge 800$ thresholds) & Gridded or census aggregate without quarantine checks & Census 2011 quarantined (\texttt{+79,959}); Tier-2 WorldPop 1~km ($0$ synthetic downscaling) \\
+School Linkage & Handheld GPS (475 sites) manually matched to DISE & Pooled school density or unstratified capacity & Clean 5-stratum UDISE+ (1,818); 1,790 APSDMA points strictly unlinked (\texttt{REQ-S14-05}) \\
+Land / Elevation & Sentinel-2B MLC ($>85\%$); narrative Khasra advisory & Linear slope / open-cover weights over DSM/SRTM & Border-clipped WorldCover (4,644 cells); Copernicus DSM bias ($17.12\%$, $\neq\text{DTM}$) flagged \\
+Missing Hazard / Law & Not modeled quantitatively; qualitative field check & Silent zero-risk substitution or linear weighted offset & Explicit Missingness Gates (\texttt{Flood2024}, \texttt{ESZ}, \texttt{FTL}, \texttt{CCLA}); 8-construct invariant ($\Sigma=8$) \\
+Decision Output & Binary buffer sites prioritized by population bands & Continuous compensatory suitability index ($0$--$1$) & Non-compensatory 5-class partition; \texttt{SYM-R06} strictly labeled Provisional Candidate Pool \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Validation, Audit and Reproducibility Framework}
+Deterministic execution is enforced across every stage: (i) Stage~13 closed under independent audit verdict \texttt{ACCEPT BATCH 7} (37/37 master manifest entries, 38/38 completion marker); (ii) zero-diff cell replay confirms exact reproduction across all 243,931 cells and exact row-count locks across all 13 \texttt{SENS-01}--\texttt{07} deliverables; (iii) automated Web GIS verification validates live HTTP routes, headless Chrome rendering, CSV/PDF downloads, offline Canvas fallback, and identical pre/post SQLite SHA-256 checksums; and (iv) automated manuscript checks verify 100\% citation, figure, and empirical number alignment across workspace and final delivery manifests.
+
+\section{Critical Limitations, Governance Safeguards and Future Work}
+All eleven unresolved technical and institutional dependencies (\texttt{LIM-01}--\texttt{LIM-11}) remain explicitly documented and separated from Track~1 computational closure:
+\begin{itemize}
+\item \textbf{Hydrology & Ecology (\texttt{LIM-01}--\texttt{03}):} Official \texttt{APSDMA Flood2024} vectors (\texttt{HTTP 499}), certified Forest/MoEFCC ESZ GIS boundaries (including Uppalapadu verification), and Irrigation FTL/WALTA datasets (\texttt{REQ-S14-02}, \texttt{REQ-S14-03}) remain prerequisites before physical site clearance.
+\item \textbf{Cadastre & Legal Statutes (\texttt{LIM-04}, \texttt{LIM-05}, \texttt{LIM-07}):} District-wide CCLA Webland, IGRS Sec.~22A, vacancy, and CSS\&LR FMB road-width maps (\texttt{REQ-S14-01}) plus human three-role verification of scanned APBR orders (\texttt{G.O.4}, \texttt{273}, \texttt{175}, \texttt{145}) and \texttt{WP14-03} authorization must precede \texttt{SYM-R01} activation.
+\item \textbf{DTM, Demography & School Codes (\texttt{LIM-08}--\texttt{10}):} Certified bare-earth DTM/LiDAR (\texttt{REQ-S14-06}), user CAPTCHA exports of AP Gazettes \texttt{485}--\texttt{487} and \texttt{LGD-2026}, and DEO \texttt{UDISE+}--\texttt{APSDMA} crosswalk (\texttt{REQ-S14-05}) gate Track~2 parcels (\texttt{WP14-04}--\texttt{09}).
+\item \textbf{Symbolic Calibration & TeX Toolchain (\texttt{LIM-06}, \texttt{LIM-11}):} Parcel geometry rules await statutory APBR confirmation, and camera-ready IEEE PDF rendering awaits external Overleaf / TeX Live compilation (\texttt{compile\_ieee\_latex.bat}).
+\end{itemize}
+
+\section{Conclusion}
+We presented a verified, uncertainty-accounting quantitative and symbolic geospatial screening framework applied to reconstituted Guntur District ($2,416.06\text{ km}^2$, 243,931 cells, 1,818 UDISE+ schools). By refusing to pool heterogeneous school strata, refusing to treat unacquired flood/ESZ/cadastral layers as safe, separating Copernicus DSM bias from bare-earth terrain, and retaining \texttt{SYM-R06} strictly as a Provisional Diagnostic Candidate Pool, the framework delivers defensible Track~1 educational infrastructure planning backed by an offline-resilient Web GIS platform and crystal-clear institutional prerequisites for Track~2 parcel selection.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

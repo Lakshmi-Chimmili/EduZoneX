@@ -1,0 +1,19 @@
+{
+  "acq_id": "INC01-DEM-12",
+  "increment_id": "INC01_PUBLIC",
+  "domain": "TERRAIN_AUX_DOC",
+  "custodian_agency": "ESA / Copernicus / Airbus Defence and Space",
+  "access_mechanism": "PUBLIC_OFFICIAL_PORTAL",
+  "official_permission_ref": "PUBLIC_OFFICIAL_URL: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N15_00_E080_00_DEM/INFO/eula_F.pdf",
+  "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N15_00_E080_00_DEM/INFO/eula_F.pdf",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "retrieval_timestamp_utc": "2026-12-11T15:17:57.412051+00:00",
+  "source_reference_date": "Copernicus DEM Licence",
+  "source_version": "eula_F.pdf",
+  "file_name": "Copernicus_DEM_eula_F.pdf",
+  "relative_path_under_stage14": "01_Raw_Intake/PUBLIC/Public_Increment_01/COP_DEM_AUX/DOCS/Copernicus_DEM_eula_F.pdf",
+  "size_bytes": 117522,
+  "sha256": "32049914c37f14e7d53b48d13d74a49e77c030236e2acc7a0df426f9344feba2",
+  "authorization_id": "AUTH-S14-P1"
+}

@@ -1,0 +1,182 @@
+{
+  "plan_version": "v1.3_Batch6_Runtime_Guards",
+  "base_guard_packages": [
+    "09_Stage13_Design/Execution_Plan/v1.1_Runtime_Guards",
+    "09_Stage13_Design/Execution_Plan/v1.2_Batch5_Runtime_Guards"
+  ],
+  "design_baseline": "09_Stage13_Design/v1.2/",
+  "execution_authorized": false,
+  "batch6_execution_authorized": false,
+  "batch7_execution_authorized": false,
+  "isolated_output_root": "10_Stage13_Execution/v1",
+  "mandatory_batch6_upstream": {
+    "required_done_markers": [
+      "_markers/batch_0_DONE.json",
+      "_markers/batch_1_DONE.json",
+      "_markers/batch_2_DONE.json",
+      "_markers/batch_3_DONE.json",
+      "_markers/batch_4_DONE.json",
+      "_markers/batch_5_DONE.json"
+    ],
+    "forbidden_failed_markers": [
+      "_markers/batch_0_FAILED.json",
+      "_markers/batch_1_FAILED.json",
+      "_markers/batch_2_FAILED.json",
+      "_markers/batch_3_FAILED.json",
+      "_markers/batch_4_FAILED.json",
+      "_markers/batch_5_FAILED.json",
+      "_markers/batch_6_FAILED.json"
+    ],
+    "required_execution_manifests": [
+      {
+        "label": "Batch 0 Manifest",
+        "path": "05_QA_Reports/Stage13_Batch0_SHA256_Manifest.csv",
+        "base": "EX_ROOT",
+        "expected_count": 4
+      },
+      {
+        "label": "Batch 1 Final Manifest",
+        "path": "05_QA_Reports/Stage13_Batch1_SHA256_Manifest.csv",
+        "base": "EX_ROOT",
+        "expected_count": 7
+      },
+      {
+        "label": "Batch 1 Final Closure Manifest",
+        "path": "05_QA_Reports/Batch1_Final_Closure/Stage13_Batch1_Final_Closure_SHA256.csv",
+        "base": "ROOT",
+        "expected_count": 4
+      },
+      {
+        "label": "Batch 2 Manifest",
+        "path": "05_QA_Reports/Stage13_Batch2_SHA256_Manifest.csv",
+        "base": "EX_ROOT",
+        "expected_count": 9
+      },
+      {
+        "label": "Batch 2 Independent Audit Manifest",
+        "path": "05_QA_Reports/Batch2_Independent_Audit/Stage13_Batch2_Independent_Audit_SHA256.csv",
+        "base": "EX_ROOT",
+        "expected_count": 6
+      },
+      {
+        "label": "Batch 3 Manifest",
+        "path": "05_QA_Reports/Stage13_Batch3_SHA256_Manifest.csv",
+        "base": "EX_ROOT",
+        "expected_count": 5
+      },
+      {
+        "label": "Batch 3 Independent Audit Manifest",
+        "path": "05_QA_Reports/Batch3_Independent_Audit/Stage13_Batch3_Independent_Audit_SHA256.csv",
+        "base": "EX_ROOT",
+        "expected_count": 8
+      },
+      {
+        "label": "Batch 4 Manifest",
+        "path": "05_QA_Reports/Stage13_Batch4_SHA256_Manifest.csv",
+        "base": "EX_ROOT",
+        "expected_count": 11
+      },
+      {
+        "label": "Batch 4 Independent Audit Manifest",
+        "path": "05_QA_Reports/Batch4_Independent_Audit/Stage13_Batch4_Audit_SHA256_Manifest.csv",
+        "base": "EX_ROOT",
+        "expected_count": 4
+      },
+      {
+        "label": "AUD-B4-01 Correction Manifest",
+        "path": "05_QA_Reports/AUD_B4_01_Targeted_Correction/AUD-B4-01_SHA256_Manifest.csv",
+        "base": "EX_ROOT",
+        "expected_count": 4
+      },
+      {
+        "label": "Batch 5 Final Contract Reconciliation Manifest",
+        "path": "05_QA_Reports/Batch5_PreExecution_Review/Final_Contract_Reconciliation/Batch5_Final_Contract_Reconciliation_SHA256.csv",
+        "base": "EX_ROOT",
+        "expected_count": 5
+      },
+      {
+        "label": "Batch 5 Manifest",
+        "path": "05_QA_Reports/Stage13_Batch5_SHA256_Manifest.csv",
+        "base": "EX_ROOT",
+        "expected_count": 17
+      },
+      {
+        "label": "Batch 5 Independent Audit Manifest",
+        "path": "05_QA_Reports/Batch5_Independent_Audit/Stage13_Batch5_Independent_Audit_SHA256_Manifest.csv",
+        "base": "EX_ROOT",
+        "expected_count": 6
+      }
+    ],
+    "v1_2_guard_manifest": "09_Stage13_Design/Execution_Plan/v1.2_Batch5_Runtime_Guards/Stage13_Batch5_Runtime_Guard_SHA256_Manifest.csv",
+    "batch5_audit_requirements": {
+      "audit_report_path": "05_QA_Reports/Batch5_Independent_Audit/Stage13_Batch5_Independent_Audit_Report.md",
+      "open_findings_path": "05_QA_Reports/Batch5_Independent_Audit/Stage13_Batch5_Open_Findings.csv",
+      "contract_validation_path": "05_QA_Reports/Batch5_Independent_Audit/Stage13_Batch5_Contract_Validation.csv",
+      "required_verdict_token": "VERDICT: `ACCEPT BATCH 5`",
+      "forbidden_finding_severities": ["CRITICAL", "MAJOR", "MODERATE"],
+      "expected_contracts_count": 13
+    }
+  },
+  "ind_f04_rules": {
+    "allowed_single_tokens": [
+      "VERIFIED",
+      "PROVISIONAL",
+      "UNRESOLVED",
+      "UNAVAILABLE",
+      "NOT_APPLICABLE"
+    ],
+    "status_columns": [
+      "ev_s1_udise_core_status",
+      "ev_s2_worldpop_1km_status",
+      "ev_s3_dsm_terrain_status",
+      "ev_s4_wc21_cover_status",
+      "ev_s5_roads_3src_status",
+      "ev_s6_phys_con_local_status",
+      "ev_s7_legal_apbr_status",
+      "ev_s8_crit_unavail_status"
+    ],
+    "tally_columns": [
+      "ev_n_verified",
+      "ev_n_provisional",
+      "ev_n_unresolved",
+      "ev_n_unavailable",
+      "ev_n_not_applicable"
+    ],
+    "invariant_sum": 8,
+    "gnt_ew_split_mandal_lgds": [6833, 5074],
+    "expected_border_counts": {
+      "total_cells": 243931,
+      "interior_cells": 239287,
+      "border_cells": 4644,
+      "pixel_centre_border_cells": 4409,
+      "subpixel_fallback_border_cells": 235
+    }
+  },
+  "ind_f05_rules": {
+    "systemic_booleans": [
+      "FLOOD2024_HTTP499_UNAVAILABLE",
+      "ESZ_HTTP499_UNAVAILABLE",
+      "CENSUS_79959_UNRESOLVED",
+      "LEGAL_6AMEND_INCOMPLETE",
+      "TENURE_UNVERIFIED_DISTRICTWIDE",
+      "BARE_EARTH_DTM_UNAVAILABLE"
+    ],
+    "required_legal_rule_status": "INACTIVE_PENDING_STAGE12A_LEGAL_COMPLETENESS",
+    "prohibited_ast_tokens": [
+      "udise_pub_",
+      "udise_scr_calc",
+      "udise_ptr_calc",
+      "suitability_score",
+      "mcda_weight",
+      "fuzzy_membership",
+      "dempster_shafer",
+      "> 700",
+      ">700",
+      "< 10 px",
+      "<10 px"
+    ],
+    "non_summable_district_fields": [
+      "wc21_clip_valid_area_m2"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+STAGE 9A — SPATIAL DATA ACCESS, DOWNLOAD & VALIDATION LOG
+Generated UTC: 2026-12-10T06:17:10.429924+00:00
+Output Root: C:\Guntur_School_Research\04_Spatial_Evidence
+===============================================================================================
+
+[A] VECTOR ACQUISITION (ArcGIS REST objectIds paginated downloads -> 01_Raw_Downloads/vectors/)
+  OK  A_apsdma_schools_lgd506 | count=1790/1790 | bytes=1,343,050 | sha256=3a001bcdab393978811368508f3f5dcf66ccb7cd2bfc9e5ee11ac1da8bd27e9d | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/Hosted/NP_Education/FeatureServer/4
+  OK  A_apsdma_schools_bbox_all | count=3706/3706 | bytes=2,787,517 | sha256=387ca9f2feeaf594ada3d67f8a551c0c085eadb3049bca9f6632b4719102b7d2 | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/Hosted/NP_Education/FeatureServer/4
+  OK  B_apsdma_road_network_lgd506 | count=3671/3671 | bytes=2,840,404 | sha256=7d838fd4f095b8d776b7011692210654228b492aabfc2a2500dbfd909e024d63 | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/Hosted/NP_Transport/FeatureServer/17
+  OK  B_apsac_vts_ap_road_bbox | count=27032/27032 | bytes=18,786,176 | sha256=39c308bca3a5c83f868c439848cfbd50eaf741235e93c1c53bb4b60e5bfa1007 | url=https://apsac.ap.gov.in/gisserver/rest/services/TRANSPORT/vts_ap_road/MapServer/0
+  OK  B_apsac_pmgsy_road_drrp_bbox | count=1921/1921 | bytes=5,928,948 | sha256=372720e9e780242337e8d25a6063324bba1f04cb2ab61b677f49be3653c303e7 | url=https://apsac.ap.gov.in/gisserver/rest/services/project_pmgsy/project_pmgsy_layers/MapServer/0
+  OK  C_apsdma_pop_mandal_lgd506 | count=18/18 | bytes=347,947 | sha256=f60d8011830f262a3a2c1d5a39853d070ee4d957f1ada17ca7d2691eec928173 | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/Hosted/NP_Demographics/FeatureServer/7
+  OK  C_apsdma_pop_village_lgd506 | count=229/229 | bytes=1,499,543 | sha256=25545520519f54141bdb320df73389ad7ff939282f6e0cc0bee72e3b4fac0e28 | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/Hosted/NP_Demographics/FeatureServer/8
+  OK  D_apsac_hydro_river_bbox | count=1/1 | bytes=611,980 | sha256=07f82f2104399949428af273366371901fd07426d7110870a70d3be54ab96d09 | url=https://apsac.ap.gov.in/gisserver/rest/services/HYDROLOGY/hydrology_final_ap/MapServer/6
+  OK  D_apsac_hydro_canals_bbox | count=17/17 | bytes=158,089 | sha256=7841953529adff4cb757fc3c70abfa6b482e2545248b6f34ade0ff02c68c2003 | url=https://apsac.ap.gov.in/gisserver/rest/services/HYDROLOGY/hydrology_final_ap/MapServer/8
+  OK  D_apsac_hydro_stream_bbox | count=1893/1893 | bytes=2,120,912 | sha256=3e24962e3583aca7833138c5413f608912bf04d0981449e5ac26063bc1c24e16 | url=https://apsac.ap.gov.in/gisserver/rest/services/HYDROLOGY/hydrology_final_ap/MapServer/12
+  OK  D_apsac_hydro_tanks_data_bbox | count=67/67 | bytes=268,395 | sha256=f6c83f9749a7c10a91c4787481baa1fa4ac5a4db90386d7720676347ac033535 | url=https://apsac.ap.gov.in/gisserver/rest/services/HYDROLOGY/hydrology_final_ap/MapServer/14
+  OK  D_apsac_hydro_tanks_nodata_bbox | count=1328/1328 | bytes=1,821,683 | sha256=3fb1de9260c849dd2489620400155543831850bbae2a708f97a985a0603b82ab | url=https://apsac.ap.gov.in/gisserver/rest/services/HYDROLOGY/hydrology_final_ap/MapServer/15
+  OK  D_apsdma_reserve_forest_lgd506 | count=6/6 | bytes=28,939 | sha256=62697d7c5a50b601717b12aea25e49d8116dab18fd54c7ff1db0c5715b9dc364 | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/Hosted/NP_Landuse/FeatureServer/11
+  OK  D_apsdma_krishna_flood_lgd506 | count=109/109 | bytes=286,709 | sha256=1bc4b90dc897ede9b0b60895d7da06a2bfdfb4e88f2151947984da3e3086244e | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/Hosted/NP_Hazard/FeatureServer/18
+  OK  D_apsdma_flood_zones_lgd506 | count=7/7 | bytes=138,422 | sha256=eb99534c251c9e039e9bdbb772de46086b1b343aef85c1fb1aa06516355d66c9 | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/Hosted/NP_Hazard/FeatureServer/12
+  OK  E_apsac_sis_dp_lulc_10k_bbox | count=7839/7839 | bytes=38,196,070 | sha256=b2df2a280f2397437277b0fdc0e0b0b7b0baea4d45511d9b379b2229ec226686 | url=https://apsac.ap.gov.in/gisserver/rest/services/LANDUSE/ap_sis_dp_lulc_10k/MapServer/0
+  OK  E_apsdma_lulc_2015_16_lgd506 | count=1977/1977 | bytes=7,274,471 | sha256=885c9b00f20d8dfe1f83b9bb9f4bfe61e98f2f7519793f2713ff6da2d6d5a008 | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/Hosted/NP_Landuse/FeatureServer/8
+  OK  F_apsac_guntur_ulb_govt_lands | count=1858/1858 | bytes=2,406,026 | sha256=77f50b96d15835cded018977beb6434db45ad50ddcd0b63c9614b25f2ad90c74 | url=https://apsac.ap.gov.in/gisserver/rest/services/MAUD_ULB/Vector_Data1/MapServer/3
+
+[B] TOKEN-GATED / RESTRICTED ENDPOINTS (Not bypassed)
+  BLOCKED APSDMA_Flood_Folder | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/Flood?f=json | response={'error': {'code': 499, 'message': 'Token Required', 'details': []}}
+  BLOCKED APSDMA_APSDMA2025_Folder | url=https://apsdmagis.ap.gov.in/gisserver/rest/services/APSDMA2025?f=json | response={'error': {'code': 499, 'message': 'Token Required', 'details': []}}
+  BLOCKED APSAC_PROTECTED_Folder | url=https://apsac.ap.gov.in/gisserver/rest/services/PROTECTED?f=json | response={'error': {'code': 499, 'message': 'Token Required', 'details': []}}
+
+[C] BHUVAN WMS SAMPLE CHECK
+  WMS bhuvan_cadastral_guntur_sample.png | status=200 | is_png=True | bytes=7007 | sha256=0edd7f0b4b2ee5a7ad3f3ca8f2028d4e3b72588987cd455817ff22f753424033
+
+[D] RASTER ACQUISITION (01_Raw_Downloads/rasters/)
+  OK  ESA_WorldCover_10m_2021_v200_N15E078_Map.tif | bytes=116,291,512 (expected=116,291,512) | sha256=a89ea7777e0744027ea568a635692a5358709d81c47f71daf83e6b6c8e6a87d7 | url=https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E078_Map.tif
+  OK  ind_ppp_2020_1km_Aggregated.tif | bytes=19,086,801 (expected=19,086,801) | sha256=9d92ea28c4eb7b9e30ab944f8594a5db032ace83c598312083498bd146379fcc | url=https://data.worldpop.org/GIS/Population/Global_2000_2020_1km/2020/IND/ind_ppp_2020_1km_Aggregated.tif
+  OK  ind_pop_2025_CN_1km_R2025A_UA_v1.tif | bytes=16,327,769 (expected=16,327,769) | sha256=e188723030087fb8e90e1741199bd476a181c00b046fab7dd8e8358adb136b64 | url=https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/IND/v1/1km_ua/constrained/ind_pop_2025_CN_1km_R2025A_UA_v1.tif
+
+[E] DEFERRED / DOCUMENTED RASTERS (Verified HTTP 200, deferred due to remote server limits)
+  DEFERRED R2_ghsl_pop_e2025_100m_R7_C26 | expected_bytes=75,962,213 | reason=HTTP 200 OK confirmed (Last-Modified 2024-09-24), but JRC server throttled stream to ~14 KB/s and dropped connection (curl 56 Recv failure: Connection was reset; earlier urllib getaddrinfo failed). Source & vintage confirmed; local bulk download deferred. | url=https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R7_C26.zip
+  DEFERRED R3_ghsl_pop_e2025_100m_R8_C26 | expected_bytes=50,048,146 | reason=HTTP 200 OK confirmed, JRC endpoint unstable/reset during R7_C26 fetch; documented for manual/resumed download if 100m GHSL grid is needed. | url=https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R8_C26.zip
+  DEFERRED R_DEFERRED_worldpop_2020_100m_full_india | expected_bytes=1,844,139,160 | reason=1.84 GB full-India GeoTIFF without HTTP Range support on /vsicurl/; acquired 1km WorldPop 2020 & 2025 instead. | url=https://data.worldpop.org/GIS/Population/Global_2000_2020/2020/IND/ind_ppp_2020.tif
+
+[F] VALIDATED METRIC EXPORTS (02_Validated_Data/)
+  GeoPackage: C:\Guntur_School_Research\04_Spatial_Evidence\02_Validated_Data\Guntur_Spatial_Evidence_Validated.gpkg (EPSG:32644, 17 validated feature layers + preserved original attributes)
+  Rasters: ESA_WorldCover_2021_10m_Guntur_UTM44N.tif, WorldPop_2020_1km_Guntur_UTM44N.tif, WorldPop_2025_R2025A_1km_Guntur_UTM44N.tif

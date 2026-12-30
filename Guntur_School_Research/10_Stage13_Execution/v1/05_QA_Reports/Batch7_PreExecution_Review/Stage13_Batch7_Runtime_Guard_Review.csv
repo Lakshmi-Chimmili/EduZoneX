@@ -1,0 +1,8 @@
+guard_check_id,requirement,current_status_analysis,review_verdict
+RG-01,v1.1 + v1.2 + v1.3 locks remain closed,"execution_authorized=false, batch6_execution_authorized=false, batch7_execution_authorized=false across frozen v1.1 (5/5 OK), v1.2 (4/4 OK), and v1.3.",PASS
+RG-02,Require accepted Batch 6 completion & audit,"v1.3 assert_batch7_blocked_until_b6_accepted checks batch_6_DONE.json status & flags, but DOES NOT verify Batch6_Independent_Audit report verdict ('ACCEPT BATCH 6') or 04_Completeness hashes/manifests on disk.",GAP_REQUIRES_V1_4_GUARD
+RG-03,Block execution on upstream hash mismatches (B0-B6),v1.3 verify_batch6_preflight stops at Batch 5 Audit; no Batch 7 preflight verifies all 21 manifests and all 7 DONE markers (batch_0..6) prior to Batch 7.,GAP_REQUIRES_V1_4_GUARD
+RG-04,Prevent modification of Batch 0-6 outputs & guards,Batch 7 requires before-vs-after SHA-256 snapshotting across all 33 production files + 21 manifests + v1.1/v1.2/v1.3 guards to fail closed on any drift.,GAP_REQUIRES_V1_4_GUARD
+RG-05,Block unauthorized scoring/weighting/legal activation & Stage 14 files,"Batch 7 script needs static AST scan + execution directory scan blocking Stage 14 tokens, suitability scores, weights, or active legal rules.",GAP_REQUIRES_V1_4_GUARD
+RG-06,"Atomic staging, _tmp cleanup & conditional DONE marker","Stage13_Execution_Architecture requires staged .tmp/.part writes, _tmp cleanup verification, and batch_7_DONE.json ONLY post-validation (write_batch7_provenance_manifest exists in v1.1).",PARTIAL_REQUIRES_V1_4_GUARD
+RG-07,Open AUD-B6-01 unit test fixture coupling in v1.3,v1.3 test_03 line 71 checks live EX_ROOT expecting batch_6_DONE.json absent; needs isolated tmp fixture in next guard/regression verification.,MINOR_OPEN_AUD_B6_01
